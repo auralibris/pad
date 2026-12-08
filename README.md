@@ -19,7 +19,7 @@ npm run build  # genera il sito finito nella cartella _site
 - `src/_data/testi.json`: i testi delle pagine Home, Condizioni di vendita, Valutazioni e Contatti. `src/_data/sito.json`: nome, telefono, partita IVA, menu e le due metà dell'indirizzo email. Anche il telefono (`telefono_visibile`) è protetto dai bot: nelle pagine finisce solo codificato e lo script `src/js/email.js` lo ricompone nel browser; nei modelli si inserisce con `{% telefono %}` (o `{% telefono "classi", "Etichetta" %}` per un pulsante).
 - `src/_includes/`: i modelli (testata, piè di pagina, scheda libro).
 - `src/assets/`: il kit grafico (non modificare). `src/css/site.css`: gli stili propri del sito.
-- `_import/`: i testi e le immagini estratti dal vecchio sito Google. Resta nel repository come archivio, ma non entra nel sito.
+- `_import/`: i testi e le immagini estratti dal vecchio sito Google. Resta solo in locale (è in `.gitignore`) e non entra nel sito.
 - `.pages.yml`: configurazione di Pages CMS. `scripts/`: piccoli script usati una sola volta per l'importazione e per i loghi trasparenti.
 
 Le foto vengono ridimensionate e convertite (webp e jpeg, tre larghezze) automaticamente durante `npm run build`: si possono caricare i file originali.
@@ -57,8 +57,8 @@ Secondo paragrafo (collazione, legatura...).
 
 ### Con Pages CMS (consigliato, da browser)
 
-1. Aprire [app.pagescms.org](https://app.pagescms.org) e accedere con l'account GitHub che ha accesso al repository.
-2. Scegliere il repository e la collezione "Libri".
+1. Aprire [app.pagescms.org](https://app.pagescms.org), accedere con l'account GitHub che ha accesso al repository e, la prima volta, installare l'app Pages CMS sull'organizzazione `auralibris` (solo sul repository `pad`).
+2. Scegliere il repository e la collezione "Libri". Pages CMS salva sul ramo predefinito del repository: deve essere `main`, altrimenti le modifiche non vengono pubblicate.
 3. "Add an entry" per un nuovo libro: compilare i campi, trascinare le foto, salvare. "Salva" crea un commit e il sito si aggiorna da solo in uno o due minuti.
 4. Per modificare o togliere un libro: aprirlo, cambiare i campi oppure disattivare "Pubblicato" (il libro sparisce dal sito ma resta salvato), oppure eliminarlo.
 
@@ -92,5 +92,3 @@ Il repository è `github.com/auralibris/pad`. Il codice parte da un ramo `sito`;
 Telefono e partita IVA sono i dati reali del cliente, in `src/_data/sito.json`; non vanno modificati senza il consenso del titolare.
 
 L'indirizzo email è protetto dai programmi che raccolgono indirizzi dalle pagine web: nel codice delle pagine non compare mai per intero, né come testo né come link `mailto:`. In `sito.json` è diviso in due campi (`email_utente` e `email_dominio`); nell'HTML finiscono solo come attributi `data-u` e `data-d`, e il piccolo script `src/js/email.js` compone nel browser il testo visibile (l'indirizzo completo) e il link `mailto:` (con l'oggetto "Richiesta informazioni: <libro>" nelle schede). Senza JavaScript compare il testo "auralibris [chiocciola] outlook [punto] com". Per cambiare indirizzo basta modificare `email_utente`, `email_dominio` ed `email_fallback` in `src/_data/sito.json`. Nei modelli l'indirizzo si inserisce solo con `{% email %}`.
-
-Nota: la cartella `_import/` (archivio del vecchio sito) contiene l'indirizzo in chiaro in `content.json`: se il repository è pubblico conviene toglierlo da lì.
