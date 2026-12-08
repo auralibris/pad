@@ -1,0 +1,19 @@
+---
+layout: layouts/base.njk
+pagina: non_trovata
+permalink: /404.html
+eleventyExcludeFromCollections: true
+---
+{#- GitHub Pages shows this page for any address that does not exist, e.g. a book that was sold and deleted. -#}
+{%- set n = testi.non_trovata %}
+<section class="hero hero--libro hero--fluido hero--testo" data-enter aria-labelledby="hero-h">
+  <div class="wrap">
+    <div class="hero-text">
+      <div class="hero-copy">
+        <h1 id="hero-h">{{ n.titolo }}</h1>
+        <p class="t-lead testo-largo">{{ n.testo }}</p>
+        <div class="btn-row"><a class="btn btn--primary" href="/catalogo/">{{ n.pulsante }}</a></div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -45,6 +45,10 @@
     },
     "libro": {
       "titolo": "{autore}, {anno}: libri antichi e rari, Aura Libris"
+    },
+    "non_trovata": {
+      "titolo": "Pagina non trovata: Aura Libris",
+      "descrizione": "La pagina cercata non esiste più."
     }
   },
   "home": {
@@ -106,5 +110,10 @@
     "chi_siamo": "Dipinto di un uomo che legge un libro in cima a una scala, in una biblioteca",
     "valutazioni_valutazioni": "Dipinto di un uomo che legge un libro in cima a una scala, in una biblioteca",
     "valutazioni_acquisto": "Frontespizio di un libro antico del 1674 in piedi davanti a uno scaffale di volumi"
+  },
+  "non_trovata": {
+    "titolo": "Pagina non trovata",
+    "testo": "Il libro che cercavi potrebbe essere stato venduto e tolto dal catalogo, oppure l'indirizzo non è più valido.",
+    "pulsante": "Vai al catalogo"
   }
 }
