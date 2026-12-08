@@ -70,6 +70,8 @@ export default function (eleventyConfig) {
 
   // Markdown to HTML (the book descriptions).
   const md = new MarkdownIt({ html: true });
+  // 2500 -> "2.500" (Italian thousands separator).
+  eleventyConfig.addFilter('euro', (n) => String(Math.round(Number(n))).replace(/\B(?=(\d{3})+(?!\d))/g, '.'));
   eleventyConfig.addFilter('md', (s) => md.render(String(s || '')));
 
   // {% img "/img/libri/x/copertina.jpg", "alt text", "sizes", "eager" | "lazy", "class" %}

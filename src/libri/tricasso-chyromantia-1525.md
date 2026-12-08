@@ -4,6 +4,7 @@ titolo_breve: Chyromantia
 titolo: Chyromantia tricassi cerasariensis Mantuani. Noviter impressa cum additionibus psius ac figuris […]. Cum Gratia.
 note_tipografiche: 'Venetiis : de rusconibus, 1525.'
 anno: 1525
+prezzo: 2200
 copertina: /img/libri/tricasso-chyromantia-1525/copertina.jpg
 immagini:
   - /img/libri/tricasso-chyromantia-1525/mano-1.jpg
