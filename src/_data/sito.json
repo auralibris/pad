@@ -1,0 +1,34 @@
+{
+  "nome": "Aura Libris",
+  "tagline": "Libri antichi e rari",
+  "telefono_visibile": "+39 335 18 32 351",
+  "telefono_href": "+393351832351",
+  "piva": "13039320968",
+  "anno": 2026,
+  "nav": [
+    {
+      "etichetta": "Home",
+      "url": "/"
+    },
+    {
+      "etichetta": "Catalogo",
+      "url": "/catalogo/",
+      "menu": "libri"
+    },
+    {
+      "etichetta": "Condizioni di vendita",
+      "url": "/condizioni-di-vendita/"
+    },
+    {
+      "etichetta": "Valutazioni",
+      "url": "/valutazioni-e-acquisto/"
+    },
+    {
+      "etichetta": "Contatti",
+      "url": "/contatti/"
+    }
+  ],
+  "email_utente": "auralibris",
+  "email_dominio": "outlook.com",
+  "email_fallback": "auralibris [chiocciola] outlook [punto] com"
+}

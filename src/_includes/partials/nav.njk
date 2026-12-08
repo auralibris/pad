@@ -1,0 +1,30 @@
+{#- nav-cards: the Catalogo word opens a panel with the books as picture cards -#}
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Vai al contenuto</a>
+    <a class="nav__logo" href="/"><img src="/img/logo-monogramma-sm.png" width="160" height="160" alt="" aria-hidden="true"><span>{{ sito.nome }}</span></a>
+    <nav class="nav__links" aria-label="Principale">
+      {%- for v in sito.nav %}
+      <div class="nav__item">
+        <a class="nav__link" href="{{ v.url }}"{% if page.url == v.url or (v.url != '/' and page.url.startsWith(v.url)) %} aria-current="page"{% endif %}>{{ v.etichetta }}{% if v.menu %} <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>{% endif %}</a>
+        {%- if v.menu and collections.libri.length %}
+        <div class="nav__menu">
+          <div class="wrap grid">
+            {%- for libro in collections.libri | primi(3) %}
+            <a class="menu-card span-4" href="{{ libro.url }}">
+              <div class="panel">{% img libro.data.copertina, libro.data.titolo_breve + ', ' + libro.data.anno, '410px', 'lazy', 'frame__img' %}</div>
+              <span class="t-card">{{ libro.data.titolo_breve }}, {{ libro.data.anno }}</span>
+            </a>
+            {%- endfor %}
+          </div>
+        </div>
+        {%- endif %}
+      </div>
+      {%- endfor %}
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="/catalogo/">Sfoglia il catalogo</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>

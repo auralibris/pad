@@ -1,0 +1,29 @@
+// Minimal lightbox for the book pages: every link with [data-lightbox] opens its large image in a <dialog>.
+// Arrow keys and the buttons move between the images of the same page; Escape closes (native <dialog>).
+const links = [...document.querySelectorAll('a[data-lightbox]')];
+if (links.length) {
+  const dlg = document.createElement('dialog');
+  dlg.className = 'lb';
+  dlg.setAttribute('aria-label', 'Immagini');
+  dlg.innerHTML = '<button class="lb__btn lb__close" type="button" aria-label="Chiudi">&times;</button>' +
+    '<button class="lb__btn lb__prev" type="button" aria-label="Immagine precedente">&#8249;</button>' +
+    '<img class="lb__img" alt="">' +
+    '<button class="lb__btn lb__next" type="button" aria-label="Immagine successiva">&#8250;</button>';
+  document.body.append(dlg);
+  const img = dlg.querySelector('.lb__img');
+  let i = 0;
+  const show = (n) => {
+    i = (n + links.length) % links.length;
+    img.src = links[i].href;
+    img.alt = links[i].dataset.alt || '';
+  };
+  links.forEach((a, n) => a.addEventListener('click', (e) => { e.preventDefault(); show(n); dlg.showModal(); }));
+  dlg.querySelector('.lb__close').addEventListener('click', () => dlg.close());
+  dlg.querySelector('.lb__prev').addEventListener('click', () => show(i - 1));
+  dlg.querySelector('.lb__next').addEventListener('click', () => show(i + 1));
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(i - 1);
+    if (e.key === 'ArrowRight') show(i + 1);
+  });
+}

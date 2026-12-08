@@ -1,0 +1,51 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      # No `enablement`: the workflow never turns Pages on by itself. The owner enables it in Settings > Pages.
+      - uses: actions/configure-pages@v5
+      - run: npm ci
+      - name: Build
+        run: |
+          # Until a custom domain is added the site lives at https://auralibris.github.io/pad/ .
+          # When src/CNAME exists (custom domain) the site lives at the root of the domain.
+          if [ -f src/CNAME ]; then
+            export PATH_PREFIX="/"
+          else
+            export PATH_PREFIX="/pad/"
+          fi
+          npm run build
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,62 @@
+---
+layout: layouts/base.njk
+lightbox: true
+---
+{#- Book page. Front matter fields: see README.md and .pages.yml. The Markdown body holds the description paragraphs (verbatim from the client). -#}
+<section class="hero hero--libro" data-enter aria-labelledby="hero-h">
+  <div class="wrap">
+    <div class="hero-text grid hero-split">
+      <div class="hero-copy span-6">
+        <h1 id="hero-h">{{ titolo_breve }}</h1>
+        <p class="hero__lead">{{ note_tipografiche }}</p>
+        <p class="prezzo">{% if stato == 'venduto' %}Venduto{% else %}Prezzo {{ prezzo | euro }} euro{% endif %}</p>
+        <div class="btn-row">
+          {% email "btn btn--primary", "Richiedi informazioni", 'Richiesta informazioni: ' + titolo_breve + ', ' + anno %}
+          <a class="btn btn--secondary" href="tel:{{ sito.telefono_href }}">Chiama</a>
+        </div>
+      </div>
+      <a class="hero-visual frame frame--photo span-6 start-7" href="{% imgurl copertina %}" data-lightbox data-alt="{{ titolo_breve }}, {{ anno }}">
+        {% img copertina, titolo_breve + ', ' + anno, '(min-width: 1360px) 628px, 100vw', 'eager', 'frame__img' %}
+      </a>
+    </div>
+  </div>
+</section>
+
+{%- set paras = content | paragrafi %}
+{%- set blocchi = paras | gruppi(2600, titolo.length) %}
+{#- A short description with photographs shares one section with them (otherwise the text section would be mostly empty). -#}
+{%- set unita = (blocchi.length == 1 and immagini.length and (blocchi[0] | join('') | length) < 1500) %}
+{%- for gruppo in blocchi %}
+<section class="section libro-sec" style="--hm: 2" {% if loop.first %}id="descrizione" aria-labelledby="descr-h"{% else %}aria-label="Descrizione"{% endif %}>
+  <div class="wrap">
+    {%- if loop.first %}
+    <div class="section-head"><h2 id="descr-h">Descrizione</h2></div>
+    {%- endif %}
+    <div class="libro-testo">
+      {%- if loop.first %}<p class="libro-titolo">{{ titolo }}</p>{% endif %}
+      {{ gruppo | join('') | safe }}
+    </div>
+    {%- if unita %}
+    <div class="section-head" id="immagini"><h2 id="img-h">Immagini</h2></div>
+    <div class="grid galleria galleria--{{ immagini.length if immagini.length < 5 else 4 }}">
+      {%- asyncEach i in immagini %}
+      <a class="fig galleria__item" href="{% imgurl i %}" data-lightbox data-alt="{{ titolo_breve }}, {{ anno }}: immagine {{ loop.index + 1 }}" style="--fig-r-d: {% ratio i %}; --fig-r-m: {% ratio i %}">{% img i, titolo_breve + ', ' + anno + ': immagine ' + (loop.index + 1), '(min-width: 1360px) 628px, (min-width: 640px) 50vw, 100vw', 'lazy' %}</a>
+      {%- endeach %}
+    </div>
+    {%- endif %}
+  </div>
+</section>
+{%- endfor %}
+
+{%- if immagini.length and not unita %}
+<section class="section" id="immagini" style="--h: {{ 1 if immagini.length < 4 else 2 }}; --hm: {{ 1 if immagini.length < 4 else 2 }}" aria-labelledby="img-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="img-h">Immagini</h2></div>
+    <div class="grid galleria galleria--{{ immagini.length if immagini.length < 5 else 4 }}">
+      {%- asyncEach i in immagini %}
+      <a class="fig galleria__item" href="{% imgurl i %}" data-lightbox data-alt="{{ titolo_breve }}, {{ anno }}: immagine {{ loop.index + 1 }}" style="--fig-r-d: {% ratio i %}; --fig-r-m: {% ratio i %}">{% img i, titolo_breve + ', ' + anno + ': immagine ' + (loop.index + 1), '(min-width: 1360px) 628px, (min-width: 640px) 50vw, 100vw', 'lazy' %}</a>
+      {%- endeach %}
+    </div>
+  </div>
+</section>
+{%- endif %}

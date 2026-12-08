@@ -1,0 +1,21 @@
+{
+ "palettes": [],
+ "types": [],
+ "dealt": [
+  "figtree",
+  "instrument-serif",
+  "bricolage"
+ ],
+ "moments": [
+  {
+   "id": "photo-chapters",
+   "at": "2026-12-08T08:19:22.494Z",
+   "seed": "f51c9a12"
+  },
+  {
+   "id": "word-highlight",
+   "at": "2026-12-08T08:19:22.494Z",
+   "seed": "f51c9a12"
+  }
+ ]
+}

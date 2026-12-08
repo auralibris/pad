@@ -1,0 +1,10 @@
+node_modules/
+_site/
+.taste-skill/chrome-*
+shots/
+.eleventy-cache/
+.cache/
+
+# Original Google Site import (contains plain contact data)
+_import/
+.taste-skill/gate/

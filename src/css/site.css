@@ -1,0 +1,109 @@
+/* Aura Libris - page CSS. Only what the kit (assets/) does not provide.
+   Colours, fonts and spacing come from the kit's tokens (system.css) and the :root block in the base layout. */
+
+/* Images are <picture> (webp + jpeg); the wrapper fills the kit's frame so the kit's rules for the <img> still work. */
+picture { display: block; }
+:is(.hero__stage, .close__media, .panel, .frame) > picture, .frame > picture:not(.x) { position: absolute; inset: 0; }
+.tile__media > picture, .fig > picture, .mo-ph__stage > .mo-ph__pic > picture { width: 100%; height: 100%; }
+.hero__stage > picture > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--ly-pos, 50% 50%); }
+.close__media > picture > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--pos, 50% 50%); }
+.tile__media > picture > img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease); }
+a.tile:hover .tile__media > picture > img { transform: scale(1.03); }
+.panel > picture > img { width: 100%; height: 100%; object-fit: cover; }
+[data-moment="photo-chapters"] .mo-ph__pic > picture > img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+@media (min-width: 640px) { [data-moment="photo-chapters"]:not(.is-live) .mo-ph__pic > picture > img { aspect-ratio: 4 / 5; max-height: 44svh; } }
+@media (max-width: 639px) { [data-moment="photo-chapters"]:not(.is-live) .mo-ph__pic > picture > img { aspect-ratio: 16 / 10; } }
+[data-moment="photo-chapters"].is-live .mo-ph__stage > .mo-ph__pic > picture > img { width: 100%; height: 100%; aspect-ratio: auto; max-height: none; transform: scale(var(--mo-z, 1)); transform-origin: 50% 100%; will-change: transform; }
+
+/* The client's monogram as the logo mark. */
+.nav__logo img, .footer__brand img { height: 36px; width: 36px; }
+.footer__brand { font-size: 48px; gap: var(--s-3); }
+.footer__brand img { height: 56px; width: 56px; }
+@media (max-width: 639px) { .nav__logo img { height: 28px; width: 28px; } .footer__brand { font-size: 30px; } .footer__brand img { height: 40px; width: 40px; } }
+
+/* A framed photograph in a split: one ratio, square-ish corners from the kit. */
+.fig { margin: 0; overflow: clip; border-radius: var(--r-lg); aspect-ratio: var(--fig-r-d, 4 / 5); background: var(--surface); }
+.fig > picture > img, .fig > img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); display: block; }
+.fig--link { display: block; }
+
+/* Running text from the client's pages: 16/26, at most 62 characters wide. */
+.prose { display: grid; gap: var(--s-4); max-width: 62ch; }
+.prose p { font-size: var(--t-body); line-height: 1.625; }
+.ground-brand .prose .link { color: var(--ink); }
+:is(.frame, .panel) > picture > .frame__img { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+
+/* Catalogue: square photographs, one ratio per row. */
+.tile--sq { --tile-ratio: 1 / 1; }
+.hero--catalogo .hero-text { gap: var(--s-7); }
+.hero--catalogo .cat-grid { align-items: stretch; }
+.tile__head { flex-direction: column; gap: 0; }
+.tile__head > .tile__name { font: 500 var(--t-card)/1.3 var(--font-text); letter-spacing: -0.01em; }
+
+/* Inner-page heroes (split): the words left, the photograph on the split line. */
+.hero--libro .hero__lead { max-width: 52ch; }
+.hero--libro .prezzo { font: 500 var(--t-lead)/1.3 var(--font-text); }
+.hero--libro .hero-visual { display: block; overflow: clip; }
+.hero--libro .t-lead { max-width: 56ch; }
+a.hero-visual.frame { cursor: zoom-in; }
+
+/* Book description: the full title as an introduction, then the paragraphs in two columns. */
+.libro-testo { column-count: 2; column-gap: var(--gutter); }
+.libro-testo > * { break-inside: avoid-column; margin: 0 0 var(--s-4); font-size: var(--t-body); line-height: 1.625; }
+.libro-testo > .libro-titolo { font: var(--display-weight) var(--t-h3)/1.2 var(--font-display); letter-spacing: var(--display-tracking); margin-bottom: var(--s-5); }
+@media (max-width: 1023px) { .libro-testo { column-count: 1; } }
+
+/* Gallery of the book's other photographs: one ratio, one row. */
+.galleria { display: block; column-count: 2; column-gap: var(--gutter); }
+.galleria .galleria__item { display: block; break-inside: avoid; margin-bottom: var(--gutter); }
+.galleria--3 { column-count: 3; }
+.galleria__item { cursor: zoom-in; }
+@media (max-width: 639px) { .galleria { column-count: 1; } .galleria--3 { column-count: 2; } }
+
+/* Lightbox (js/lightbox.js). */
+.lb { border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; }
+.lb::backdrop { background: rgb(28 24 20 / 0.94); }
+.lb[open] { display: grid; place-items: center; }
+.lb__img { max-width: min(92vw, 1600px); max-height: 88vh; object-fit: contain; }
+.lb__btn { position: absolute; width: 48px; height: 48px; border: 1px solid rgb(243 238 228 / 0.4); border-radius: var(--r-btn); background: rgb(28 24 20 / 0.6); color: #f3eee4; font: 400 28px/1 var(--font-text); cursor: pointer; }
+.lb__btn:hover { background: rgb(243 238 228 / 0.16); }
+.lb__close { top: 16px; right: 16px; }
+.lb__prev { left: 16px; top: 50%; transform: translateY(-50%); }
+.lb__next { right: 16px; top: 50%; transform: translateY(-50%); }
+
+/* Contacts. */
+.contatti-righe { display: grid; gap: var(--s-3); margin-top: var(--s-6); font: var(--display-weight) var(--t-h3)/1.25 var(--font-display); }
+.link-inline { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-strong); }
+.link-inline:hover { text-decoration-color: currentColor; }
+.prose--lead p { font-size: var(--t-lead); line-height: 1.5; }
+
+/* Photo-chapters: a chapter's link stays reachable by keyboard: when it has the focus its whole panel comes to the front. */
+[data-moment="photo-chapters"].is-live .mo-ph__ch:focus-within { position: relative; z-index: 2; background: var(--bg); }
+[data-moment="photo-chapters"].is-live .mo-ph__ch:focus-within .mo-ph__words { opacity: 1; transform: none; pointer-events: auto; }
+
+/* Phone: the framed photographs are tall, so a section of text and photograph fills its two screens. */
+@media (max-width: 639px) {
+  .fig { aspect-ratio: var(--fig-r-m, 9 / 16); }
+  /* the hero's photograph takes whatever the words leave of the first screen */
+  .hero--product .hero__stage:has(> picture) { flex: 1 1 auto; aspect-ratio: auto; min-height: 240px; }
+}
+
+/* Phone: a shorter first paragraph block and compact catalogue rows so each section fits its screens. */
+@media (max-width: 639px) {
+  main > .libro-sec { --padt: 40px; --padb: 40px; padding-block: 40px; }
+  .libro-testo > * { margin-bottom: var(--s-3); }
+  .libro-testo > .libro-titolo { font: var(--display-weight) var(--t-body)/1.5 var(--font-text); letter-spacing: 0; margin-bottom: var(--s-4); }
+  .hero--catalogo .hero-text { gap: var(--s-5); }
+  .hero--catalogo .cat-grid { row-gap: var(--s-4); }
+  .hero--catalogo .tile { grid-template-columns: 112px minmax(0, 1fr); column-gap: var(--s-4); row-gap: 0; align-items: start; }
+  .hero--catalogo .tile__media { grid-row: 1 / span 2; }
+  .hero--catalogo .cat-grid > .tile { grid-column: 1 / -1; }
+  .hero--catalogo .tile > * { min-width: 0; }
+  .hero--catalogo .tile__head { flex-direction: column; gap: 0; }
+  .hero--catalogo .tile__price { white-space: normal; }
+  .hero--catalogo .tile__facts { margin-top: 0; }
+}
+
+/* The kit's placeholder guard flags any [bracketed] text. On this site brackets are real
+   bibliographic notation in the client's copy ("[...]", "[124]") and the no-JS email
+   fallback, so the debug outline must never reach visitors. */
+[data-placeholder] { outline: none; }

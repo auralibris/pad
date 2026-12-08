@@ -1,0 +1,6 @@
+{#- One book as an open tile: photograph, short label (author) and price, imprint line. Used on the catalogue pages. -#}
+<a class="tile tile--sq span-4" href="{{ libro.url }}">
+  <div class="tile__media">{% img libro.data.copertina, libro.data.titolo_breve + ', ' + libro.data.anno, '(min-width: 1360px) 410px, (min-width: 640px) 50vw, 100vw', 'lazy' %}</div>
+  <div class="tile__head"><p class="tile__name">{{ libro.data.titolo_breve }}</p>{% if libro.data.stato == 'venduto' %}<span class="tile__price">Venduto</span>{% else %}<span class="tile__price">Prezzo {{ libro.data.prezzo | euro }} euro</span>{% endif %}</div>
+  <p class="tile__facts">{{ libro.data.note_tipografiche }}</p>
+</a>

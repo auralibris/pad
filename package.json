@@ -1,0 +1,15 @@
+{
+  "name": "aura-libris",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aura Libris - libreria antiquaria online",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.0.0",
+    "@11ty/eleventy-img": "^6.0.0",
+    "sharp": "^0.34.0"
+  }
+}

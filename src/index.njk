@@ -1,0 +1,73 @@
+---
+layout: layouts/base.njk
+titolo_pagina: "Aura Libris: libreria antiquaria online di libri antichi e rari"
+descrizione: "Aura Libris è una libreria antiquaria online specializzata nella selezione di opere a stampa comprese tra la seconda metà del XV secolo e la metà dell'Ottocento."
+momenti:
+  - photo-chapters
+  - word-highlight
+chiusura_img: /img/libri/mattioli-opera-1674/distillazione-2.jpg
+chiusura_alt: Libro antico aperto su due pagine con xilografie di fornelli e alambicchi
+---
+{#- type: product. deal: hero product (photograph), moments photo-chapters (the catalogue) and word-highlight (the third paragraph), brand-band on the Valutazioni section -#}
+<section class="hero hero--product" data-enter aria-labelledby="hero-h">
+  <div class="wrap"><div class="hero-text hero__in">
+    <div class="hero__head">
+      <div>
+        <h1 id="hero-h">{{ sito.tagline }}</h1>
+      </div>
+      <div class="btn-row"><a class="btn btn--primary" href="/catalogo/">Sfoglia il catalogo<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+    </div>
+    <div class="hero__stage">
+      {% img '/img/libri/mattioli-opera-1674/piante.jpg', 'Libri antichi: volume aperto su due pagine con xilografie di piante', '(max-width: 639px) 260vw, (min-width: 1360px) 1280px, 100vw', 'eager' %}
+    </div>
+  </div></div>
+</section>
+
+<section class="section" id="chi-siamo" style="--hm: 2" aria-labelledby="chi-h">
+  <div class="wrap grid grid--top">
+    <div class="span-7">
+      <div class="section-head"><h2 id="chi-h">{{ sito.nome }}</h2></div>
+      <div class="prose">
+        <p>{{ testi.home[0] }}</p>
+        <p>{{ testi.home[1] }}</p>
+      </div>
+    </div>
+    <figure class="fig span-5 start-8" style="--fig-r-d: 4 / 5">{% img '/img/sito/lettore-sulla-scala.jpg', 'Dipinto di un uomo che legge un libro in cima a una scala, in una biblioteca', '(min-width: 1360px) 519px, (min-width: 1024px) 40vw, 100vw', 'lazy' %}</figure>
+  </div>
+</section>
+
+<section class="section" id="catalogo" data-moment="photo-chapters" aria-labelledby="catalogo-h">
+  <div class="wrap mo-ph">
+    <div class="mo-ph__head"><h2 id="catalogo-h">Catalogo</h2></div>
+    <ol class="mo-ph__list">
+      {%- for libro in collections.libri %}
+      <li class="mo-ph__ch">
+        <figure class="mo-ph__pic">{% img libro.data.copertina, libro.data.titolo_breve + ', ' + libro.data.anno, '(max-width: 639px) 250vw, (min-width: 1360px) 1280px, 100vw', 'lazy' %}</figure>
+        <h3>{{ libro.data.titolo_breve }}</h3>
+        <p>{{ libro.data.note_tipografiche }}</p>
+        {%- if libro.data.stato == 'venduto' %}<p>Venduto</p>{% else %}<p>Prezzo {{ libro.data.prezzo | euro }} euro</p>{% endif %}
+        <a class="link" href="{{ libro.url }}">Vedi la scheda</a>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section ground-brand" id="valutazioni" style="--hm: 2" aria-labelledby="valutazioni-h">
+  <div class="wrap grid grid--top">
+    <div class="span-7">
+      <div class="section-head"><h2 id="valutazioni-h">{{ testi.valutazioni.valutazioni.titolo }}</h2></div>
+      <div class="prose">
+        <p>{{ testi.valutazioni.valutazioni.testo }}</p>
+        <p><a class="link" href="/valutazioni-e-acquisto/">Valutazioni e Acquisto di Libri Antichi</a></p>
+      </div>
+    </div>
+    <figure class="fig span-5 start-8" style="--fig-r-d: 4 / 5">{% img '/img/sito/manoscritto-rubriche.jpg', 'Pagina di un manoscritto medievale con lettere iniziali e rubriche in rosso', '(min-width: 1360px) 519px, (min-width: 1024px) 40vw, 100vw', 'lazy' %}</figure>
+  </div>
+</section>
+
+<section class="section statement" id="tradizione" data-moment="word-highlight" aria-label="{{ sito.nome }}">
+  <div class="wrap">
+    <p class="mo-wh__text">{{ testi.home[2] | replace('la grande tradizione tipografica europea', 'la grande <strong>tradizione tipografica europea</strong>') | safe }}</p>
+  </div>
+</section>
