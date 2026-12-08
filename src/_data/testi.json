@@ -103,7 +103,8 @@
     "galleria_etichetta": "Immagini",
     "galleria_chiudi": "Chiudi",
     "galleria_precedente": "Immagine precedente",
-    "galleria_successiva": "Immagine successiva"
+    "galleria_successiva": "Immagine successiva",
+    "prezzo": "Prezzo {prezzo} euro"
   },
   "alt": {
     "home_hero": "Libri antichi: volume aperto su due pagine con xilografie di piante",

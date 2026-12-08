@@ -51,6 +51,7 @@ titolo: |-
 note_tipografiche: |-
   Basileae : sumptibus Joannis König, 1674.
 anno: 1674
+prezzo: 2500
 copertina: /img/libri/mattioli-opera-1674/copertina.jpg
 immagini:
   - /img/libri/mattioli-opera-1674/ritratto-bauhin.jpg
@@ -67,7 +68,7 @@ descrizione: |-
 - `copertina`: foto principale (catalogo e cima della scheda). `immagini`: le altre foto, non ripetere la copertina.
 - `ordine`: i numeri più alti compaiono per primi nel catalogo.
 - `descrizione`: la descrizione del libro (paragrafi separati da una riga vuota; si può usare la formattazione Markdown).
-- `autore`, `titolo_breve`, `titolo` e `note_tipografiche` sono dati bibliografici. Nel catalogo ogni libro mostra l'autore, sotto il titolo breve e sotto ancora le note tipografiche (luogo di stampa e anno). Non c'è il prezzo: il sito non lo mostra.
+- `autore`, `titolo_breve`, `titolo` e `note_tipografiche` sono dati bibliografici. Nel catalogo ogni libro mostra l'autore, sotto il titolo breve e sotto ancora le note tipografiche (luogo di stampa e anno). `prezzo` (in euro, solo il numero) compare nella scheda del libro tra le foto e i pulsanti; se manca o il libro è venduto non compare.
 - Il libro compare automaticamente nel catalogo e ha la sua pagina.
 
 ### Con Pages CMS (consigliato, da browser)
