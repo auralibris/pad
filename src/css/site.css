@@ -107,3 +107,102 @@ a.hero-visual.frame { cursor: zoom-in; }
    bibliographic notation in the client's copy ("[...]", "[124]") and the no-JS email
    fallback, so the debug outline must never reach visitors. */
 [data-placeholder] { outline: none; }
+
+/* ==========================================================================
+   Antiquarian restyle: square plates, one button system, chapter marks, drop caps.
+   ========================================================================== */
+
+/* Square corners everywhere: photographs are book plates, not app cards. */
+html[data-radius] { --r-sm: 0; --r-md: 0; --r-lg: 0; --r-btn: 0; --hair: color-mix(in oklab, var(--p-ink) 12%, transparent); }
+.fig, .tile__media, .frame, .frame--photo, .mo-ph__pic, .menu-card .panel, .hero__media { border-radius: 0; }
+.fig, .tile__media, .frame--photo, .menu-card .panel { border: 1px solid var(--hair); }
+.hero__stage, .hero--product .hero__stage { border: 0; border-radius: 0; }
+.mo-ph__pic { border: 1px solid var(--hair); }
+.lb__img { border-radius: 0; }
+
+/* Text: larger, calmer, old-style figures in running text (prices stay lining). */
+:root { --t-body: clamp(17px, 0.12vw + 16.6px, 18px); }
+body { line-height: 1.6; }
+.prose, .libro-testo > p, .hero .hero__lead, .section-head p { font-variant-numeric: oldstyle-nums; }
+.prose { max-width: 68ch; }
+.prose p, .libro-testo > p { font-size: var(--t-body); line-height: 1.62; }
+.libro-testo > * { font-size: var(--t-body); line-height: 1.62; }
+.prose--lead p { line-height: 1.55; }
+.hero--libro .prezzo, .tile__price, .mo-ph__ch p { font-variant-numeric: lining-nums tabular-nums; }
+
+/* Buttons: one system. Square, small uppercase label, thin arrow that slides on hover. */
+.btn, html[data-buttons] .btn {
+  height: 52px; padding: 0 var(--s-6); border-radius: 0; gap: var(--s-3);
+  font: 500 0.78rem/1 var(--font-text); letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap;
+  border: 1px solid var(--ink);
+}
+.btn::after, html[data-buttons] .btn::after {
+  content: "\2192"; display: inline-block; flex: none; width: auto; height: auto; margin: 0; background: none;
+  -webkit-mask: none; mask: none; font: 300 1.15em/1 var(--font-text); letter-spacing: 0; text-transform: none;
+  transition: transform var(--dur) var(--ease);
+}
+.btn:hover::after, .btn:focus-visible::after { transform: translateX(4px); }
+.btn--primary, html[data-buttons] .btn--primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn--primary:hover, html:not([data-motion="off"]) .btn--primary:hover { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+html:not([data-motion="off"]) .btn--primary:active { background: color-mix(in oklab, var(--accent) 88%, var(--ink)); }
+.btn--secondary, html[data-buttons] .btn--secondary { background: transparent; color: var(--ink); border: 1px solid var(--ink); text-decoration: none; padding-inline: var(--s-6); }
+.btn--secondary:hover, html:not([data-motion="off"]) .btn--secondary:hover, html[data-buttons] .btn--secondary:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+html:not([data-motion="off"]) .btn--secondary:active { background: color-mix(in oklab, var(--ink) 88%, var(--bg)); }
+html:not([data-motion="off"]) .btn:hover { transform: none; }
+html:not([data-motion="off"]) .btn:active { transform: translateY(1px); }
+@media (max-width: 639px) {
+  .btn, html[data-buttons] .btn { width: 100%; justify-content: center; height: 54px; }
+  .btn-row > .btn.btn--secondary, .btn-row > .btn--secondary { background: transparent; border: 1px solid var(--ink); text-decoration: none; }
+  .section-head--split > .btn { width: 100%; }
+}
+/* the brand ground (red): an ink button reads on it; its hover steps to the paper */
+.ground-brand .btn--primary:hover { background: var(--bg); color: var(--ink); border-color: var(--bg); }
+
+/* Chapter marks: a roman numeral in small caps, rubric red, with a hairline to its right. */
+.chap { display: flex; align-items: center; gap: var(--s-4); width: min(100%, 20rem); margin: 0 0 var(--s-2);
+  font: 400 1.9rem/1 var(--font-display); font-variant-caps: all-small-caps; letter-spacing: 0.16em; color: var(--accent); }
+.chap::after { content: ""; flex: 1 1 auto; height: 1px; background: currentColor; opacity: 0.45; }
+.ground-brand .chap { color: var(--ink); }
+.section-head > .chap, .mo-ph__head > .chap { justify-self: start; }
+
+/* Drop caps. */
+.prose--cap > p:first-child::first-letter, .libro-titolo + p::first-letter {
+  font-family: var(--font-display); font-weight: 400; color: var(--accent); font-variant-numeric: lining-nums;
+}
+.ground-brand .prose--cap > p:first-child::first-letter { color: var(--ink); }
+@supports (initial-letter: 3) or (-webkit-initial-letter: 3) {
+  .prose--cap > p:first-child::first-letter, .libro-titolo + p::first-letter { -webkit-initial-letter: 3; initial-letter: 3; margin-right: 0.12em; }
+}
+@supports not ((initial-letter: 3) or (-webkit-initial-letter: 3)) {
+  .prose--cap > p:first-child::first-letter, .libro-titolo + p::first-letter { float: left; font-size: 4.1em; line-height: 0.78; padding: 0.06em 0.1em 0 0; }
+}
+
+/* Home hero: editorial. A small-caps label with a rule, a very large h1 with an italic tail, the button under it. */
+.hero--product .hero__copy { display: grid; justify-items: start; gap: 0; }
+.eyebrow { display: flex; align-items: center; gap: var(--s-4); margin: 0 0 var(--s-4); color: var(--accent);
+  font: 500 0.95rem/1 var(--font-text); font-variant-caps: all-small-caps; letter-spacing: 0.2em; }
+.eyebrow::after { content: ""; width: 3rem; height: 1px; background: currentColor; }
+.hero--product .hero__copy h1 { font-size: clamp(3.5rem, 9vw, 8.5rem); line-height: 0.92; letter-spacing: -0.025em; text-wrap: initial; max-width: none; margin: 0; }
+.hero--product .hero__copy h1 em { font-style: italic; letter-spacing: -0.02em; }
+.hero--product .hero__copy .btn-row { margin-top: var(--s-6); }
+.hero--product .hero__stage { margin-top: var(--s-6); }
+@media (max-width: 639px) {
+  .hero--product .hero__copy .btn-row { margin-top: var(--s-5); }
+}
+
+/* Photo-chapters card on the photograph: square, paper, a rubric rule on top; counter in roman small caps. */
+[data-moment="photo-chapters"].is-live .mo-ph__panel { border-radius: 0; border-top: 2px solid var(--accent); }
+[data-moment="photo-chapters"].is-live .mo-ph__count { font: 400 1.7rem/1 var(--font-display); font-variant-caps: all-small-caps; letter-spacing: 0.18em; font-variant-numeric: normal; color: var(--accent); }
+
+/* Home intro: the text block sits level with the tall painting instead of leaving a void beside it. */
+#chi-siamo .wrap, #valutazioni .wrap { align-items: start; }
+@media (min-width: 1024px) { #chi-siamo .prose p, #valutazioni .prose p { font-size: 1.3rem; line-height: 1.55; } }
+@media (min-width: 1024px) { .nav__links { justify-content: flex-end; } }
+
+/* Catalogue tiles: name, then price, then imprint: one placement for every tile. */
+.tile__head { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-1); }
+.tile__price { white-space: normal; color: var(--ink); font-weight: 500; }
+.tile__facts { margin-top: 0; }
+
+/* Stacked split heroes (phone, tablet): the words column spans the width so its buttons run full width. */
+@media (max-width: 1023px) { .hero-split > .hero-copy { align-self: stretch; } }

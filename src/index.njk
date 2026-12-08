@@ -11,11 +11,10 @@ chiusura_alt: Libro antico aperto su due pagine con xilografie di fornelli e ala
 {#- type: product. deal: hero product (photograph), moments photo-chapters (the catalogue) and word-highlight (the third paragraph), brand-band on the Valutazioni section -#}
 <section class="hero hero--product" data-enter aria-labelledby="hero-h">
   <div class="wrap"><div class="hero-text hero__in">
-    <div class="hero__head">
-      <div>
-        <h1 id="hero-h">{{ sito.tagline }}</h1>
-      </div>
-      <div class="btn-row"><a class="btn btn--primary" href="/catalogo/">Sfoglia il catalogo<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+    <div class="hero__copy">
+      <p class="eyebrow">Libreria antiquaria online</p>
+      <h1 id="hero-h">{{ sito.tagline | replace('e rari', '<em>e rari</em>') | safe }}</h1>
+      <div class="btn-row"><a class="btn btn--primary" href="/catalogo/">Sfoglia il catalogo</a></div>
     </div>
     <div class="hero__stage">
       {% img '/img/libri/mattioli-opera-1674/piante.jpg', 'Libri antichi: volume aperto su due pagine con xilografie di piante', '(max-width: 639px) 260vw, (min-width: 1360px) 1280px, 100vw', 'eager' %}
@@ -26,19 +25,19 @@ chiusura_alt: Libro antico aperto su due pagine con xilografie di fornelli e ala
 <section class="section" id="chi-siamo" style="--hm: 2" aria-labelledby="chi-h">
   <div class="wrap grid grid--top">
     <div class="span-7">
-      <div class="section-head"><h2 id="chi-h">{{ sito.nome }}</h2></div>
-      <div class="prose">
+      <div class="section-head"><span class="chap" aria-hidden="true">I</span><h2 id="chi-h">{{ sito.nome }}</h2></div>
+      <div class="prose prose--cap">
         <p>{{ testi.home[0] }}</p>
         <p>{{ testi.home[1] }}</p>
       </div>
     </div>
-    <figure class="fig span-5 start-8" style="--fig-r-d: 4 / 5">{% img '/img/sito/lettore-sulla-scala.jpg', 'Dipinto di un uomo che legge un libro in cima a una scala, in una biblioteca', '(min-width: 1360px) 519px, (min-width: 1024px) 40vw, 100vw', 'lazy' %}</figure>
+    <figure class="fig span-5 start-8" style="--fig-r-d: 1 / 1">{% img '/img/sito/lettore-sulla-scala.jpg', 'Dipinto di un uomo che legge un libro in cima a una scala, in una biblioteca', '(min-width: 1360px) 519px, (min-width: 1024px) 40vw, 100vw', 'lazy' %}</figure>
   </div>
 </section>
 
 <section class="section" id="catalogo" data-moment="photo-chapters" aria-labelledby="catalogo-h">
   <div class="wrap mo-ph">
-    <div class="mo-ph__head"><h2 id="catalogo-h">Catalogo</h2></div>
+    <div class="mo-ph__head"><span class="chap" aria-hidden="true">II</span><h2 id="catalogo-h">Catalogo</h2></div>
     <ol class="mo-ph__list">
       {%- for libro in collections.libri %}
       <li class="mo-ph__ch">
@@ -56,13 +55,13 @@ chiusura_alt: Libro antico aperto su due pagine con xilografie di fornelli e ala
 <section class="section ground-brand" id="valutazioni" style="--hm: 2" aria-labelledby="valutazioni-h">
   <div class="wrap grid grid--top">
     <div class="span-7">
-      <div class="section-head"><h2 id="valutazioni-h">{{ testi.valutazioni.valutazioni.titolo }}</h2></div>
+      <div class="section-head"><span class="chap" aria-hidden="true">III</span><h2 id="valutazioni-h">{{ testi.valutazioni.valutazioni.titolo }}</h2></div>
       <div class="prose">
         <p>{{ testi.valutazioni.valutazioni.testo }}</p>
         <p><a class="link" href="/valutazioni-e-acquisto/">Valutazioni e Acquisto di Libri Antichi</a></p>
       </div>
     </div>
-    <figure class="fig span-5 start-8" style="--fig-r-d: 4 / 5">{% img '/img/sito/manoscritto-rubriche.jpg', 'Pagina di un manoscritto medievale con lettere iniziali e rubriche in rosso', '(min-width: 1360px) 519px, (min-width: 1024px) 40vw, 100vw', 'lazy' %}</figure>
+    <figure class="fig span-5 start-8" style="--fig-r-d: 1 / 1">{% img '/img/sito/manoscritto-rubriche.jpg', 'Pagina di un manoscritto medievale con lettere iniziali e rubriche in rosso', '(min-width: 1360px) 519px, (min-width: 1024px) 40vw, 100vw', 'lazy' %}</figure>
   </div>
 </section>
 

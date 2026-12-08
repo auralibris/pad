@@ -30,14 +30,14 @@ lightbox: true
 <section class="section libro-sec" style="--hm: 2" {% if loop.first %}id="descrizione" aria-labelledby="descr-h"{% else %}aria-label="Descrizione"{% endif %}>
   <div class="wrap">
     {%- if loop.first %}
-    <div class="section-head"><h2 id="descr-h">Descrizione</h2></div>
+    <div class="section-head"><span class="chap" aria-hidden="true">I</span><h2 id="descr-h">Descrizione</h2></div>
     {%- endif %}
     <div class="libro-testo">
       {%- if loop.first %}<p class="libro-titolo">{{ titolo }}</p>{% endif %}
       {{ gruppo | join('') | safe }}
     </div>
     {%- if unita %}
-    <div class="section-head" id="immagini"><h2 id="img-h">Immagini</h2></div>
+    <div class="section-head" id="immagini"><span class="chap" aria-hidden="true">II</span><h2 id="img-h">Immagini</h2></div>
     <div class="grid galleria galleria--{{ immagini.length if immagini.length < 5 else 4 }}">
       {%- asyncEach i in immagini %}
       <a class="fig galleria__item" href="{% imgurl i %}" data-lightbox data-alt="{{ titolo_breve }}, {{ anno }}: immagine {{ loop.index + 1 }}" style="--fig-r-d: {% ratio i %}; --fig-r-m: {% ratio i %}">{% img i, titolo_breve + ', ' + anno + ': immagine ' + (loop.index + 1), '(min-width: 1360px) 628px, (min-width: 640px) 50vw, 100vw', 'lazy' %}</a>
@@ -51,7 +51,7 @@ lightbox: true
 {%- if immagini.length and not unita %}
 <section class="section" id="immagini" style="--h: {{ 1 if immagini.length < 4 else 2 }}; --hm: {{ 1 if immagini.length < 4 else 2 }}" aria-labelledby="img-h">
   <div class="wrap">
-    <div class="section-head"><h2 id="img-h">Immagini</h2></div>
+    <div class="section-head"><span class="chap" aria-hidden="true">II</span><h2 id="img-h">Immagini</h2></div>
     <div class="grid galleria galleria--{{ immagini.length if immagini.length < 5 else 4 }}">
       {%- asyncEach i in immagini %}
       <a class="fig galleria__item" href="{% imgurl i %}" data-lightbox data-alt="{{ titolo_breve }}, {{ anno }}: immagine {{ loop.index + 1 }}" style="--fig-r-d: {% ratio i %}; --fig-r-m: {% ratio i %}">{% img i, titolo_breve + ', ' + anno + ': immagine ' + (loop.index + 1), '(min-width: 1360px) 628px, (min-width: 640px) 50vw, 100vw', 'lazy' %}</a>

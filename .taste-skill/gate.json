@@ -1,35 +1,18 @@
 {
- "start": "2026-12-08T09:16:20.327Z",
- "round": 1,
+ "start": "2026-12-08T09:49:59.624Z",
+ "round": 0,
  "idle": 0,
  "errors": 0,
  "status": "pass",
  "history": [
   {
-   "at": "2026-12-08T09:18:10.744Z",
-   "mode": "manual",
-   "status": "fail",
-   "fails": 5,
-   "round": 1,
-   "reused": false,
-   "stopHookActive": false
-  },
-  {
-   "at": "2026-12-08T09:18:20.726Z",
+   "at": "2026-12-08T09:51:48.178Z",
    "mode": "manual",
    "status": "pass",
    "fails": 0,
-   "round": 1,
-   "reused": true,
+   "round": 0,
+   "reused": false,
    "stopHookActive": false
-  },
-  {
-   "at": "2026-12-08T09:18:38.010Z",
-   "mode": "hook",
-   "host": "claude",
-   "decision": "allow",
-   "reason": "no build is active here",
-   "stopHookActive": true
   }
  ],
  "max": 3,
@@ -38,18 +21,14 @@
   "url": null,
   "root": "_site",
   "kind": "product",
-  "category": null,
-  "primary": null,
+  "category": "libri antichi e rari",
+  "primary": "Sfoglia il catalogo",
   "rounds": 3,
-  "start": "2026-12-08T09:16:20.327Z",
+  "start": "2026-12-08T09:49:59.624Z",
   "by": "gate.mjs --start"
  },
  "manual": true,
- "roundKey": "f99156a3f96bee53:5c5b5510",
- "roundFree": false,
- "idleFree": false,
- "blockKey": null,
- "fp": "f99156a3f96bee53",
+ "fp": "d56514e5f6599576",
  "page": "_site/index.html",
  "found": {
   "fails": [
@@ -86,6 +65,23 @@
     ]
    },
    {
+    "check": "section-gaps",
+    "where": "section#chi-siamo / section#catalogo",
+    "msg": "360px between these sections, +145% against the median 147px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "section#chi-siamo / section#catalogo"
+    ]
+   },
+   {
     "check": "phone-number",
     "where": "div.grid > div.span-3.footer__col:nth-of-type(4) > ul > li:nth-of-type(1) \"+39 335 18 32 351\"",
     "msg": "a phone number in international format: \"+39 335 18 32 351\"; a visitor can dial it and reach a stranger (and 1 more like it: div.span-3.footer__col:nth-of-type(4) > ul > li:nth-of-type(1) > a)",
@@ -102,23 +98,43 @@
     ]
    },
    {
-    "check": "section-gaps",
-    "where": "section#chi-siamo / section#catalogo",
-    "msg": "560px between these sections, +348% against the median 125px",
-    "fix": "use one gap between sections (all within 25% of each other)",
+    "check": "hero-lines",
+    "where": "section.hero h1",
+    "msg": "the check fills the h1 to 40 characters (this hero's maxChars in heroes.json), not the page's own: it takes 3 lines at 390, 2 at most",
+    "fix": "the check fills the h1 to this hero's maxChars, not your own: take the next type pairing the deal printed (start.mjs); when the h1 is final and fits, waive it (target: section.hero h1)",
     "widths": [
      390
     ],
-    "from": "consistency",
+    "from": "layout",
     "ids": [
-     "section-gaps"
+     "hero-lines"
     ],
     "wheres": [
-     "section#chi-siamo / section#catalogo"
+     "section.hero h1"
     ]
    }
   ],
   "warns": [
+   {
+    "check": "nav",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(5) > a.nav__link \"Contatti\"",
+    "msg": "the nav is lopsided: its last item ends 12px inside the content's edge (1360px), while its first starts on the other edge",
+    "fix": "start the nav's first item and end its last on the content's two edges",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "overlap-text",
+    "where": "div.hero-text.hero__in > div.hero__copy > div.btn-row > a.btn.btn--primary \"SFOGLIA IL CATALOGO\"",
+    "msg": "jammed against the heading \"Libri antichi e rari\": 8px from its line, where the letters' descenders reach",
+    "fix": "move the box off the text (or the text off the box)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
    {
     "check": "scroll-reveal",
     "where": "section#tradizione > div.wrap > p.mo-wh__text \"Il nostro lavoro è guidato dalla volontà\"",
@@ -132,7 +148,7 @@
    },
    {
     "check": "scroll-reveal",
-    "where": "section#catalogo \"Catalogo 02 / 03 Mattioli Pietro Andrea \"",
+    "where": "section#catalogo \"II Catalogo II / III Mattioli Pietro And\"",
     "msg": "starts \"opacity\" (0.4 s) the moment it is scrolled into view (an IntersectionObserver) on div.mo-ph__words (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
     "widths": [
@@ -143,7 +159,7 @@
    },
    {
     "check": "pinned",
-    "where": "section#catalogo > div.wrap.mo-ph \"Catalogo 03 / 03 Mattioli Pietro Andrea \"",
+    "where": "section#catalogo > div.wrap.mo-ph \"II Catalogo III / III Mattioli Pietro An\"",
     "msg": "held on screen for 2 screens of scroll (position: sticky) while the page moves on (inside a dealt moment's section, [data-moment]: expected on every kind, two moments at most, house rule; its still is judged under reduced motion)",
     "fix": "let the section scroll with the page",
     "widths": [
@@ -154,8 +170,8 @@
    },
    {
     "check": "copy-buttons",
-    "where": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Sfoglia il catalogo\"",
-    "msg": "\"Sfoglia il catalogo\" does not start with a verb (book, buy, try, start, get, see...)",
+    "where": "div.hero-text.hero__in > div.hero__copy > div.btn-row > a.btn.btn--primary \"SFOGLIA IL CATALOGO\"",
+    "msg": "\"SFOGLIA IL CATALOGO\" does not start with a verb (book, buy, try, start, get, see...)",
     "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")",
     "widths": [
      1440
@@ -164,18 +180,8 @@
    },
    {
     "check": "section-gaps",
-    "where": "section#chi-siamo / section#catalogo",
-    "msg": "229px between these sections, +57% against the median 146px",
-    "fix": "use one gap between sections (all within 25% of each other)",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "section-gaps",
     "where": "section#catalogo / section#valutazioni",
-    "msg": "uneven space at the edge of a band: 32px outside its edge, 114px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "msg": "uneven space at the edge of a band: 32px outside its edge, 115px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
      1440,
@@ -184,10 +190,20 @@
     "from": "consistency"
    },
    {
-    "check": "action-repeat",
-    "where": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"sfoglia il catalogo\"",
-    "msg": "\"sfoglia il catalogo\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
-    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "check": "photo-set",
+    "where": "div.wrap.grid > figure.fig.span-5 > picture > img \"8gMLkuyE2J-960.webp\"",
+    "msg": "7 photographs in more than one look: lightness from 0.15 to 0.59; saturation from 0.14 to 0.72; the odd one out is 8gMLkuyE2J-960.webp",
+    "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "label-centre",
+    "where": "div.hero-text.hero__in > div.hero__copy > div.btn-row > a.btn.btn--primary \"SFOGLIA IL CATALOGO\"",
+    "msg": "its label sits 24px off-centre (33px of room at the left, 57px at the right) (and 1 more like it: \"SFOGLIA IL CATALOGO\")",
+    "fix": "centre the label in its button, or fill the empty side with an icon",
     "widths": [
      1440
     ],
@@ -215,8 +231,8 @@
    },
    {
     "check": "proximity",
-    "where": "section#chi-siamo > div.wrap.grid > figure.fig.span-5 \"Aura Libris Aura Libris è una libreria a\"",
-    "msg": "stacked at this width, the visual starts 15px under the text and buttons above it (\"Aura Libris Aura Libris è una \"): it reads glued to them",
+    "where": "section#chi-siamo > div.wrap.grid > figure.fig.span-5 \"I Aura Libris Aura Libris è una libreria\"",
+    "msg": "stacked at this width, the visual starts 16px under the text and buttons above it (\"I Aura Libris Aura Libris è un\"): it reads glued to them",
     "fix": "give the stacked split the section's own gap between text and visual (40px or more on a phone)",
     "widths": [
      390
@@ -226,7 +242,7 @@
    {
     "check": "photo-set",
     "where": "div.wrap.grid > figure.fig.span-5 > picture > img \"8gMLkuyE2J-480.webp\"",
-    "msg": "6 photographs in more than one look: lightness from 0.19 to 0.73; saturation from 0.12 to 0.69; the odd one out is 8gMLkuyE2J-480.webp",
+    "msg": "6 photographs in more than one look: lightness from 0.15 to 0.74; saturation from 0.12 to 0.71; the odd one out is 8gMLkuyE2J-480.webp",
     "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
     "widths": [
      390
@@ -236,8 +252,8 @@
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 107,
-   "layout": 3
+   "consistency": 105,
+   "layout": 4
   }
  },
  "open": [],
@@ -277,6 +293,24 @@
    "reason": "client's verbatim copy, user asked not to modify it: the headings are the original page and section names"
   },
   {
+   "check": "section-gaps",
+   "where": "section#chi-siamo / section#catalogo",
+   "msg": "360px between these sections, +145% against the median 147px",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "section#chi-siamo / section#catalogo"
+   ],
+   "reason": "the client's verbatim paragraphs fill about one and a quarter phone screens: no legal height fits, so the section keeps two screens"
+  },
+  {
    "check": "phone-number",
    "where": "div.grid > div.span-3.footer__col:nth-of-type(4) > ul > li:nth-of-type(1) \"+39 335 18 32 351\"",
    "msg": "a phone number in international format: \"+39 335 18 32 351\"; a visitor can dial it and reach a stranger (and 1 more like it: div.span-3.footer__col:nth-of-type(4) > ul > li:nth-of-type(1) > a)",
@@ -294,23 +328,23 @@
    "reason": "client's real business contact data; the user asked to keep content unchanged; P.IVA is legally required on Italian commercial sites"
   },
   {
-   "check": "section-gaps",
-   "where": "section#chi-siamo / section#catalogo",
-   "msg": "560px between these sections, +348% against the median 125px",
-   "fix": "use one gap between sections (all within 25% of each other)",
+   "check": "hero-lines",
+   "where": "section.hero h1",
+   "msg": "the check fills the h1 to 40 characters (this hero's maxChars in heroes.json), not the page's own: it takes 3 lines at 390, 2 at most",
+   "fix": "the check fills the h1 to this hero's maxChars, not your own: take the next type pairing the deal printed (start.mjs); when the h1 is final and fits, waive it (target: section.hero h1)",
    "widths": [
     390
    ],
-   "from": "consistency",
+   "from": "layout",
    "ids": [
-    "section-gaps"
+    "hero-lines"
    ],
    "wheres": [
-    "section#chi-siamo / section#catalogo"
+    "section.hero h1"
    ],
-   "reason": "the client's verbatim paragraphs fill about one and a quarter phone screens: no legal height fits, so the section keeps two screens"
+   "reason": "the h1 is the client's own 3-word tagline; the check pads it to 40 characters, which no 56px+ editorial headline fits in 2 lines at 390"
   }
  ],
- "warnCount": 11,
- "at": "2026-12-08T09:18:20.727Z"
+ "warnCount": 13,
+ "at": "2026-12-08T09:51:48.179Z"
 }

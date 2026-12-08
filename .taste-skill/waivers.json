@@ -18,5 +18,10 @@
     "check": "section-gaps",
     "target": "section#chi-siamo / section#catalogo",
     "reason": "the client's verbatim paragraphs fill about one and a quarter phone screens: no legal height fits, so the section keeps two screens"
+  },
+  {
+    "check": "hero-lines",
+    "target": "section.hero h1",
+    "reason": "the h1 is the client's own 3-word tagline; the check pads it to 40 characters, which no 56px+ editorial headline fits in 2 lines at 390"
   }
 ]
