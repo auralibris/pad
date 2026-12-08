@@ -40,6 +40,9 @@ permalink: "/catalogo/{{ libro.fileSlug }}/"
           </ul>
           {%- endif %}
         </div>
+        {%- if d.stato != 'venduto' and d.prezzo %}
+        <p class="scheda__prezzo">{{ testi.libro.prezzo | replace('{prezzo}', d.prezzo | euro) }}</p>
+        {%- endif %}
         <div class="btn-row">
           {% email "btn btn--primary", testi.libro.richiedi_informazioni, testi.libro.oggetto_email + ': ' + d.autore + ', ' + d.anno %}
           {% telefono "btn btn--secondary", testi.ui.chiama %}

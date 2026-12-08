@@ -88,6 +88,10 @@ content:
         label: Anno
         type: number
         required: true
+      - name: prezzo
+        label: Prezzo (euro)
+        description: Solo il numero, ad esempio 2500. Compare nella scheda del libro tra le foto e i pulsanti; lasciato vuoto, il prezzo non compare. Non compare per i libri venduti.
+        type: number
       - name: copertina
         label: Foto di copertina
         description: La foto principale, mostrata nel catalogo e in cima alla scheda.
