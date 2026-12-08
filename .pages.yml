@@ -33,7 +33,7 @@ content:
         required: true
       - name: note_tipografiche
         label: Note tipografiche
-        description: Luogo, stampatore e anno, ad esempio "Basileae : sumptibus Joannis König, 1674."
+        description: 'Luogo, stampatore e anno, ad esempio "Basileae : sumptibus Joannis König, 1674."'
         type: text
       - name: anno
         label: Anno
