@@ -257,9 +257,6 @@ content:
             description: "Elenco di paragrafi: uno per voce."
             type: text
             list: true
-          - name: dichiarazione
-            label: "Dichiarazione"
-            type: text
       - name: catalogo
         label: "Catalogo"
         type: object
