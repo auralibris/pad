@@ -34,7 +34,7 @@ Il sito è solo in italiano. Le pagine hanno indirizzi fissi, scritti nel `perma
 ## Testi e immagini delle pagine
 
 - I testi del cliente sono in `src/_data/testi.json`, invariati; lo stesso file contiene anche le scritte dell'interfaccia (menu, pulsanti, ricerca, galleria, titoli e descrizioni delle pagine, testi alternativi delle immagini). Nei modelli si usano come `testi.home.titolo`, ecc.
-- Nei testi i segnaposto `{titolo_breve}` e `{anno}` (titolo delle schede) vanno lasciati com'erano.
+- Nei testi i segnaposto `{autore}` e `{anno}` (titolo delle schede) vanno lasciati com'erano.
 - `src/_data/foto.json` associa a ogni immagine delle pagine il suo percorso (`home_hero`, `chi_siamo`, `valutazioni_hero`, `valutazioni_valutazioni`, `valutazioni_acquisto`, `condivisione`). Per cambiare una foto si carica il file in `src/img/sito/` e si cambia il percorso.
 - In Pages CMS ci sono le voci "Testi del sito", "Foto del sito" e "Dati dell'azienda", oltre alla collezione "Libri".
 
@@ -44,7 +44,8 @@ Ogni libro è un file `src/libri/<nome>.md` con questa forma:
 
 ```
 ---
-titolo_breve: Mattioli Pietro Andrea
+autore: Mattioli Pietro Andrea
+titolo_breve: Opera quae extant omnia
 titolo: |-
   Titolo completo dell'opera
 note_tipografiche: |-
@@ -66,7 +67,7 @@ descrizione: |-
 - `copertina`: foto principale (catalogo e cima della scheda). `immagini`: le altre foto, non ripetere la copertina.
 - `ordine`: i numeri più alti compaiono per primi nel catalogo.
 - `descrizione`: la descrizione del libro (paragrafi separati da una riga vuota; si può usare la formattazione Markdown).
-- `titolo_breve`, `titolo` e `note_tipografiche` sono dati bibliografici. Non c'è il prezzo: il sito non lo mostra.
+- `autore`, `titolo_breve`, `titolo` e `note_tipografiche` sono dati bibliografici. Nel catalogo ogni libro mostra l'autore, sotto il titolo breve e sotto ancora le note tipografiche (luogo di stampa e anno). Non c'è il prezzo: il sito non lo mostra.
 - Il libro compare automaticamente nel catalogo e ha la sua pagina.
 
 ### Con Pages CMS (consigliato, da browser)
