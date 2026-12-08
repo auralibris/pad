@@ -281,14 +281,15 @@ body { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: col
 body > main { flex: 1 0 auto; }
 
 
-/* Running text is justified in every section, as the client asked; hyphenation (the page is lang="it")
-   keeps the word gaps even. Labels, tile captions and status lines keep the kit's alignment. */
+/* Running text is justified in every section, as the client asked. Labels, tile captions and status
+   lines keep the kit's alignment. */
 main p:not(.eyebrow, .tile__name, .tile__titolo, .tile__facts, .cerca__vuoto, .prezzo),
 main .libro-testo li {
   text-align: justify;
-  hyphens: auto;
-  -webkit-hyphens: auto;
 }
+/* No word is ever split with a hyphen at the end of a line, in text or headings (the client's request);
+   this outweighs the kit's hyphenation of long words in headings. */
+body, body * { hyphens: manual; -webkit-hyphens: manual; }
 
 /* Home: the photograph is a thin band under the title, as the client asked, and the hero ends with it
    instead of filling the first screen. */
