@@ -1,5 +1,6 @@
 {
   "nome": "Aura Libris",
+  "url": "https://auralibris.com",
   "tagline": "Libri antichi e rari",
   "telefono_visibile": "+39 335 18 32 351",
   "telefono_fallback": "visibile con JavaScript attivo",

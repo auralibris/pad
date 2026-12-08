@@ -82,10 +82,12 @@ Il repository è `github.com/auralibris/pad`. Il codice parte da un ramo `sito`;
 
 ## Collegare un dominio proprio
 
+Il dominio attuale è `auralibris.com` (già impostato in `src/CNAME`).
+
 1. Creare il file `src/CNAME` con una sola riga: il dominio, ad esempio `www.auralibris.it`.
 2. Presso chi gestisce il dominio configurare il DNS: per un sottodominio come `www` un record `CNAME` verso `auralibris.github.io`; per il dominio nudo quattro record `A` verso 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153.
 3. In Settings > Pages inserire il dominio e attivare "Enforce HTTPS".
-4. Con `src/CNAME` presente il workflow passa da solo al prefisso `/` (il sito sta alla radice del dominio). Se si preferisce impostarlo a mano, si cambia il valore `/pad/` nel passaggio "Build" di `.github/workflows/deploy.yml` (variabile `PATH_PREFIX`). Infine si può attivare la riga `canonical` in `src/_includes/layouts/base.njk` con l'indirizzo definitivo.
+4. Con `src/CNAME` presente il workflow passa da solo al prefisso `/` (il sito sta alla radice del dominio). Se si preferisce impostarlo a mano, si cambia il valore `/pad/` nel passaggio "Build" di `.github/workflows/deploy.yml` (variabile `PATH_PREFIX`). L'indirizzo definitivo (`url` in `src/_data/sito.json`) serve per i tag `canonical` e `og:url`/`og:image`: se cambia il dominio, si aggiornano sia `src/CNAME` sia `url`.
 
 ## Dati dell'azienda e protezione dell'email
 

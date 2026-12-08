@@ -12,11 +12,12 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="{{ titolo_pagina }}">
 <meta property="og:description" content="{{ descrizione }}">
-<meta property="og:image" content="{{ '/share.jpg' | htmlBaseUrl }}">
+<meta property="og:url" content="{{ sito.url }}{{ page.url }}">
+<meta property="og:image" content="{{ sito.url }}/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png" type="image/png">
 <meta name="theme-color" content="#f3eee4">
-{#- <link rel="canonical" href="https://IL-DOMINIO-DEL-CLIENTE/"> : add it once the custom domain is known -#}
+<link rel="canonical" href="{{ sito.url }}{{ page.url }}">
 <meta name="site-kind" content="other">
 <meta name="page-type" content="product">
 <link rel="preconnect" href="https://fonts.googleapis.com">
