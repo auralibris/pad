@@ -168,8 +168,8 @@ html:not([data-motion="off"]) .btn:active { transform: translateY(1px); }
 
 
 /* Home intro: the text block sits level with the tall painting instead of leaving a void beside it. */
-#chi-siamo .wrap, #valutazioni .wrap { align-items: start; }
-@media (min-width: 1024px) { #chi-siamo .prose p, #valutazioni .prose p { font-size: 1.3rem; line-height: 1.55; } }
+#chi-siamo .wrap { align-items: start; }
+@media (min-width: 1024px) { #chi-siamo .prose p { font-size: 1.3rem; line-height: 1.55; } }
 @media (min-width: 1024px) { .nav__links { justify-content: flex-end; } }
 
 /* Catalogue tiles: author, short title, then price, then imprint: one placement for every tile. */
@@ -296,3 +296,8 @@ main > section.hero--product { height: auto; min-height: 0; }
 main > section.hero--product .hero__stage.hero__stage:has(> picture) {
   flex: none; aspect-ratio: auto; min-height: 0; height: clamp(160px, 22vw, 320px); margin-bottom: 0;
 }
+
+/* Valutazioni: two text-only sections (no photographs), so they sit closer together and the heading
+   is closer to its paragraph. */
+main > section#valutazioni, main > section#acquisto { --flow-pad: clamp(20px, 2vw, 32px); --bar: 0px; }
+:is(#valutazioni, #acquisto) .section-head { --head-gap: var(--s-5); }
