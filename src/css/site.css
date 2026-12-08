@@ -11,12 +11,13 @@ picture { display: block; }
 a.tile:hover .tile__media > picture > img { transform: scale(1.03); }
 .panel > picture > img { width: 100%; height: 100%; object-fit: cover; }
 
-/* The client's monogram as the logo mark (the footer shows the name, with the light monogram in its own column). */
+/* The client's monogram as the logo mark (the footer shows the name with the light monogram beside it). */
 .nav__logo img { height: 36px; width: 36px; }
 .footer__brand { font-size: 48px; gap: var(--s-3); }
-/* Footer: the light round monogram sits in its own column, top-aligned with the others. */
-.footer__mark img { display: block; width: 112px; height: 112px; }
-@media (max-width: 639px) { .footer__mark img { width: 72px; height: 72px; } }
+/* Footer: the light round monogram sits right beside the name. */
+.footer__testa { display: flex; align-items: center; gap: var(--s-5); align-self: start; }
+.footer__mark { display: block; flex: none; width: 112px; height: 112px; }
+@media (max-width: 639px) { .footer__testa { gap: var(--s-4); } .footer__mark { width: 72px; height: 72px; } }
 @media (max-width: 639px) { .nav__logo img { height: 28px; width: 28px; } .footer__brand { font-size: 30px; } }
 
 /* A framed photograph in a split: one ratio, square-ish corners from the kit. */
@@ -277,12 +278,6 @@ main > section.hero--testo + .section { padding-top: 0; }
 body { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
 body > main { flex: 1 0 auto; }
 
-/* Below 1024 the kit puts the brand on a row of its own: the logo joins it on the right instead of
-   taking a row of its own. */
-@media (max-width: 1023px) {
-  .footer .grid > .span-4 { grid-column: 1 / span 8; align-self: center; }
-  .footer .grid > .footer__mark { grid-column: 9 / -1; justify-self: end; align-self: center; }
-}
 
 /* Running text is justified in every section, as the client asked; hyphenation (the page is lang="it")
    keeps the word gaps even. Labels, tile captions and status lines keep the kit's alignment. */
@@ -291,4 +286,11 @@ main .libro-testo li {
   text-align: justify;
   hyphens: auto;
   -webkit-hyphens: auto;
+}
+
+/* Home: the photograph is a thin band under the title, as the client asked, and the hero ends with it
+   instead of filling the first screen. */
+main > section.hero--product { height: auto; min-height: 0; }
+main > section.hero--product .hero__stage.hero__stage:has(> picture) {
+  flex: none; aspect-ratio: auto; min-height: 0; height: clamp(160px, 22vw, 320px); margin-bottom: 0;
 }

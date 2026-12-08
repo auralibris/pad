@@ -222,6 +222,16 @@ content:
               - name: titolo
                 label: "Titolo"
                 type: string
+          - name: non_trovata
+            label: "Non trovata"
+            type: object
+            fields:
+              - name: titolo
+                label: "Titolo"
+                type: string
+              - name: descrizione
+                label: "Descrizione"
+                type: string
       - name: home
         label: "Home"
         type: object
@@ -365,6 +375,19 @@ content:
             type: string
           - name: valutazioni_acquisto
             label: "Valutazioni acquisto"
+            type: string
+      - name: non_trovata
+        label: "Non trovata"
+        type: object
+        fields:
+          - name: titolo
+            label: "Titolo"
+            type: string
+          - name: testo
+            label: "Testo"
+            type: text
+          - name: pulsante
+            label: "Pulsante"
             type: string
 
   - name: foto_sito

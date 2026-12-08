@@ -39,6 +39,11 @@ export default function (eleventyConfig) {
   });
   eleventyConfig.on('eleventy.before', () => verCache.clear());
 
+  // One id per build, written to /versione.json and into every page. A page the browser kept in its cache
+  // (GitHub Pages lets browsers keep HTML for 10 minutes) asks for /versione.json and reloads itself once
+  // when a newer build is online (see the script at the end of base.njk).
+  eleventyConfig.addGlobalData('build', { id: Date.now().toString(36) });
+
   eleventyConfig.addPlugin(HtmlBasePlugin);
 
   // Files copied as they are: the design kit, the page CSS and the optional custom-domain file.
