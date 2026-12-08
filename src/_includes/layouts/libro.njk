@@ -15,14 +15,20 @@ lightbox: true
           {% telefono "btn btn--secondary", "Chiama" %}
         </div>
       </div>
+      {#- Gallery: the cover and the other photos all sit in the big frame, one shown at a time. Hovering or
+          focusing a thumbnail shows that photo in the frame; a click on a thumbnail or on the frame opens
+          the lightbox on it (src/js/lightbox.js). -#}
+      {%- set foto = [copertina].concat(immagini or []) %}
       <div class="hero-visual span-6 start-7 scheda-foto">
-        <a class="frame frame--photo scheda-foto__main" href="{% imgurl copertina %}" data-lightbox data-alt="{{ titolo_breve }}, {{ anno }}">
-          {% img copertina, titolo_breve + ', ' + anno, '(min-width: 1360px) 628px, 100vw', 'eager', 'frame__img' %}
+        <a class="frame frame--photo scheda-foto__main" href="{% imgurl copertina %}" {% if foto.length > 1 %}data-lightbox-main aria-label="Apri la galleria delle immagini"{% else %}data-lightbox data-alt="{{ titolo_breve }}, {{ anno }}"{% endif %}>
+          {%- asyncEach f in foto %}
+          <div class="scheda-foto__slide{% if loop.first %} is-on{% endif %}"{% if not loop.first %} aria-hidden="true"{% endif %}>{% img f, (titolo_breve + ', ' + anno) if loop.first else (titolo_breve + ', ' + anno + ': immagine ' + loop.index), '(min-width: 1360px) 628px, 100vw', 'eager' if loop.first else 'lazy' %}</div>
+          {%- endeach %}
         </a>
-        {%- if immagini.length %}
-        <ul class="scheda-foto__thumbs" role="list" style="--n: {{ immagini.length if immagini.length < 6 else 5 }}">
-          {%- asyncEach i in immagini %}
-          <li><a class="fig" href="{% imgurl i %}" data-lightbox data-alt="{{ titolo_breve }}, {{ anno }}: immagine {{ loop.index + 1 }}">{% img i, titolo_breve + ', ' + anno + ': immagine ' + (loop.index + 1), '120px', 'lazy' %}</a></li>
+        {%- if foto.length > 1 %}
+        <ul class="scheda-foto__thumbs" role="list" style="--n: {{ foto.length if foto.length < 6 else 5 }}">
+          {%- asyncEach f in foto %}
+          <li><a class="fig{% if loop.first %} is-on{% endif %}" href="{% imgurl f %}" data-lightbox data-alt="{{ titolo_breve }}, {{ anno }}{% if not loop.first %}: immagine {{ loop.index }}{% endif %}">{% img f, titolo_breve + ', ' + anno + ': immagine ' + loop.index, '120px', 'lazy' %}</a></li>
           {%- endeach %}
         </ul>
         {%- endif %}

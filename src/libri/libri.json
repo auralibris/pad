@@ -1,8 +1,6 @@
 {
   "layout": "layouts/libro.njk",
   "tags": "libri",
-  "chiusura_img": "/img/sito/manoscritto-rubriche.jpg",
-  "chiusura_alt": "Pagina di un manoscritto medievale con lettere iniziali e rubriche in rosso",
   "eleventyComputed": {
     "permalink": "{% if pubblicato === false %}false{% else %}/catalogo/{{ page.fileSlug }}/{% endif %}",
     "titolo_pagina": "{{ titolo_breve }}, {{ anno }}: libri antichi e rari, Aura Libris",
