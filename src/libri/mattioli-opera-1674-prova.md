@@ -1,5 +1,6 @@
 ---
-titolo_breve: Mattioli Pietro Andrea (prova)
+autore: Mattioli Pietro Andrea (prova)
+titolo_breve: Opera quae extant omnia
 titolo: 'Petri Andreae Matthioli. Opera quae extant omnia: hoc est, Commentarii in 6. libros Pedacii Dioscoridis Anazarbei de medica materia: adjectis in margine variis Graeci textus lectionibus [...] a Casparo Bauhino [...] aucti [...] Adjectis plantarum iconibus [...]De ratione distillandi aquas ex omnibus plantis [...]Item Apologia in Amatum Lusitanum [...] Epistolarum medicinalium libri quinque. Dialogus de morbo Gallico. Cum locupletissimis indicibus [...]'
 note_tipografiche: 'Basileae : sumptibus Joannis König, 1674.'
 anno: 1674

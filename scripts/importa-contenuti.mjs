@@ -36,7 +36,7 @@ for (const b of libri) {
   const dir = `/img/libri/${b.file}/`;
   const fm = [
     '---',
-    `titolo_breve: ${b.breve}`,
+    `autore: ${b.breve}`,
     `titolo: ${block(titolo)}`,
     `note_tipografiche: ${block(note)}`,
     `anno: ${b.anno}`,

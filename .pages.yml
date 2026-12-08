@@ -24,16 +24,21 @@ content:
     format: yaml-frontmatter
     filename: "{primary}.md"
     view:
-      fields: [titolo_breve, anno, stato, pubblicato]
-      primary: titolo_breve
+      fields: [autore, titolo_breve, anno, stato, pubblicato]
+      primary: autore
       sort: [ordine]
       default:
         sort: ordine
         order: desc
     fields:
+      - name: autore
+        label: Autore
+        description: Compare nel catalogo e come titolo della scheda del libro, ad esempio "Mattioli Pietro Andrea".
+        type: string
+        required: true
       - name: titolo_breve
-        label: Etichetta breve (autore)
-        description: Compare nelle schede del catalogo, ad esempio "Mattioli Pietro Andrea".
+        label: Titolo breve
+        description: Compare nel catalogo sotto l'autore, ad esempio "Opera quae extant omnia".
         type: string
         required: true
       - name: titolo

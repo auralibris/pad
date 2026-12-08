@@ -4,8 +4,8 @@
     deal: hero product (photograph), nav nav-cards, close close-photo, footer footer-dark, rhythm brand-band, buttons solid, mark: the client's own monogram
     palette: the client's own colours (paper, ink, rubric red), type: Instrument Serif / Instrument Sans, radius soft -#}
 {%- if pagina == 'libro' %}
-  {%- set titolo_pagina = testi.meta.libro.titolo | replace('{titolo_breve}', libro.data.titolo_breve) | replace('{anno}', libro.data.anno) %}
-  {%- set descrizione = libro.data.titolo_breve + '. ' + libro.data.note_tipografiche %}
+  {%- set titolo_pagina = testi.meta.libro.titolo | replace('{autore}', libro.data.autore) | replace('{anno}', libro.data.anno) %}
+  {%- set descrizione = libro.data.autore + '. ' + libro.data.note_tipografiche %}
 {%- else %}
   {%- set titolo_pagina = testi.meta[pagina].titolo %}
   {%- set descrizione = testi.meta[pagina].descrizione %}
