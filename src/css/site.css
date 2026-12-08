@@ -11,9 +11,12 @@ picture { display: block; }
 a.tile:hover .tile__media > picture > img { transform: scale(1.03); }
 .panel > picture > img { width: 100%; height: 100%; object-fit: cover; }
 
-/* The client's monogram as the logo mark (the footer shows the name only). */
+/* The client's monogram as the logo mark (the footer shows the name, with the light monogram in its own column). */
 .nav__logo img { height: 36px; width: 36px; }
 .footer__brand { font-size: 48px; gap: var(--s-3); }
+/* Footer: the light round monogram sits in its own column, top-aligned with the others. */
+.footer__mark img { display: block; width: 112px; height: 112px; }
+@media (max-width: 639px) { .footer__mark img { width: 72px; height: 72px; } }
 @media (max-width: 639px) { .nav__logo img { height: 28px; width: 28px; } .footer__brand { font-size: 30px; } }
 
 /* A framed photograph in a split: one ratio, square-ish corners from the kit. */
@@ -224,12 +227,9 @@ main > section.section:not(.hero, .section--hero) > .wrap { height: auto; }
 @media (prefers-reduced-motion: reduce) { .frame.scheda-foto__main > .scheda-foto__slide, .scheda-foto__thumbs a::after { transition: none; } }
 
 /* ==========================================================================
-   Home logo, catalogue grid and search, text-only pages, book page, language switcher.
+   Catalogue grid and search, text-only pages, book page.
    ========================================================================== */
 
-/* Home: the round monogram beside the title, as tall as the title's line. */
-.hero__titolo { display: flex; align-items: center; gap: calc(var(--h1) * 0.16); }
-.hero__logo { flex: none; height: calc(var(--h1) * 0.86); width: calc(var(--h1) * 0.86); }
 .hero--product .hero__copy h1 { min-width: 0; }
 
 /* Pages whose hero is not a full screen: it takes its content's height (the kit's hero is exactly one screen). */
@@ -272,21 +272,13 @@ main > section.hero--testo + .section { padding-top: 0; }
   .scheda__media { grid-area: media; position: sticky; top: calc(var(--nav) + var(--s-6)); align-self: start; }
 }
 
-/* Language switcher: the codes in the bar, the full names in the phone menu. */
-.nav__lang ul { display: flex; gap: var(--s-1); margin: 0; padding: 0; list-style: none; }
-.nav__lang a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s-2); font-size: 0.9rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
-.nav__lang a:hover, .nav__lang a[aria-current] { color: var(--ink); }
-.nav__lang a[aria-current] { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
-.nav__lang-nome { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-@media (min-width: 1024px) { .nav__lang { margin-left: var(--s-4); } }
-@media (max-width: 1023px) {
-  .nav.is-open .nav__lang { display: block; border-bottom: 0; padding-top: var(--s-5); }
-  .nav.is-open .nav__lang ul { flex-wrap: wrap; gap: 0 var(--s-5); }
-  .nav.is-open .nav__lang a { padding: 0; font-size: 1.05rem; letter-spacing: 0; text-transform: none; }
-  .nav.is-open .nav__lang-code { display: none; }
-  .nav.is-open .nav__lang-nome { position: static; width: auto; height: auto; clip-path: none; }
-}
-
 /* A short page (Contatti) keeps its footer at the bottom of the window instead of a bare band under it. */
 body { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
 body > main { flex: 1 0 auto; }
+
+/* Below 1024 the kit puts the brand on a row of its own: the logo joins it on the right instead of
+   taking a row of its own. */
+@media (max-width: 1023px) {
+  .footer .grid > .span-4 { grid-column: 1 / span 8; align-self: center; }
+  .footer .grid > .footer__mark { grid-column: 9 / -1; justify-self: end; align-self: center; }
+}

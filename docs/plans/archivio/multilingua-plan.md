@@ -1,5 +1,7 @@
 # Piano: semplificazione delle pagine, catalogo, CMS esteso e sito multilingue
 
+- Annullato il multilingue su richiesta del proprietario: il sito resta solo in italiano.
+
 - Branch di lavoro: `sito`. Pubblicazione: richiesta di unione verso `main`, la unisce il proprietario.
 - Lingue: italiano (predefinito, alla radice `/`), inglese `/en/`, francese `/fr/`, spagnolo `/es/`, tedesco `/de/`.
 - Le traduzioni le fa Codex. I testi italiani del cliente restano invariati.

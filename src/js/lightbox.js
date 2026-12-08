@@ -4,7 +4,7 @@
 // a click on the big frame opens the lightbox on the photo it shows.
 const links = [...document.querySelectorAll('a[data-lightbox]')];
 if (links.length) {
-  // The labels come from the page (data-lb-* on the gallery), in the page's language.
+  // The labels come from the page (data-lb-* on the gallery).
   const lb = document.querySelector('[data-lb-chiudi]')?.dataset || {};
   const dlg = document.createElement('dialog');
   dlg.className = 'lb';

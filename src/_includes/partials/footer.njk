@@ -2,20 +2,21 @@
 <footer class="footer footer--dark ground-inverse" id="contact">
   <div class="wrap">
     <div class="grid">
-      <div class="span-6 stack-4">
-        <a class="nav__logo footer__brand" href="{{ 'home' | urlPagina(lingua.codice) }}"><span>{{ sito.nome }}</span></a>
+      <div class="span-4 stack-4">
+        <a class="nav__logo footer__brand" href="/"><span>{{ sito.nome }}</span></a>
       </div>
-      <div class="span-3 footer__col"><h3>{{ t.footer.informazioni }}</h3><ul>
-        <li><a href="{{ 'condizioni' | urlPagina(lingua.codice) }}">{{ t.nav.condizioni }}</a></li>
-        <li><a href="{{ 'valutazioni' | urlPagina(lingua.codice) }}">{{ t.footer.valutazioni }}</a></li>
+      <div class="span-2 footer__mark"><img src="/img/logo-monogramma-chiaro-sm.png" width="160" height="160" alt="" aria-hidden="true"></div>
+      <div class="span-3 footer__col"><h3>{{ testi.footer.informazioni }}</h3><ul>
+        <li><a href="/condizioni-di-vendita/">{{ testi.nav.condizioni }}</a></li>
+        <li><a href="/valutazioni-e-acquisto/">{{ testi.footer.valutazioni }}</a></li>
       </ul></div>
-      <div class="span-3 footer__col"><h3>{{ t.footer.contatti }}</h3><ul>
-        <li>{{ t.ui.cellulare }} {% telefono %}</li>
-        <li>{{ t.ui.email }} {% email %}</li>
+      <div class="span-3 footer__col"><h3>{{ testi.footer.contatti }}</h3><ul>
+        <li>{{ testi.ui.cellulare }} {% telefono %}</li>
+        <li>{{ testi.ui.email }} {% email %}</li>
       </ul></div>
     </div>
     <div class="footer__legal">
-      <span>&copy; {{ sito.anno }} {{ sito.nome }} &nbsp; {{ t.ui.piva }} {{ sito.piva }}</span>
+      <span>&copy; {{ sito.anno }} {{ sito.nome }} &nbsp; {{ testi.ui.piva }} {{ sito.piva }}</span>
     </div>
   </div>
 </footer>

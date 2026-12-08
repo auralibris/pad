@@ -1,14 +1,9 @@
 ---
 layout: layouts/base.njk
 pagina: condizioni
-pagination:
-  data: lingue.elenco
-  size: 1
-  alias: lingua
-permalink: "{{ pagina | urlPagina(lingua.codice) }}"
+permalink: "/condizioni-di-vendita/"
 ---
-{%- set t = testi[lingua.codice] %}
-{%- set c = t.condizioni %}
+{%- set c = testi.condizioni %}
 <section class="hero hero--libro hero--fluido hero--testo" data-enter aria-labelledby="hero-h">
   <div class="wrap">
     <div class="hero-text">

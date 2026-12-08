@@ -1,7 +1,7 @@
 [
  {
   "check": "phone-number",
-  "target": "div.grid > div.span-3.footer__col:nth-of-type(3) > ul > li:nth-of-type(1)",
+  "target": "div.grid > div.span-3.footer__col:nth-of-type(4) > ul > li:nth-of-type(1)",
   "reason": "client's real business contact data; the user asked to keep content unchanged; P.IVA is legally required on Italian commercial sites"
  },
  {
