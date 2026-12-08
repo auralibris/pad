@@ -4,13 +4,16 @@
 // a click on the big frame opens the lightbox on the photo it shows.
 const links = [...document.querySelectorAll('a[data-lightbox]')];
 if (links.length) {
+  // The labels come from the page (data-lb-* on the gallery), in the page's language.
+  const lb = document.querySelector('[data-lb-chiudi]')?.dataset || {};
   const dlg = document.createElement('dialog');
   dlg.className = 'lb';
-  dlg.setAttribute('aria-label', 'Immagini');
-  dlg.innerHTML = '<button class="lb__btn lb__close" type="button" aria-label="Chiudi">&times;</button>' +
-    '<button class="lb__btn lb__prev" type="button" aria-label="Immagine precedente">&#8249;</button>' +
+  dlg.setAttribute('aria-label', lb.lbEtichetta || '');
+  const attr = (s) => String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+  dlg.innerHTML = `<button class="lb__btn lb__close" type="button" aria-label="${attr(lb.lbChiudi)}">&times;</button>` +
+    `<button class="lb__btn lb__prev" type="button" aria-label="${attr(lb.lbPrecedente)}">&#8249;</button>` +
     '<img class="lb__img" alt="">' +
-    '<button class="lb__btn lb__next" type="button" aria-label="Immagine successiva">&#8250;</button>';
+    `<button class="lb__btn lb__next" type="button" aria-label="${attr(lb.lbSuccessiva)}">&#8250;</button>`;
   document.body.append(dlg);
   const img = dlg.querySelector('.lb__img');
   let i = 0;

@@ -1,0 +1,26 @@
+---
+layout: layouts/base.njk
+pagina: catalogo
+pagination:
+  data: lingue.elenco
+  size: 1
+  alias: lingua
+permalink: "{{ pagina | urlPagina(lingua.codice) }}"
+cerca: true
+---
+{%- set t = testi[lingua.codice] %}
+{#- All the books in one grid: 4 per row from 1024px, 3 from 640px, 2 below. Without JavaScript the search box stays hidden. -#}
+{%- set libri = collections.libriLingue | perLingua(lingua.codice) %}
+<section class="hero hero--catalogo hero--fluido" data-enter aria-labelledby="hero-h">
+  <div class="wrap"><div class="hero-text hero__in">
+    <h1 id="hero-h">{{ t.catalogo.titolo }}</h1>
+    <div class="cerca" data-cerca-box hidden>
+      <label class="cerca__label" for="cerca-q">{{ t.catalogo.cerca_etichetta }}</label>
+      <input class="cerca__input" id="cerca-q" type="search" placeholder="{{ t.catalogo.cerca_segnaposto }}" autocomplete="off" spellcheck="false">
+    </div>
+    <p class="cerca__vuoto" data-cerca-vuoto role="status" hidden>{{ t.catalogo.nessun_risultato }}</p>
+    <div class="cat-grid" data-cerca-griglia>
+      {%- asyncEach libro in libri %}{% include "partials/tile.njk" %}{% endeach %}
+    </div>
+  </div></div>
+</section>

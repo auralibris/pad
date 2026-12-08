@@ -1,9 +1,3 @@
 {
-  "layout": "layouts/libro.njk",
-  "tags": "libri",
-  "eleventyComputed": {
-    "permalink": "{% if pubblicato === false %}false{% else %}/catalogo/{{ page.fileSlug }}/{% endif %}",
-    "titolo_pagina": "{{ titolo_breve }}, {{ anno }}: libri antichi e rari, Aura Libris",
-    "descrizione": "{{ titolo_breve }}. {{ note_tipografiche }}"
-  }
+  "permalink": false
 }

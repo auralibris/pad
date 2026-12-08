@@ -1,0 +1,39 @@
+---
+layout: layouts/base.njk
+pagina: condizioni
+pagination:
+  data: lingue.elenco
+  size: 1
+  alias: lingua
+permalink: "{{ pagina | urlPagina(lingua.codice) }}"
+---
+{%- set t = testi[lingua.codice] %}
+{%- set c = t.condizioni %}
+<section class="hero hero--libro hero--fluido hero--testo" data-enter aria-labelledby="hero-h">
+  <div class="wrap">
+    <div class="hero-text">
+      <div class="hero-copy">
+        <h1 id="hero-h">{{ c.titolo }}</h1>
+        <p class="t-lead testo-largo">{{ c.generale }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="pagamenti" style="--hm: 2" aria-labelledby="pag-h">
+  <div class="wrap">
+    <div class="section-head"><span class="chap" aria-hidden="true">I</span><h2 id="pag-h">{{ c.pagamenti_titolo }}</h2></div>
+    <div class="prose prose--lead">
+      {%- for p in c.pagamenti %}<p>{{ p }}</p>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="spedizioni" style="--hm: 2" aria-labelledby="sped-h">
+  <div class="wrap">
+    <div class="section-head"><span class="chap" aria-hidden="true">II</span><h2 id="sped-h">{{ c.spedizioni_titolo }}</h2></div>
+    <div class="prose prose--lead">
+      {%- for p in c.spedizioni %}<p>{{ p }}</p>{% endfor %}
+    </div>
+  </div>
+</section>

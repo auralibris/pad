@@ -1,0 +1,43 @@
+---
+layout: layouts/base.njk
+pagina: valutazioni
+pagination:
+  data: lingue.elenco
+  size: 1
+  alias: lingua
+permalink: "{{ pagina | urlPagina(lingua.codice) }}"
+---
+{%- set t = testi[lingua.codice] %}
+{%- set v = t.valutazioni %}
+<section class="hero hero--libro" data-enter aria-labelledby="hero-h">
+  <div class="wrap">
+    <div class="hero-text grid hero-split">
+      <div class="hero-copy span-6">
+        <h1 id="hero-h">{{ v.titolo }}</h1>
+      </div>
+      <figure class="hero-visual frame frame--photo span-6 start-7">
+        {% img foto.valutazioni_hero, t.alt.valutazioni_hero, '(min-width: 1360px) 628px, 100vw', 'eager', 'frame__img' %}
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="valutazioni" style="--hm: 2" aria-labelledby="val-h">
+  <div class="wrap grid grid--top">
+    <div class="span-7">
+      <div class="section-head"><span class="chap" aria-hidden="true">I</span><h2 id="val-h">{{ v.valutazioni_titolo }}</h2></div>
+      <div class="prose prose--cap"><p>{{ v.valutazioni }}</p></div>
+    </div>
+    <figure class="fig span-5 start-8" style="--fig-r-d: 4 / 5">{% img foto.valutazioni_valutazioni, t.alt.valutazioni_valutazioni, '(min-width: 1360px) 519px, (min-width: 1024px) 40vw, 100vw', 'lazy' %}</figure>
+  </div>
+</section>
+
+<section class="section" id="acquisto" style="--hm: 2" aria-labelledby="acq-h">
+  <div class="wrap grid grid--top">
+    <div class="span-7">
+      <div class="section-head"><span class="chap" aria-hidden="true">II</span><h2 id="acq-h">{{ v.acquisto_titolo }}</h2></div>
+      <div class="prose"><p>{{ v.acquisto }}</p></div>
+    </div>
+    <figure class="fig span-5 start-8" style="--fig-r-d: 4 / 5">{% img foto.valutazioni_acquisto, t.alt.valutazioni_acquisto, '(min-width: 1360px) 519px, (min-width: 1024px) 40vw, 100vw', 'lazy' %}</figure>
+  </div>
+</section>

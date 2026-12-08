@@ -1,0 +1,25 @@
+---
+layout: layouts/base.njk
+pagina: contatti
+pagination:
+  data: lingue.elenco
+  size: 1
+  alias: lingua
+permalink: "{{ pagina | urlPagina(lingua.codice) }}"
+---
+{%- set t = testi[lingua.codice] %}
+<section class="hero hero--libro hero--fluido hero--testo" data-enter aria-labelledby="hero-h">
+  <div class="wrap">
+    <div class="hero-text">
+      <div class="hero-copy">
+        <h1 id="hero-h">{{ t.contatti.titolo }}</h1>
+        <div class="contatti-righe">
+          {%- for p in t.contatti.testo %}<p>{{ p }}</p>{% endfor %}
+          <p>{{ t.ui.cellulare }} {% telefono "link-inline" %}</p>
+          <p>{{ t.ui.email }} {% email "link-inline" %}</p>
+          <p>{{ t.ui.piva }} {{ sito.piva }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

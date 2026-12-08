@@ -1,0 +1,39 @@
+---
+layout: layouts/base.njk
+pagina: home
+pagination:
+  data: lingue.elenco
+  size: 1
+  alias: lingua
+permalink: "{{ pagina | urlPagina(lingua.codice) }}"
+---
+{%- set t = testi[lingua.codice] %}
+<section class="hero hero--product" data-enter aria-labelledby="hero-h">
+  <div class="wrap"><div class="hero-text hero__in">
+    <div class="hero__copy">
+      <p class="eyebrow">{{ t.home.eyebrow }}</p>
+      <div class="hero__titolo">
+        <img class="hero__logo" src="/img/logo-monogramma.png" width="480" height="480" alt="">
+        <h1 id="hero-h">{{ t.home.titolo | replace(t.home.titolo_corsivo, '<em>' + t.home.titolo_corsivo + '</em>') | safe }}</h1>
+      </div>
+      <div class="btn-row"><a class="btn btn--primary" href="{{ 'catalogo' | urlPagina(lingua.codice) }}">{{ t.home.pulsante }}</a></div>
+    </div>
+    <div class="hero__stage">
+      {% img foto.home_hero, t.alt.home_hero, '(max-width: 639px) 260vw, (min-width: 1360px) 1280px, 100vw', 'eager' %}
+    </div>
+  </div></div>
+</section>
+
+<section class="section" id="chi-siamo" style="--hm: 2" aria-labelledby="chi-h">
+  <div class="wrap grid grid--top">
+    <div class="span-7">
+      <div class="section-head"><span class="chap" aria-hidden="true">I</span><h2 id="chi-h">{{ sito.nome }}</h2></div>
+      <div class="prose prose--cap">
+        {%- for p in t.home.chi_siamo %}
+        <p>{{ p }}</p>
+        {%- endfor %}
+      </div>
+    </div>
+    <figure class="fig span-5 start-8" style="--fig-r-d: 1 / 1">{% img foto.chi_siamo, t.alt.chi_siamo, '(min-width: 1360px) 519px, (min-width: 1024px) 40vw, 100vw', 'lazy' %}</figure>
+  </div>
+</section>
