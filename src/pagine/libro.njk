@@ -3,53 +3,51 @@ layout: layouts/base.njk
 pagina: libro
 lightbox: true
 pagination:
-  data: collections.libriLingue
+  data: collections.libri
   size: 1
-  alias: voce
-permalink: "{{ voce.url }}"
+  alias: libro
+permalink: "/catalogo/{{ libro.fileSlug }}/"
 ---
 {#- Book page: one area, two columns on a desktop. Left: title, imprint, "Venduto", full title, description.
     Right: the gallery (sticky) with the two buttons under it. On a phone the order is title and imprint, gallery,
     buttons, then full title and description. -#}
-{%- set lingua = voce.lingua %}
-{%- set t = testi[lingua.codice] %}
-{%- set libro = voce.data %}
-{%- set scatti = [libro.copertina].concat(libro.immagini or []) %}
-{%- set sigla = libro.titolo_breve + ', ' + libro.anno %}
+{%- set d = libro.data %}
+{%- set scatti = [d.copertina].concat(d.immagini or []) %}
+{%- set sigla = d.titolo_breve + ', ' + d.anno %}
 <section class="hero hero--libro hero--fluido hero--scheda" data-enter aria-labelledby="hero-h">
   <div class="wrap">
     <div class="scheda">
       <div class="scheda__testa hero-copy">
-        <h1 id="hero-h">{{ libro.titolo_breve }}</h1>
-        <p class="hero__lead">{{ libro.note_tipografiche }}</p>
-        {%- if libro.stato == 'venduto' %}<p class="prezzo">{{ t.libro.venduto }}</p>{% endif %}
+        <h1 id="hero-h">{{ d.titolo_breve }}</h1>
+        <p class="hero__lead">{{ d.note_tipografiche }}</p>
+        {%- if d.stato == 'venduto' %}<p class="prezzo">{{ testi.libro.venduto }}</p>{% endif %}
       </div>
       {#- Gallery: the cover and the other photos all sit in the big frame, one shown at a time. Hovering or
           focusing a thumbnail shows that photo in the frame; a click on a thumbnail or on the frame opens
           the lightbox on it (src/js/lightbox.js). -#}
       <div class="scheda__media">
-        <div class="scheda-foto" data-lb-etichetta="{{ t.libro.galleria_etichetta }}" data-lb-chiudi="{{ t.libro.galleria_chiudi }}" data-lb-precedente="{{ t.libro.galleria_precedente }}" data-lb-successiva="{{ t.libro.galleria_successiva }}">
-          <a class="frame frame--photo scheda-foto__main" href="{% imgurl libro.copertina %}" {% if scatti.length > 1 %}data-lightbox-main aria-label="{{ t.libro.galleria_apri }}"{% else %}data-lightbox data-alt="{{ sigla }}"{% endif %}>
+        <div class="scheda-foto" data-lb-etichetta="{{ testi.libro.galleria_etichetta }}" data-lb-chiudi="{{ testi.libro.galleria_chiudi }}" data-lb-precedente="{{ testi.libro.galleria_precedente }}" data-lb-successiva="{{ testi.libro.galleria_successiva }}">
+          <a class="frame frame--photo scheda-foto__main" href="{% imgurl d.copertina %}" {% if scatti.length > 1 %}data-lightbox-main aria-label="{{ testi.libro.galleria_apri }}"{% else %}data-lightbox data-alt="{{ sigla }}"{% endif %}>
             {%- asyncEach f in scatti %}
-            <div class="scheda-foto__slide{% if loop.first %} is-on{% endif %}"{% if not loop.first %} aria-hidden="true"{% endif %}>{% img f, sigla if loop.first else (sigla + ': ' + t.libro.immagine + ' ' + loop.index), '(min-width: 1360px) 628px, 100vw', 'eager' if loop.first else 'lazy' %}</div>
+            <div class="scheda-foto__slide{% if loop.first %} is-on{% endif %}"{% if not loop.first %} aria-hidden="true"{% endif %}>{% img f, sigla if loop.first else (sigla + ': ' + testi.libro.immagine + ' ' + loop.index), '(min-width: 1360px) 628px, 100vw', 'eager' if loop.first else 'lazy' %}</div>
             {%- endeach %}
           </a>
           {%- if scatti.length > 1 %}
           <ul class="scheda-foto__thumbs" role="list" style="--n: {{ scatti.length if scatti.length < 6 else 5 }}">
             {%- asyncEach f in scatti %}
-            <li><a class="fig{% if loop.first %} is-on{% endif %}" href="{% imgurl f %}" data-lightbox data-alt="{{ sigla }}{% if not loop.first %}: {{ t.libro.immagine }} {{ loop.index }}{% endif %}">{% img f, sigla + ': ' + t.libro.immagine + ' ' + loop.index, '120px', 'lazy' %}</a></li>
+            <li><a class="fig{% if loop.first %} is-on{% endif %}" href="{% imgurl f %}" data-lightbox data-alt="{{ sigla }}{% if not loop.first %}: {{ testi.libro.immagine }} {{ loop.index }}{% endif %}">{% img f, sigla + ': ' + testi.libro.immagine + ' ' + loop.index, '120px', 'lazy' %}</a></li>
             {%- endeach %}
           </ul>
           {%- endif %}
         </div>
         <div class="btn-row">
-          {% email "btn btn--primary", t.libro.richiedi_informazioni, t.libro.oggetto_email + ': ' + libro.titolo_breve + ', ' + libro.anno %}
-          {% telefono "btn btn--secondary", t.ui.chiama %}
+          {% email "btn btn--primary", testi.libro.richiedi_informazioni, testi.libro.oggetto_email + ': ' + d.titolo_breve + ', ' + d.anno %}
+          {% telefono "btn btn--secondary", testi.ui.chiama %}
         </div>
       </div>
       <div class="scheda__testo libro-testo">
-        <p class="libro-titolo">{{ libro.titolo }}</p>
-        {{ voce.descrizione | md | safe }}
+        <p class="libro-titolo">{{ d.titolo }}</p>
+        {{ d.descrizione | trim | md | safe }}
       </div>
     </div>
   </div>
