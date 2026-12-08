@@ -1,12 +1,12 @@
 {
- "start": "2026-12-08T10:12:30.957Z",
+ "start": "2026-12-08T10:22:22.440Z",
  "round": 0,
  "idle": 0,
  "errors": 0,
  "status": "pass",
  "history": [
   {
-   "at": "2026-12-08T10:14:06.979Z",
+   "at": "2026-12-08T10:23:58.763Z",
    "mode": "manual",
    "status": "pass",
    "fails": 0,
@@ -24,11 +24,11 @@
   "category": null,
   "primary": null,
   "rounds": 3,
-  "start": "2026-12-08T10:12:30.957Z",
+  "start": "2026-12-08T10:22:22.440Z",
   "by": "gate.mjs --start"
  },
  "manual": true,
- "fp": "2b04d3469d726f65",
+ "fp": "0ef4a9f1c3b89bca",
  "page": "_site/index.html",
  "found": {
   "fails": [
@@ -138,7 +138,7 @@
    {
     "check": "scroll-reveal",
     "where": "section#tradizione > div.wrap > p.mo-wh__text \"Il nostro lavoro è guidato dalla volontà\"",
-    "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(5) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
     "widths": [
      1440,
@@ -333,5 +333,5 @@
   }
  ],
  "warnCount": 12,
- "at": "2026-12-08T10:14:06.980Z"
+ "at": "2026-12-08T10:23:58.764Z"
 }

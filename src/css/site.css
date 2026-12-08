@@ -240,3 +240,19 @@ main > section.libro-sec { height: auto; min-height: calc(var(--h, 1) * 100svh);
   .cat-head__all { justify-self: start; margin-bottom: 0; }
 }
 .cat-head { max-width: none; width: 100%; }
+
+/* Tablet (640-1023). The kit sets tiles two-up with a lone last tile across the row: a catalogue
+   reads better three-up, every book the same size. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .grid.cat-grid > .tile { grid-column: auto / span 4 !important; }
+}
+/* Book page below 1024 the hero stacks words over the photographs: the hero grows to hold the
+   large picture and its thumbnails instead of cutting them off at one screen. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  main > section.hero--libro { height: auto; min-height: 100svh; }
+  .hero--libro .scheda-foto { flex: none; }
+  .scheda-foto__main { height: auto; aspect-ratio: 4 / 3; }
+}
+
+/* The phone number never breaks across lines. */
+[data-tel]:not(.btn) { white-space: nowrap; }
