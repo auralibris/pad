@@ -1,0 +1,74 @@
+{
+  "predefinita": "it",
+  "elenco": [
+    {
+      "codice": "it",
+      "nome": "Italiano",
+      "prefisso": ""
+    },
+    {
+      "codice": "en",
+      "nome": "English",
+      "prefisso": "/en"
+    },
+    {
+      "codice": "fr",
+      "nome": "Français",
+      "prefisso": "/fr"
+    },
+    {
+      "codice": "es",
+      "nome": "Español",
+      "prefisso": "/es"
+    },
+    {
+      "codice": "de",
+      "nome": "Deutsch",
+      "prefisso": "/de"
+    }
+  ],
+  "menu": [
+    "home",
+    "catalogo",
+    "condizioni",
+    "valutazioni",
+    "contatti"
+  ],
+  "percorsi": {
+    "home": {
+      "it": "",
+      "en": "",
+      "fr": "",
+      "es": "",
+      "de": ""
+    },
+    "catalogo": {
+      "it": "catalogo",
+      "en": "catalogue",
+      "fr": "catalogue",
+      "es": "catalogo",
+      "de": "katalog"
+    },
+    "condizioni": {
+      "it": "condizioni-di-vendita",
+      "en": "terms-of-sale",
+      "fr": "conditions-de-vente",
+      "es": "condiciones-de-venta",
+      "de": "verkaufsbedingungen"
+    },
+    "valutazioni": {
+      "it": "valutazioni-e-acquisto",
+      "en": "appraisals-and-purchases",
+      "fr": "expertises-et-achats",
+      "es": "tasaciones-y-compras",
+      "de": "schaetzungen-und-ankauf"
+    },
+    "contatti": {
+      "it": "contatti",
+      "en": "contact",
+      "fr": "contact",
+      "es": "contacto",
+      "de": "kontakt"
+    }
+  }
+}

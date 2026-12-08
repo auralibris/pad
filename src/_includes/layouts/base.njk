@@ -2,8 +2,17 @@
 {#- Page shell shared by every page: head, navigation, footer, scripts.
     The design comes from the taste-skill kit in src/assets (see README.md).
     deal: hero product (photograph), nav nav-cards, close close-photo, footer footer-dark, rhythm brand-band, buttons solid, mark: the client's own monogram
-    palette: the client's own colours (paper, ink, rubric red), type: Instrument Serif for headings and text (owner's request), radius soft -#}
-<html lang="it" data-type="product" data-radius="soft" data-buttons="solid" data-motion>
+    palette: the client's own colours (paper, ink, rubric red), type: Instrument Serif / Instrument Sans, radius soft -#}
+{%- if voce %}{% set lingua = voce.lingua %}{% endif %}
+{%- set t = testi[lingua.codice] %}
+{%- if pagina == 'libro' %}
+  {%- set titolo_pagina = t.meta.libro.titolo | replace('{titolo_breve}', voce.data.titolo_breve) | replace('{anno}', voce.data.anno) %}
+  {%- set descrizione = voce.data.titolo_breve + '. ' + voce.data.note_tipografiche %}
+{%- else %}
+  {%- set titolo_pagina = t.meta[pagina].titolo %}
+  {%- set descrizione = t.meta[pagina].descrizione %}
+{%- endif %}
+<html lang="{{ lingua.codice }}" data-type="product" data-radius="soft" data-buttons="solid" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -13,16 +22,20 @@
 <meta property="og:title" content="{{ titolo_pagina }}">
 <meta property="og:description" content="{{ descrizione }}">
 <meta property="og:url" content="{{ sito.url }}{{ page.url }}">
-<meta property="og:image" content="{{ sito.url }}/share.jpg">
+<meta property="og:image" content="{{ sito.url }}{% imgurl foto.condivisione %}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png" type="image/png">
 <meta name="theme-color" content="#f3eee4">
 <link rel="canonical" href="{{ sito.url }}{{ page.url }}">
+{%- for l in lingue.elenco %}
+<link rel="alternate" hreflang="{{ l.codice }}" href="{{ sito.url }}{{ pagina | urlPagina(l.codice, voce.slug) }}">
+{%- endfor %}
+<link rel="alternate" hreflang="x-default" href="{{ sito.url }}{{ pagina | urlPagina(lingue.predefinita, voce.slug) }}">
 <meta name="site-kind" content="other">
 <meta name="page-type" content="product">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wdth,wght@75..100,400..600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/system.css">
 <link rel="stylesheet" href="/assets/ui/cards.css">
 <link rel="stylesheet" href="/assets/motion/motion.css">
@@ -36,7 +49,7 @@
   --p-inv-bg: #1c1814; --p-inv-surface: #282420; --p-inv-ink: #f3eee4; --p-inv-muted: #99948d;
   --p-inv-accent: #f3eee4; --p-inv-accent-ink: #1c1814; --p-inv-action: #f3eee4; --p-inv-action-ink: #1c1814;
   --font-display: "Instrument Serif", Georgia, serif;
-  --font-text: "Instrument Serif", Georgia, serif;   /* the owner wants the text in the headings' face */
+  --font-text: "Instrument Sans", system-ui, sans-serif;
   --display-weight: 400;
   --display-tracking: -0.012em;
   --display-tracking-xl: -0.016em;
@@ -46,14 +59,6 @@
 <link rel="stylesheet" href="/css/site.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="/assets/backgrounds/backgrounds.js"></script>
-{%- if momenti %}
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="/assets/moments/moments.js">
-<link rel="modulepreload" href="/assets/moments/lib.js">
-{%- for m in momenti %}
-<link rel="modulepreload" href="/assets/moments/{{ m }}/moment.js">
-{%- endfor %}
-{%- endif %}
 </head>
 <body>
 {% include "partials/nav.njk" %}
@@ -65,8 +70,8 @@
 <script type="module" src="/assets/motion/motion.js"></script>
 <script type="module" src="/assets/layout/layout.js"></script>
 <script type="module" src="/js/email.js"></script>
-{%- if momenti %}
-<script type="module" src="/js/romani.js"></script>
+{%- if cerca %}
+<script type="module" src="/js/cerca.js"></script>
 {%- endif %}
 {%- if lightbox %}
 <script type="module" src="/js/lightbox.js"></script>
