@@ -1,12 +1,12 @@
 {
- "start": "2026-12-08T09:49:59.624Z",
+ "start": "2026-12-08T10:12:30.957Z",
  "round": 0,
  "idle": 0,
  "errors": 0,
  "status": "pass",
  "history": [
   {
-   "at": "2026-12-08T09:51:48.178Z",
+   "at": "2026-12-08T10:14:06.979Z",
    "mode": "manual",
    "status": "pass",
    "fails": 0,
@@ -21,14 +21,14 @@
   "url": null,
   "root": "_site",
   "kind": "product",
-  "category": "libri antichi e rari",
-  "primary": "Sfoglia il catalogo",
+  "category": null,
+  "primary": null,
   "rounds": 3,
-  "start": "2026-12-08T09:49:59.624Z",
+  "start": "2026-12-08T10:12:30.957Z",
   "by": "gate.mjs --start"
  },
  "manual": true,
- "fp": "d56514e5f6599576",
+ "fp": "2b04d3469d726f65",
  "page": "_site/index.html",
  "found": {
   "fails": [
@@ -67,7 +67,7 @@
    {
     "check": "section-gaps",
     "where": "section#chi-siamo / section#catalogo",
-    "msg": "360px between these sections, +145% against the median 147px",
+    "msg": "376px between these sections, +92% against the median 196px",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
      1440,
@@ -138,30 +138,8 @@
    {
     "check": "scroll-reveal",
     "where": "section#tradizione > div.wrap > p.mo-wh__text \"Il nostro lavoro è guidato dalla volontà\"",
-    "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(5) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
-    "widths": [
-     1440,
-     390
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "scroll-reveal",
-    "where": "section#catalogo \"II Catalogo II / III Mattioli Pietro And\"",
-    "msg": "starts \"opacity\" (0.4 s) the moment it is scrolled into view (an IntersectionObserver) on div.mo-ph__words (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
-    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
-    "widths": [
-     1440,
-     390
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "pinned",
-    "where": "section#catalogo > div.wrap.mo-ph \"II Catalogo III / III Mattioli Pietro An\"",
-    "msg": "held on screen for 2 screens of scroll (position: sticky) while the page moves on (inside a dealt moment's section, [data-moment]: expected on every kind, two moments at most, house rule; its still is judged under reduced motion)",
-    "fix": "let the section scroll with the page",
     "widths": [
      1440,
      390
@@ -180,19 +158,18 @@
    },
    {
     "check": "section-gaps",
-    "where": "section#catalogo / section#valutazioni",
-    "msg": "uneven space at the edge of a band: 32px outside its edge, 115px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "where": "main#top > section.hero.hero--product / section#chi-siamo",
+    "msg": "115px between these sections, -41% against the median 196px",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
-     1440,
-     390
+     1440
     ],
     "from": "consistency"
    },
    {
     "check": "photo-set",
     "where": "div.wrap.grid > figure.fig.span-5 > picture > img \"8gMLkuyE2J-960.webp\"",
-    "msg": "7 photographs in more than one look: lightness from 0.15 to 0.59; saturation from 0.14 to 0.72; the odd one out is 8gMLkuyE2J-960.webp",
+    "msg": "3 photographs in more than one look: lightness from 0.15 to 0.57; saturation from 0.16 to 0.72; the odd one out is 8gMLkuyE2J-960.webp",
     "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
     "widths": [
      1440
@@ -230,6 +207,16 @@
     "from": "consistency"
    },
    {
+    "check": "section-gaps",
+    "where": "section#catalogo / section#valutazioni",
+    "msg": "uneven space at the edge of a band: 50px outside its edge, 91px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
     "check": "proximity",
     "where": "section#chi-siamo > div.wrap.grid > figure.fig.span-5 \"I Aura Libris Aura Libris è una libreria\"",
     "msg": "stacked at this width, the visual starts 16px under the text and buttons above it (\"I Aura Libris Aura Libris è un\"): it reads glued to them",
@@ -242,7 +229,7 @@
    {
     "check": "photo-set",
     "where": "div.wrap.grid > figure.fig.span-5 > picture > img \"8gMLkuyE2J-480.webp\"",
-    "msg": "6 photographs in more than one look: lightness from 0.15 to 0.74; saturation from 0.12 to 0.71; the odd one out is 8gMLkuyE2J-480.webp",
+    "msg": "6 photographs in more than one look: lightness from 0.15 to 0.59; saturation from 0.12 to 0.71; the odd one out is 8gMLkuyE2J-480.webp",
     "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
     "widths": [
      390
@@ -252,7 +239,7 @@
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 105,
+   "consistency": 92,
    "layout": 4
   }
  },
@@ -295,7 +282,7 @@
   {
    "check": "section-gaps",
    "where": "section#chi-siamo / section#catalogo",
-   "msg": "360px between these sections, +145% against the median 147px",
+   "msg": "376px between these sections, +92% against the median 196px",
    "fix": "use one gap between sections (all within 25% of each other)",
    "widths": [
     1440,
@@ -345,6 +332,6 @@
    "reason": "the h1 is the client's own 3-word tagline; the check pads it to 40 characters, which no 56px+ editorial headline fits in 2 lines at 390"
   }
  ],
- "warnCount": 13,
- "at": "2026-12-08T09:51:48.179Z"
+ "warnCount": 12,
+ "at": "2026-12-08T10:14:06.980Z"
 }
