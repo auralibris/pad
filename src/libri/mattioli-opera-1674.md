@@ -4,6 +4,7 @@ titolo_breve: Opera quae extant omnia
 titolo: 'Petri Andreae Matthioli. Opera quae extant omnia: hoc est, Commentarii in 6. libros Pedacii Dioscoridis Anazarbei de medica materia: adjectis in margine variis Graeci textus lectionibus [...] a Casparo Bauhino [...] aucti [...] Adjectis plantarum iconibus [...]De ratione distillandi aquas ex omnibus plantis [...]Item Apologia in Amatum Lusitanum [...] Epistolarum medicinalium libri quinque. Dialogus de morbo Gallico. Cum locupletissimis indicibus [...]'
 note_tipografiche: 'Basileae : sumptibus Joannis König, 1674.'
 anno: 1674
+prezzo: 2500
 copertina: /img/libri/mattioli-opera-1674/copertina.jpg
 immagini:
   - /img/libri/mattioli-opera-1674/ritratto-bauhin.jpg
