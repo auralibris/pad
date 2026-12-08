@@ -1,34 +1,24 @@
-{#- footer-dark with the close-photo head row. The close photograph is set per page (chiusura_img, chiusura_alt) and is never the page's other photographs. -#}
-<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+{#- Dark footer: brand, the latest books, information links, contacts and the legal row. -#}
+<footer class="footer footer--dark ground-inverse" id="contact">
   <div class="wrap">
-    <div class="closing__cta close--photo">
-      <div class="section-head--split">
-        <div><h2 id="close-h">{{ chiusura_titolo or 'Catalogo' }}</h2></div>
-        <a class="btn btn--primary" href="/catalogo/">Sfoglia il catalogo</a>
+    <div class="grid">
+      <div class="span-4 stack-4">
+        <a class="nav__logo footer__brand" href="/"><img src="/img/logo-monogramma-chiaro-sm.png" width="160" height="160" alt="" aria-hidden="true"><span>{{ sito.nome }}</span></a>
       </div>
-      <div class="close__media">{% img chiusura_img or '/img/sito/manoscritto-rubriche.jpg', chiusura_alt or 'Pagina di un manoscritto medievale con lettere iniziali e rubriche in rosso', '(max-width: 639px) 250vw, (min-width: 1360px) 1280px, 100vw', 'lazy' %}</div>
+      <div class="span-2 footer__col"><h3>Catalogo</h3><ul>
+        {%- for libro in collections.libri | primi(3) %}<li><a href="{{ libro.url }}">{{ libro.data.titolo_breve }}</a></li>{% endfor %}
+      </ul></div>
+      <div class="span-3 footer__col"><h3>Informazioni</h3><ul>
+        <li><a href="/condizioni-di-vendita/">Condizioni di vendita</a></li>
+        <li><a href="/valutazioni-e-acquisto/">Valutazioni e Acquisto di Libri Antichi</a></li>
+      </ul></div>
+      <div class="span-3 footer__col"><h3>Contatti</h3><ul>
+        <li>cellulare {% telefono %}</li>
+        <li>email {% email %}</li>
+      </ul></div>
     </div>
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-4 stack-4">
-          <a class="nav__logo footer__brand" href="/"><img src="/img/logo-monogramma-chiaro-sm.png" width="160" height="160" alt="" aria-hidden="true"><span>{{ sito.nome }}</span></a>
-        </div>
-        <div class="span-2 footer__col"><h3>Catalogo</h3><ul>
-          {%- for libro in collections.libri | primi(3) %}<li><a href="{{ libro.url }}">{{ libro.data.titolo_breve }}</a></li>{% endfor %}
-        </ul></div>
-        <div class="span-3 footer__col"><h3>Informazioni</h3><ul>
-          <li><a href="/condizioni-di-vendita/">Condizioni di vendita</a></li>
-          <li><a href="/valutazioni-e-acquisto/">Valutazioni e Acquisto di Libri Antichi</a></li>
-        </ul></div>
-        <div class="span-3 footer__col"><h3>Contatti</h3><ul>
-          <li>cellulare {% telefono %}</li>
-          <li>email {% email %}</li>
-          
-        </ul></div>
-      </div>
-      <div class="footer__legal">
-        <span>&copy; {{ sito.anno }} {{ sito.nome }} &nbsp; p.iva {{ sito.piva }}</span>
-      </div>
+    <div class="footer__legal">
+      <span>&copy; {{ sito.anno }} {{ sito.nome }} &nbsp; p.iva {{ sito.piva }}</span>
     </div>
   </div>
 </footer>
