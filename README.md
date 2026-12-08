@@ -35,7 +35,7 @@ Il sito è solo in italiano. Le pagine hanno indirizzi fissi, scritti nel `perma
 
 - I testi del cliente sono in `src/_data/testi.json`, invariati; lo stesso file contiene anche le scritte dell'interfaccia (menu, pulsanti, ricerca, galleria, titoli e descrizioni delle pagine, testi alternativi delle immagini). Nei modelli si usano come `testi.home.titolo`, ecc.
 - Nei testi i segnaposto `{autore}` e `{anno}` (titolo delle schede) vanno lasciati com'erano.
-- `src/_data/foto.json` associa a ogni immagine delle pagine il suo percorso (`home_hero`, `chi_siamo`, `valutazioni_hero`, `valutazioni_valutazioni`, `valutazioni_acquisto`, `condivisione`). Per cambiare una foto si carica il file in `src/img/sito/` e si cambia il percorso.
+- `src/_data/foto.json` associa a ogni immagine delle pagine il suo percorso (`home_hero`, `chi_siamo`, `condivisione`; le pagine Valutazioni, Condizioni di vendita e Contatti sono solo testo). Per cambiare una foto si carica il file in `src/img/sito/` e si cambia il percorso.
 - In Pages CMS ci sono le voci "Testi del sito", "Foto del sito" e "Dati dell'azienda", oltre alla collezione "Libri".
 
 ## Aggiungere, modificare, togliere un libro

@@ -377,12 +377,6 @@ content:
           - name: chi_siamo
             label: "Chi siamo"
             type: string
-          - name: valutazioni_valutazioni
-            label: "Valutazioni valutazioni"
-            type: string
-          - name: valutazioni_acquisto
-            label: "Valutazioni acquisto"
-            type: string
       - name: non_trovata
         label: "Non trovata"
         type: object
@@ -411,18 +405,6 @@ content:
           media: sito
       - name: chi_siamo
         label: "Home: foto della sezione Aura Libris"
-        type: image
-        required: true
-        options:
-          media: sito
-      - name: valutazioni_valutazioni
-        label: "Valutazioni: foto della sezione Valutazioni"
-        type: image
-        required: true
-        options:
-          media: sito
-      - name: valutazioni_acquisto
-        label: "Valutazioni: foto della sezione Acquisto"
         type: image
         required: true
         options:
