@@ -282,3 +282,12 @@ body > main { flex: 1 0 auto; }
   .footer .grid > .span-4 { grid-column: 1 / span 8; align-self: center; }
   .footer .grid > .footer__mark { grid-column: 9 / -1; justify-self: end; align-self: center; }
 }
+
+/* Running text is justified in every section, as the client asked; hyphenation (the page is lang="it")
+   keeps the word gaps even. Labels, tile captions and status lines keep the kit's alignment. */
+main p:not(.eyebrow, .tile__name, .tile__facts, .cerca__vuoto, .prezzo),
+main .libro-testo li {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
