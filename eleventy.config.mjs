@@ -14,6 +14,14 @@ const pathPrefix = process.env.PATH_PREFIX || '/';
 
 const SRC = 'src';
 const SIZES = '(min-width: 1360px) 1280px, 100vw';
+// A photo left empty or pointing at a missing file (e.g. after a Pages CMS edit) falls back to this one,
+// with a warning in the build log, so the site still publishes instead of failing the whole build.
+const FOTO_RISERVA = '/img/sito/lettore-sulla-scala.jpg';
+const fotoSicura = (src, dove) => {
+  if (typeof src === 'string' && src.trim() && fs.existsSync(path.join(SRC, src.trim().replace(/^\/+/, '')))) return src.trim();
+  console.warn(`[foto] ${dove}: missing or empty photo ${JSON.stringify(src)}, using ${FOTO_RISERVA}`);
+  return FOTO_RISERVA;
+};
 
 export default function (eleventyConfig) {
   // Cache busting: GitHub Pages serves every file with max-age=600 and no way to change it, so a
@@ -62,7 +70,7 @@ export default function (eleventyConfig) {
   // {% img "/img/libri/x/copertina.jpg", "alt text", "sizes", "eager" | "lazy", "class" %}
   // Generates webp + jpeg at 480 / 960 / 1600 px and returns a <picture>.
   eleventyConfig.addAsyncShortcode('img', async function (src, alt = '', sizes = SIZES, loading = 'lazy', cls = '', extra = '') {
-    if (typeof src !== 'string') throw new Error('img: bad src ' + JSON.stringify(src) + ' alt=' + alt);
+    src = fotoSicura(src, 'img ' + alt);
     const file = path.join(SRC, src.replace(/^\/+/, ''));
     const meta = await Image(file, {
       widths: [480, 960, 1600],
@@ -85,6 +93,7 @@ export default function (eleventyConfig) {
 
   // {% imgurl "/img/x.jpg" %} -> URL of the 1600px jpeg (for the lightbox links)
   eleventyConfig.addAsyncShortcode('imgurl', async (src) => {
+    src = fotoSicura(src, 'imgurl');
     const meta = await Image(path.join(SRC, src.replace(/^\/+/, '')), { widths: [1600], formats: ['jpeg'], urlPath: '/img/', outputDir: './_site/img/', sharpJpegOptions: { quality: 80, progressive: true } });
     return meta.jpeg[0].url;
   });

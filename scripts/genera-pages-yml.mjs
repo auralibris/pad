@@ -146,6 +146,7 @@ for (const [k, l] of immagini) {
   y += `      - name: ${k}
         label: ${q(l)}
         type: image
+        required: true
         options:
           media: sito
 `;
