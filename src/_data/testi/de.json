@@ -1,0 +1,112 @@
+{
+  "ui": {
+    "vai_al_contenuto": "Zum Inhalt",
+    "menu": "Menü",
+    "navigazione_etichetta": "Hauptnavigation",
+    "lingua": "Sprache",
+    "cellulare": "Mobiltelefon",
+    "email": "E-Mail",
+    "piva": "USt-IdNr.",
+    "chiama": "Anrufen",
+    "telefono_fallback": "bei aktiviertem JavaScript sichtbar",
+    "email_fallback": "auralibris [at] outlook [punkt] com"
+  },
+  "nav": {
+    "home": "Startseite",
+    "catalogo": "Katalog",
+    "condizioni": "Verkaufsbedingungen",
+    "valutazioni": "Bewertungen",
+    "contatti": "Kontakt"
+  },
+  "footer": {
+    "informazioni": "Informationen",
+    "valutazioni": "Bewertung und Ankauf alter Bücher",
+    "contatti": "Kontakt"
+  },
+  "meta": {
+    "home": {
+      "titolo": "Aura Libris: Online-Antiquariat für alte und seltene Bücher",
+      "descrizione": "Aura Libris ist ein Online-Antiquariat, das sich auf die Auswahl von Druckwerken aus der Zeit von der zweiten Hälfte des 15. Jahrhunderts bis zur Mitte des 19. Jahrhunderts spezialisiert hat."
+    },
+    "catalogo": {
+      "titolo": "Katalog: alte und seltene Bücher, Aura Libris",
+      "descrizione": "Unser Katalog konzentriert sich ausschließlich auf die Zeit von den Anfängen des Buchdrucks mit beweglichen Lettern bis zur Mitte des 19. Jahrhunderts."
+    },
+    "condizioni": {
+      "titolo": "Verkaufsbedingungen: Aura Libris",
+      "descrizione": "Die Vollständigkeit und der gute Zustand der Bände werden garantiert, sofern nicht anders angegeben."
+    },
+    "valutazioni": {
+      "titolo": "Bewertung und Ankauf alter Bücher: Aura Libris",
+      "descrizione": "Dank unserer langjährigen Erfahrung auf dem Gebiet alter, seltener und kostbarer Bücher bieten wir Sammlern, Bibliotheken, Institutionen, Fachleuten und Privatpersonen professionelle Bewertungen und Gutachten an."
+    },
+    "contatti": {
+      "titolo": "Kontakt: Aura Libris",
+      "descrizione": "Kontakt zu Aura Libris, dem Online-Antiquariat."
+    },
+    "libro": {
+      "titolo": "{titolo_breve}, {anno}: alte und seltene Bücher, Aura Libris"
+    }
+  },
+  "home": {
+    "eyebrow": "Online-Antiquariat",
+    "titolo": "Alte und seltene Bücher",
+    "titolo_corsivo": "seltene Bücher",
+    "pulsante": "Katalog ansehen",
+    "chi_siamo": [
+      "Aura Libris ist ein Online-Antiquariat, das sich auf die Auswahl von Druckwerken aus der Zeit von der zweiten Hälfte des 15. Jahrhunderts bis zur Mitte des 19. Jahrhunderts spezialisiert hat. Unser Katalog konzentriert sich ausschließlich auf die Zeit von den Anfängen des Buchdrucks mit beweglichen Lettern bis zur Mitte des 19. Jahrhunderts: von den Inkunabeln und Drucken des 16. Jahrhunderts, die die Entstehung des modernen Verlagswesens prägten, bis hin zu den erlesenen Bänden, die in den ersten Jahrzehnten des 19. Jahrhunderts gedruckt wurden.",
+      "Jedes von Aura Libris aufgenommene Exemplar wird einer sorgfältigen bibliographischen Prüfung unterzogen. So gewährleisten wir Sammlern, Wissenschaftlern und Institutionen größtmögliche Genauigkeit bei der Beschreibung der einzelnen Exemplare."
+    ],
+    "dichiarazione": "Unsere Arbeit ist von dem Willen geleitet, die Faszination und die Strenge der großen europäischen Buchdrucktradition zu bewahren und weiterzugeben."
+  },
+  "catalogo": {
+    "titolo": "Katalog",
+    "cerca_etichetta": "Im Katalog suchen",
+    "cerca_segnaposto": "Autor, Titel, Jahr",
+    "nessun_risultato": "Kein Buch gefunden"
+  },
+  "condizioni": {
+    "titolo": "Verkaufsbedingungen",
+    "generale": "Die Vollständigkeit und der gute Zustand der Bände werden garantiert, sofern nicht anders angegeben. Die Preise sind für alle Kunden fest; der Versand erfolgt nach Bestätigung der Verfügbarkeit und gegen Vorauszahlung. Die Versandkosten trägt der Auftraggeber, sofern nichts anderes vereinbart wurde. Aura Libri verkauft nicht ins Ausland.",
+    "pagamenti_titolo": "Zahlungen",
+    "pagamenti": [
+      "Zahlungen sind ausschließlich per Banküberweisung möglich. Nach Anfrage des Buches per Telefon und/oder E-Mail werden alle für die Zahlung erforderlichen Angaben übermittelt.",
+      "Falls eine Rechnung benötigt wird, muss diese bei der Bestellung und vor der Zahlung angefordert werden. Dabei sind zugleich alle für die Rechnungsstellung erforderlichen Angaben zu übermitteln."
+    ],
+    "spedizioni_titolo": "Versand",
+    "spedizioni": [
+      "Der Versand erfolgt, sofern nicht anders vereinbart, mit Poste Italiane und stets per Pacco Express. Bestellungen werden innerhalb von 4 Werktagen bearbeitet. Die Versandkosten trägt der Käufer."
+    ]
+  },
+  "valutazioni": {
+    "titolo": "Bewertung und Ankauf alter Bücher",
+    "valutazioni_titolo": "Bewertungen, Gutachten und Beratung",
+    "valutazioni": "Dank unserer langjährigen Erfahrung auf dem Gebiet alter, seltener und kostbarer Bücher bieten wir Sammlern, Bibliotheken, Institutionen, Fachleuten und Privatpersonen professionelle Bewertungen und Gutachten an. Wir erstellen sorgfältige Schätzungen einzelner Werke, privater Sammlungen, historischer Bibliotheken, Buchbestände, Archive und Nachlässe. Unsere Bewertungen beruhen auf der bibliographischen, historischen und marktbezogenen Analyse der Materialien. Jeder Auftrag wird mit größter Sachkenntnis und Diskretion sowie unter sorgfältiger Berücksichtigung der besonderen Merkmale der jeweiligen Sammlung ausgeführt. Unsere Gutachten können für Versicherungs-, Erbschafts-, Teilungs- und Vermögenszwecke, für einen Verkauf oder auch nur zur Ermittlung des tatsächlichen Marktwerts der eigenen Bücher angefordert werden.",
+    "acquisto_titolo": "Ankauf alter Bücher und Bibliotheken",
+    "acquisto": "Wir sind stets am Ankauf alter und seltener Bücher, Handschriften, Inkunabeln, Drucke des 16. Jahrhunderts, illustrierter Werke, Archive, Briefsammlungen und ganzer Bibliotheken von historischem und sammlerischem Interesse interessiert. Wir sind landesweit tätig und nehmen Besichtigungen und Bewertungen in ganz Italien vor. Dabei gewährleisten wir höchste Seriosität, Diskretion und sofortige Zahlung. Unser Interesse gilt sowohl einzelnen besonders kostbaren Bänden als auch ganzen Sammlungen, Buchbeständen und Nachlässen. Für Informationen, Anfragen zu Gutachten oder Verkaufsangebote laden wir Sie ein, mit uns Kontakt aufzunehmen. Gerne stellen wir Ihnen unsere Erfahrung für eine persönliche und unverbindliche Beratung zur Verfügung."
+  },
+  "contatti": {
+    "titolo": "Kontakt",
+    "testo": [
+      "Aura Libris"
+    ]
+  },
+  "libro": {
+    "richiedi_informazioni": "Informationen anfordern",
+    "oggetto_email": "Informationsanfrage",
+    "venduto": "Verkauft",
+    "immagine": "Bild",
+    "galleria_apri": "Bildergalerie öffnen",
+    "galleria_etichetta": "Bilder",
+    "galleria_chiudi": "Schließen",
+    "galleria_precedente": "Vorheriges Bild",
+    "galleria_successiva": "Nächstes Bild"
+  },
+  "alt": {
+    "home_hero": "Alte Bücher: aufgeschlagener Band mit Holzschnitten von Pflanzen auf zwei Seiten",
+    "chi_siamo": "Gemälde eines Mannes, der auf einer Leiter in einer Bibliothek ein Buch liest",
+    "valutazioni_hero": "Seite einer mittelalterlichen Handschrift mit roten Initialen und Rubriken",
+    "valutazioni_valutazioni": "Gemälde eines Mannes, der auf einer Leiter in einer Bibliothek ein Buch liest",
+    "valutazioni_acquisto": "Titelblatt eines alten Buches von 1674, aufgestellt vor einem Bücherregal"
+  }
+}
