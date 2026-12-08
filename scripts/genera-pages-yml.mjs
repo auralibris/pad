@@ -30,8 +30,7 @@ function campi(obj, ind, top) {
   return y;
 }
 
-const immagini = ['home_hero:Home: foto in apertura', 'chi_siamo:Home: foto della sezione Aura Libris', 'valutazioni_hero:Valutazioni: foto in apertura',
-  'valutazioni_valutazioni:Valutazioni: foto della sezione Valutazioni', 'valutazioni_acquisto:Valutazioni: foto della sezione Acquisto',
+const immagini = ['home_hero:Home: foto in apertura', 'chi_siamo:Home: foto della sezione Aura Libris',   'valutazioni_valutazioni:Valutazioni: foto della sezione Valutazioni', 'valutazioni_acquisto:Valutazioni: foto della sezione Acquisto',
   'condivisione:Immagine mostrata quando il sito viene condiviso (social, messaggi)'].map((s) => s.split(/:(.*)/s));
 
 let y = `# Pages CMS (https://pagescms.org) - lets the owner edit books, texts, images and company data from a browser.
