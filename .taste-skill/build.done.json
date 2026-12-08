@@ -3,9 +3,9 @@
  "url": null,
  "root": "_site",
  "kind": "product",
- "category": "libri antichi e rari",
- "primary": "Sfoglia il catalogo",
+ "category": null,
+ "primary": null,
  "rounds": 3,
- "start": "2026-12-08T08:19:10.636Z",
+ "start": "2026-12-08T09:16:20.327Z",
  "by": "gate.mjs --start"
 }

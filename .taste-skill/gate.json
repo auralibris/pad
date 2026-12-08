@@ -1,35 +1,26 @@
 {
- "start": "2026-12-08T08:19:10.636Z",
- "round": 2,
+ "start": "2026-12-08T09:16:20.327Z",
+ "round": 1,
  "idle": 0,
  "errors": 0,
  "status": "pass",
  "history": [
   {
-   "at": "2026-12-08T08:45:52.982Z",
+   "at": "2026-12-08T09:18:10.744Z",
    "mode": "manual",
    "status": "fail",
-   "fails": 2,
+   "fails": 5,
    "round": 1,
    "reused": false,
    "stopHookActive": false
   },
   {
-   "at": "2026-12-08T08:47:46.132Z",
-   "mode": "manual",
-   "status": "fail",
-   "fails": 1,
-   "round": 2,
-   "reused": false,
-   "stopHookActive": false
-  },
-  {
-   "at": "2026-12-08T08:50:25.031Z",
+   "at": "2026-12-08T09:18:20.726Z",
    "mode": "manual",
    "status": "pass",
    "fails": 0,
-   "round": 2,
-   "reused": false,
+   "round": 1,
+   "reused": true,
    "stopHookActive": false
   }
  ],
@@ -39,18 +30,18 @@
   "url": null,
   "root": "_site",
   "kind": "product",
-  "category": "libri antichi e rari",
-  "primary": "Sfoglia il catalogo",
+  "category": null,
+  "primary": null,
   "rounds": 3,
-  "start": "2026-12-08T08:19:10.636Z",
+  "start": "2026-12-08T09:16:20.327Z",
   "by": "gate.mjs --start"
  },
  "manual": true,
- "roundKey": "7f2683c733535251:3b71a798",
+ "roundKey": "f99156a3f96bee53:5c5b5510",
  "roundFree": false,
  "idleFree": false,
  "blockKey": null,
- "fp": "ecc08694faf8974e",
+ "fp": "f99156a3f96bee53",
  "page": "_site/index.html",
  "found": {
   "fails": [
@@ -238,7 +229,7 @@
   "crashed": [],
   "seconds": {
    "consistency": 107,
-   "layout": 4
+   "layout": 3
   }
  },
  "open": [],
@@ -313,5 +304,5 @@
   }
  ],
  "warnCount": 11,
- "at": "2026-12-08T08:50:25.031Z"
+ "at": "2026-12-08T09:18:20.727Z"
 }
