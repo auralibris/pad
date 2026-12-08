@@ -1,5 +1,6 @@
 ---
-titolo_breve: Tricasso Patrizio
+autore: Tricasso Patrizio
+titolo_breve: Chyromantia
 titolo: Chyromantia tricassi cerasariensis Mantuani. Noviter impressa cum additionibus psius ac figuris […]. Cum Gratia.
 note_tipografiche: 'Venetiis : de rusconibus, 1525.'
 anno: 1525

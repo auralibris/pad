@@ -44,7 +44,7 @@
       "descrizione": "Contatti di Aura Libris, libreria antiquaria online."
     },
     "libro": {
-      "titolo": "{titolo_breve}, {anno}: libri antichi e rari, Aura Libris"
+      "titolo": "{autore}, {anno}: libri antichi e rari, Aura Libris"
     }
   },
   "home": {

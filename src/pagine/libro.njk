@@ -13,12 +13,12 @@ permalink: "/catalogo/{{ libro.fileSlug }}/"
     buttons, then full title and description. -#}
 {%- set d = libro.data %}
 {%- set scatti = [d.copertina].concat(d.immagini or []) %}
-{%- set sigla = d.titolo_breve + ', ' + d.anno %}
+{%- set sigla = d.autore + ', ' + d.anno %}
 <section class="hero hero--libro hero--fluido hero--scheda" data-enter aria-labelledby="hero-h">
   <div class="wrap">
     <div class="scheda">
       <div class="scheda__testa hero-copy">
-        <h1 id="hero-h">{{ d.titolo_breve }}</h1>
+        <h1 id="hero-h">{{ d.autore }}</h1>
         <p class="hero__lead">{{ d.note_tipografiche }}</p>
         {%- if d.stato == 'venduto' %}<p class="prezzo">{{ testi.libro.venduto }}</p>{% endif %}
       </div>
@@ -41,7 +41,7 @@ permalink: "/catalogo/{{ libro.fileSlug }}/"
           {%- endif %}
         </div>
         <div class="btn-row">
-          {% email "btn btn--primary", testi.libro.richiedi_informazioni, testi.libro.oggetto_email + ': ' + d.titolo_breve + ', ' + d.anno %}
+          {% email "btn btn--primary", testi.libro.richiedi_informazioni, testi.libro.oggetto_email + ': ' + d.autore + ', ' + d.anno %}
           {% telefono "btn btn--secondary", testi.ui.chiama %}
         </div>
       </div>

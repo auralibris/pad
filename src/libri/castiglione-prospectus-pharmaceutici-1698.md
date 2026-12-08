@@ -1,5 +1,6 @@
 ---
-titolo_breve: Castiglione Giovanni Onorato
+autore: Castiglione Giovanni Onorato
+titolo_breve: Prospectus pharmaceutici
 titolo: Prospectus pharmaceutici editio secunda, sub quo Antidotarium Mediolanense galeno-chimicum excellentissimi senatus issu, ac spetiali ve. collegij nobilium phisicorum dictae ciuitatis ordine olim demandatum Ioanni Honorato Castillioneo [...].
 note_tipografiche: 'Mediolani : ExTypographia Caroli Josephi Quinti ad Plateam Mercatorum, 1698.'
 anno: 1698

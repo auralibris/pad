@@ -171,7 +171,7 @@ html:not([data-motion="off"]) .btn:active { transform: translateY(1px); }
 @media (min-width: 1024px) { #chi-siamo .prose p, #valutazioni .prose p { font-size: 1.3rem; line-height: 1.55; } }
 @media (min-width: 1024px) { .nav__links { justify-content: flex-end; } }
 
-/* Catalogue tiles: name, then price, then imprint: one placement for every tile. */
+/* Catalogue tiles: author, short title, then price, then imprint: one placement for every tile. */
 .tile__head { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-1); }
 .tile__price { white-space: normal; color: var(--ink); font-weight: 500; }
 .tile__facts { margin-top: 0; }
@@ -248,9 +248,10 @@ main > section.hero--testo + .section { padding-top: 0; }
 @media (min-width: 1024px) { .cat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .cat-grid > .tile { align-content: start; gap: var(--s-3); min-width: 0; }
 .cat-grid > .tile[hidden] { display: none; }
-.cat-grid .tile__name, .cat-grid .tile__facts { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
-.cat-grid .tile__name { -webkit-line-clamp: 2; line-clamp: 2; min-height: 2.6em; }
-.cat-grid .tile__facts { -webkit-line-clamp: 3; line-clamp: 3; margin-top: 0; min-height: 4.5em; }
+.cat-grid .tile__titolo { font: italic 400 calc(var(--t-card) * 1.15)/1.25 var(--font-display); color: var(--ink); margin: 0; }
+.cat-grid .tile__name, .cat-grid .tile__titolo, .cat-grid .tile__facts { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+.cat-grid .tile__name, .cat-grid .tile__titolo { -webkit-line-clamp: 2; line-clamp: 2; }
+.cat-grid .tile__facts { -webkit-line-clamp: 3; line-clamp: 3; margin-top: 0; }
 .cat-grid .tile__head { min-height: 0; }
 .cerca { display: grid; gap: var(--s-2); max-width: 32rem; }
 .cerca[hidden], .cerca__vuoto[hidden] { display: none; }
@@ -285,7 +286,7 @@ body > main { flex: 1 0 auto; }
 
 /* Running text is justified in every section, as the client asked; hyphenation (the page is lang="it")
    keeps the word gaps even. Labels, tile captions and status lines keep the kit's alignment. */
-main p:not(.eyebrow, .tile__name, .tile__facts, .cerca__vuoto, .prezzo),
+main p:not(.eyebrow, .tile__name, .tile__titolo, .tile__facts, .cerca__vuoto, .prezzo),
 main .libro-testo li {
   text-align: justify;
   hyphens: auto;
