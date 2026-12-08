@@ -1,5 +1,7 @@
 // Minimal lightbox for the book pages: every link with [data-lightbox] opens its large image in a <dialog>.
 // Arrow keys and the buttons move between the images of the same page; Escape closes (native <dialog>).
+// Book gallery: hovering or focusing a thumbnail shows its photo in the big frame ([data-lightbox-main]);
+// a click on the big frame opens the lightbox on the photo it shows.
 const links = [...document.querySelectorAll('a[data-lightbox]')];
 if (links.length) {
   const dlg = document.createElement('dialog');
@@ -26,4 +28,24 @@ if (links.length) {
     if (e.key === 'ArrowLeft') show(i - 1);
     if (e.key === 'ArrowRight') show(i + 1);
   });
+
+  const main = document.querySelector('a[data-lightbox-main]');
+  if (main) {
+    const slides = [...main.querySelectorAll('.scheda-foto__slide')];
+    let cur = 0;
+    const select = (n) => {
+      if (n === cur) return;
+      slides[cur]?.classList.remove('is-on'); slides[cur]?.setAttribute('aria-hidden', 'true');
+      links[cur].classList.remove('is-on');
+      cur = n;
+      slides[cur]?.classList.add('is-on'); slides[cur]?.removeAttribute('aria-hidden');
+      links[cur].classList.add('is-on');
+      main.href = links[cur].href;
+    };
+    links.forEach((a, n) => {
+      a.addEventListener('mouseenter', () => select(n));
+      a.addEventListener('focus', () => select(n));
+    });
+    main.addEventListener('click', (e) => { e.preventDefault(); show(cur); dlg.showModal(); });
+  }
 }
