@@ -16,6 +16,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{{ titolo_pagina }}</title>
 <meta name="description" content="{{ descrizione }}">
+{%- if pagina == 'non_trovata' %}
+<meta name="robots" content="noindex">
+{%- endif %}
 <meta property="og:type" content="website">
 <meta property="og:title" content="{{ titolo_pagina }}">
 <meta property="og:description" content="{{ descrizione }}">
@@ -24,7 +27,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png" type="image/png">
 <meta name="theme-color" content="#f3eee4">
+{%- if pagina != 'non_trovata' %}
 <link rel="canonical" href="{{ sito.url }}{{ page.url }}">
+{%- endif %}
 <meta name="site-kind" content="other">
 <meta name="page-type" content="product">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -70,5 +75,18 @@
 {%- if lightbox %}
 <script type="module" src="{{ '/js/lightbox.js' | ver }}"></script>
 {%- endif %}
+<script>
+/* A copy of this page kept by the browser reloads itself once when a newer version of the site is online. */
+(() => {
+  const v = '{{ build.id }}';
+  fetch('/versione.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((d) => {
+    if (!d || !d.id || d.id === v) return;
+    const k = 'al-versione-' + d.id;
+    if (sessionStorage.getItem(k)) return;
+    sessionStorage.setItem(k, '1');
+    location.reload();
+  }).catch(() => {});
+})();
+</script>
 </body>
 </html>
