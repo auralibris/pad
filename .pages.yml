@@ -374,9 +374,6 @@ content:
           - name: chi_siamo
             label: "Chi siamo"
             type: string
-          - name: valutazioni_hero
-            label: "Valutazioni hero"
-            type: string
           - name: valutazioni_valutazioni
             label: "Valutazioni valutazioni"
             type: string
@@ -654,9 +651,6 @@ content:
             type: string
           - name: chi_siamo
             label: "Chi siamo"
-            type: string
-          - name: valutazioni_hero
-            label: "Valutazioni hero"
             type: string
           - name: valutazioni_valutazioni
             label: "Valutazioni valutazioni"
@@ -936,9 +930,6 @@ content:
           - name: chi_siamo
             label: "Chi siamo"
             type: string
-          - name: valutazioni_hero
-            label: "Valutazioni hero"
-            type: string
           - name: valutazioni_valutazioni
             label: "Valutazioni valutazioni"
             type: string
@@ -1216,9 +1207,6 @@ content:
             type: string
           - name: chi_siamo
             label: "Chi siamo"
-            type: string
-          - name: valutazioni_hero
-            label: "Valutazioni hero"
             type: string
           - name: valutazioni_valutazioni
             label: "Valutazioni valutazioni"
@@ -1498,9 +1486,6 @@ content:
           - name: chi_siamo
             label: "Chi siamo"
             type: string
-          - name: valutazioni_hero
-            label: "Valutazioni hero"
-            type: string
           - name: valutazioni_valutazioni
             label: "Valutazioni valutazioni"
             type: string
@@ -1521,11 +1506,6 @@ content:
           media: sito
       - name: chi_siamo
         label: "Home: foto della sezione Aura Libris"
-        type: image
-        options:
-          media: sito
-      - name: valutazioni_hero
-        label: "Valutazioni: foto in apertura"
         type: image
         options:
           media: sito

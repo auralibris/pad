@@ -9,15 +9,12 @@ permalink: "{{ pagina | urlPagina(lingua.codice) }}"
 ---
 {%- set t = testi[lingua.codice] %}
 {%- set v = t.valutazioni %}
-<section class="hero hero--libro" data-enter aria-labelledby="hero-h">
+<section class="hero hero--libro hero--fluido hero--testo" data-enter aria-labelledby="hero-h">
   <div class="wrap">
-    <div class="hero-text grid hero-split">
-      <div class="hero-copy span-6">
+    <div class="hero-text">
+      <div class="hero-copy">
         <h1 id="hero-h">{{ v.titolo }}</h1>
       </div>
-      <figure class="hero-visual frame frame--photo span-6 start-7">
-        {% img foto.valutazioni_hero, t.alt.valutazioni_hero, '(min-width: 1360px) 628px, 100vw', 'eager', 'frame__img' %}
-      </figure>
     </div>
   </div>
 </section>
