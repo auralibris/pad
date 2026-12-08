@@ -1,5 +1,6 @@
 // Aura Libris - Eleventy configuration.
 // Static site: Nunjucks templates in src/, output in _site/.
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { HtmlBasePlugin } from '@11ty/eleventy';
@@ -26,6 +27,21 @@ function urlPagina(chiave, codice, libro = '') {
 }
 
 export default function (eleventyConfig) {
+  // Cache busting: GitHub Pages serves every file with max-age=600 and no way to change it, so a
+  // browser can keep an old stylesheet or script after a deploy. {{ '/css/site.css' | ver }} adds
+  // ?v=<hash of the file's content>: the URL changes only when the file does, so the browser fetches
+  // the new file at once and keeps using its cached copy otherwise.
+  const verCache = new Map();
+  eleventyConfig.addFilter('ver', (url) => {
+    if (!verCache.has(url)) {
+      const file = path.join(SRC, url.replace(/^\/+/, ''));
+      const hash = fs.existsSync(file) ? crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex').slice(0, 10) : '';
+      verCache.set(url, hash ? `${url}?v=${hash}` : url);
+    }
+    return verCache.get(url);
+  });
+  eleventyConfig.on('eleventy.before', () => verCache.clear());
+
   eleventyConfig.addPlugin(HtmlBasePlugin);
 
   // Files copied as they are: the design kit, the page CSS and the optional custom-domain file.
