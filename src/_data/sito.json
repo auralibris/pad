@@ -2,7 +2,7 @@
   "nome": "Aura Libris",
   "tagline": "Libri antichi e rari",
   "telefono_visibile": "+39 335 18 32 351",
-  "telefono_href": "+393351832351",
+  "telefono_fallback": "visibile con JavaScript attivo",
   "piva": "13039320968",
   "anno": 2026,
   "nav": [

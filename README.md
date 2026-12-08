@@ -16,7 +16,7 @@ npm run build  # genera il sito finito nella cartella _site
 
 - `src/libri/*.md`: un file per ogni libro.
 - `src/img/libri/<nome-libro>/`: le foto di ogni libro. `src/img/sito/`: logo e foto del sito.
-- `src/_data/testi.json`: i testi delle pagine Home, Condizioni di vendita, Valutazioni e Contatti. `src/_data/sito.json`: nome, telefono, partita IVA, menu e le due metà dell'indirizzo email.
+- `src/_data/testi.json`: i testi delle pagine Home, Condizioni di vendita, Valutazioni e Contatti. `src/_data/sito.json`: nome, telefono, partita IVA, menu e le due metà dell'indirizzo email. Anche il telefono (`telefono_visibile`) è protetto dai bot: nelle pagine finisce solo codificato e lo script `src/js/email.js` lo ricompone nel browser; nei modelli si inserisce con `{% telefono %}` (o `{% telefono "classi", "Etichetta" %}` per un pulsante).
 - `src/_includes/`: i modelli (testata, piè di pagina, scheda libro).
 - `src/assets/`: il kit grafico (non modificare). `src/css/site.css`: gli stili propri del sito.
 - `_import/`: i testi e le immagini estratti dal vecchio sito Google. Resta nel repository come archivio, ma non entra nel sito.

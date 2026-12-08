@@ -2,7 +2,7 @@
 layout: layouts/base.njk
 permalink: /contatti/
 titolo_pagina: "Contatti: Aura Libris"
-descrizione: "cellulare +39 335 18 32 351"
+descrizione: "Contatti di Aura Libris, libreria antiquaria online."
 chiusura_img: /img/libri/mattioli-opera-1674/distillazione-2.jpg
 chiusura_alt: Libro antico aperto su due pagine con xilografie di fornelli e alambicchi
 ---
@@ -13,11 +13,11 @@ chiusura_alt: Libro antico aperto su due pagine con xilografie di fornelli e ala
         <h1 id="hero-h">Contatti</h1>
         <div class="contatti-righe">
           <p>{{ testi.contatti[0] }}</p>
-          <p>cellulare <a class="link-inline" href="tel:{{ sito.telefono_href }}">{{ sito.telefono_visibile }}</a></p>
+          <p>cellulare {% telefono "link-inline" %}</p>
           <p>p.iva {{ sito.piva }}</p>
           <p>email {% email "link-inline" %}</p>
         </div>
-        <div class="btn-row">{% email "btn btn--primary", "Scrivici" %}<a class="btn btn--secondary" href="tel:{{ sito.telefono_href }}">Chiama</a></div>
+        <div class="btn-row">{% email "btn btn--primary", "Scrivici" %}{% telefono "btn btn--secondary", "Chiama" %}</div>
       </div>
       <div class="hero-visual frame frame--photo span-6 start-7">
         {% img '/img/sito/lettore-sulla-scala.jpg', 'Dipinto di un uomo che legge un libro in cima a una scala, in una biblioteca', '(min-width: 1360px) 628px, 100vw', 'eager', 'frame__img' %}

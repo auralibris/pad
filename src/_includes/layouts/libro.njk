@@ -12,7 +12,7 @@ lightbox: true
         <p class="prezzo">{% if stato == 'venduto' %}Venduto{% else %}Prezzo {{ prezzo | euro }} euro{% endif %}</p>
         <div class="btn-row">
           {% email "btn btn--primary", "Richiedi informazioni", 'Richiesta informazioni: ' + titolo_breve + ', ' + anno %}
-          <a class="btn btn--secondary" href="tel:{{ sito.telefono_href }}">Chiama</a>
+          {% telefono "btn btn--secondary", "Chiama" %}
         </div>
       </div>
       <a class="hero-visual frame frame--photo span-6 start-7" href="{% imgurl copertina %}" data-lightbox data-alt="{{ titolo_breve }}, {{ anno }}">

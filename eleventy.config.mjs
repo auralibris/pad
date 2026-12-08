@@ -97,6 +97,12 @@ export default function (eleventyConfig) {
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
   eleventyConfig.addShortcode('email', (cls = '', label = '', oggetto = '') =>
     `<a${cls ? ` class="${esc(cls)}"` : ''} data-email data-u="${esc(sito.email_utente)}" data-d="${esc(sito.email_dominio)}"${oggetto ? ` data-subject="${esc(oggetto)}"` : ''}${label ? ' data-keep' : ''}>${esc(label || sito.email_fallback)}</a>`);
+  // {% telefono "css classes", "label (optional)" %}
+  // Like the e-mail, the phone number is never written in the HTML: it is stored reversed and
+  // base64-encoded in data-t, and js/email.js turns it back into the visible text and the tel: link.
+  const codifica = (s) => Buffer.from([...String(s)].reverse().join(''), 'utf8').toString('base64');
+  eleventyConfig.addShortcode('telefono', (cls = '', label = '') =>
+    `<a${cls ? ` class="${esc(cls)}"` : ''} data-tel data-t="${codifica(sito.telefono_visibile)}"${label ? ' data-keep' : ''}>${esc(label || sito.telefono_fallback)}</a>`);
   // First n items of a list.
   eleventyConfig.addFilter('primi', (arr, n) => (arr || []).slice(0, n));
   eleventyConfig.addFilter('mailto', (s) => encodeURIComponent(s));

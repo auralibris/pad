@@ -12,7 +12,7 @@ chiusura_alt: Libro antico aperto su due pagine con xilografie di fornelli e ala
     <div class="hero-text grid hero-split">
       <div class="hero-copy span-6">
         <h1 id="hero-h">Valutazioni e Acquisto di Libri Antichi</h1>
-        <div class="btn-row">{% email "btn btn--primary", "Scrivici", "Richiesta di valutazione" %}<a class="btn btn--secondary" href="tel:{{ sito.telefono_href }}">Chiama</a></div>
+        <div class="btn-row">{% email "btn btn--primary", "Scrivici", "Richiesta di valutazione" %}{% telefono "btn btn--secondary", "Chiama" %}</div>
       </div>
       <figure class="hero-visual frame frame--photo span-6 start-7">
         {% img '/img/sito/manoscritto-rubriche.jpg', 'Pagina di un manoscritto medievale con lettere iniziali e rubriche in rosso', '(min-width: 1360px) 628px, 100vw', 'eager', 'frame__img' %}

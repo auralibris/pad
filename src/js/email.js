@@ -7,3 +7,10 @@ for (const a of document.querySelectorAll('[data-email]')) {
   a.href = 'mailto:' + addr + (subject ? '?subject=' + encodeURIComponent(subject) : '');
   if (!a.hasAttribute('data-keep')) a.textContent = addr;
 }
+
+// Same for the phone number: <a data-tel data-t="..."> holds it reversed and base64-encoded.
+for (const a of document.querySelectorAll('[data-tel]')) {
+  const num = [...new TextDecoder().decode(Uint8Array.from(atob(a.dataset.t), (c) => c.charCodeAt(0)))].reverse().join('');
+  a.href = 'tel:' + num.replace(/[^\d+]/g, '');
+  if (!a.hasAttribute('data-keep')) a.textContent = num;
+}
