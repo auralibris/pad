@@ -3,16 +3,14 @@
     The design comes from the taste-skill kit in src/assets (see README.md).
     deal: hero product (photograph), nav nav-cards, close close-photo, footer footer-dark, rhythm brand-band, buttons solid, mark: the client's own monogram
     palette: the client's own colours (paper, ink, rubric red), type: Instrument Serif / Instrument Sans, radius soft -#}
-{%- if voce %}{% set lingua = voce.lingua %}{% endif %}
-{%- set t = testi[lingua.codice] %}
 {%- if pagina == 'libro' %}
-  {%- set titolo_pagina = t.meta.libro.titolo | replace('{titolo_breve}', voce.data.titolo_breve) | replace('{anno}', voce.data.anno) %}
-  {%- set descrizione = voce.data.titolo_breve + '. ' + voce.data.note_tipografiche %}
+  {%- set titolo_pagina = testi.meta.libro.titolo | replace('{titolo_breve}', libro.data.titolo_breve) | replace('{anno}', libro.data.anno) %}
+  {%- set descrizione = libro.data.titolo_breve + '. ' + libro.data.note_tipografiche %}
 {%- else %}
-  {%- set titolo_pagina = t.meta[pagina].titolo %}
-  {%- set descrizione = t.meta[pagina].descrizione %}
+  {%- set titolo_pagina = testi.meta[pagina].titolo %}
+  {%- set descrizione = testi.meta[pagina].descrizione %}
 {%- endif %}
-<html lang="{{ lingua.codice }}" data-type="product" data-radius="soft" data-buttons="solid" data-motion>
+<html lang="it" data-type="product" data-radius="soft" data-buttons="solid" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -27,10 +25,6 @@
 <link rel="icon" href="/favicon.png" type="image/png">
 <meta name="theme-color" content="#f3eee4">
 <link rel="canonical" href="{{ sito.url }}{{ page.url }}">
-{%- for l in lingue.elenco %}
-<link rel="alternate" hreflang="{{ l.codice }}" href="{{ sito.url }}{{ pagina | urlPagina(l.codice, voce.slug) }}">
-{%- endfor %}
-<link rel="alternate" hreflang="x-default" href="{{ sito.url }}{{ pagina | urlPagina(lingue.predefinita, voce.slug) }}">
 <meta name="site-kind" content="other">
 <meta name="page-type" content="product">
 <link rel="preconnect" href="https://fonts.googleapis.com">
