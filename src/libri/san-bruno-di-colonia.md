@@ -23,40 +23,44 @@ descrizione: >-
   e opere di carattere spirituale e teologico. Attraverso tali testi emerge
   l'ideale della vita contemplativa, del silenzio, della solitudine e della
   ricerca della perfezione interiore che avrebbe caratterizzato nei secoli la
-  tradizione certosina. Particolarmente significativa è la sezione conclusiva
-  dell'opera, dedicata alla Vita Beati Brunonis, redatta da François Dupuy
-  (Franciscus Puteanus), che costituisce uno dei primi e più autorevoli
-  tentativi di sistematizzazione biografica della figura del santo. Questa
-  sezione è impreziosita da un eccezionale apparato illustrativo composto da sei
-  grandi incisioni lignee di autore anonimo. Le immagini non svolgono una mera
-  funzione ornamentale, ma costituiscono un vero e proprio ciclo narrativo
-  autonomo. Ciascuna xilografia è infatti accompagnata da un testo esplicativo
-  in latino che illustra gli episodi raffigurati seguendo l'ordine cronologico
-  della vita del santo, creando una narrazione biografica integrata tra immagine
-  e parola. Le incisioni rappresentano alcuni degli episodi più significativi
-  dell'esistenza di San Bruno: dalla formazione intellettuale al distacco dal
-  mondo, dalla fondazione della Grande Chartreuse fino agli ultimi anni
-  trascorsi in Italia meridionale. Di straordinario interesse storico e
-  iconografico risulta la xilografia che raffigura il santo durante il suo
-  soggiorno nelle terre della Calabria, dove egli si ritirò negli anni finali
-  della propria vita sotto la protezione del conte Ruggero d'Altavilla.
-  L'immagine richiama il contesto che avrebbe poi dato origine alla celebre
-  Certosa di Serra San Bruno, uno dei principali centri della spiritualità
-  certosina europea. Questo episodio assume un rilievo particolare poiché, allo
-  stato attuale degli studi, costituisce una delle più antiche rappresentazioni
-  figurative del legame tra San Bruno e la Calabria e documenta un momento
-  fondamentale della memoria storica dell'Ordine certosino. La presenza di tale
-  raffigurazione conferisce all'edizione un'importanza eccezionale non solo per
-  la storia del libro e dell'illustrazione religiosa del primo Cinquecento, ma
-  anche per la storia culturale della Calabria e della diffusione dell'ideale
-  certosino nell'Italia meridionale.
+  tradizione certosina. 
 
 
-  Pp. 8 nn, DXX. Front. stampato in rosso e nero con bella marca tipografica.
-  Testo su due colonne in carattere gotico. Bei capilettera incisi in legno.
+  Di particolare interesse la sezione conclusiva dell'opera, dedicata alla Vita
+  Beati Brunonis, redatta da François Dupuy (Franciscus Puteanus), che
+  costituisce uno dei primi e più autorevoli tentativi di sistematizzazione
+  biografica della figura del santo. Questa sezione è impreziosita da un
+  eccezionale apparato illustrativo composto da sei grandi incisioni lignee di
+  autore anonimo. Ogni xilografia è accompagnata da un testo esplicativo che
+  illustra gli episodi raffigurati seguendo l'ordine cronologico della vita del
+  santo, creando una narrazione biografica integrata tra immagine e parola. Le
+  incisioni rappresentano alcuni degli episodi più significativi dell'esistenza
+  di San Bruno: dalla formazione intellettuale al distacco dal mondo, dalla
+  fondazione della Grande Chartreuse fino agli ultimi anni trascorsi in Italia
+  meridionale. Di straordinario interesse storico e iconografico risulta la
+  xilografia che raffigura il santo durante il suo soggiorno nelle terre della
+  Calabria, dove egli si ritirò negli anni finali della propria vita sotto la
+  protezione del conte Ruggero d'Altavilla. L'immagine richiama il contesto che
+  avrebbe poi dato origine alla celebre Certosa di Serra San Bruno, uno dei
+  principali centri della spiritualità certosina europea. Questo episodio assume
+  un rilievo particolare poiché, allo stato attuale degli studi, costituisce una
+  delle più antiche rappresentazioni figurative del legame tra San Bruno e la
+  Calabria e documenta un momento fondamentale della memoria storica dell'Ordine
+  certosino. 
 
 
-  Legatura postuma (700) in piena pergamena. Tagli rossi. Cm 31x21,5.
+  Carte 8 nn, DXX. Frontespizio in cornice xilografica, testo stampato in rosso
+  e nero, al centro grande marca tipografica dello stampatore Josse Bade
+  Ascensius. Il testo è distribuito su due colonne e presenta capilettera
+  xilografici zoomorfi, fitomorfi e antropomorfi. Car. gotico.
+
+
+  Segn.: croce8 a-Z8 A-H8 2A-2Z8 3aA-3h8 2A10 2B6 2C8
+
+
+  Legatura settecentesca in piena pergamena con tagli rossi. Dorso a quattro
+  nervi con cinque comparti, nel secondo comparto scritta "BRVNONIS". In 8° (cm
+  31x21,5).
 
 
   Bibliografia dell'edizione
