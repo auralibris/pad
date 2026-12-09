@@ -9,7 +9,7 @@ anno: 1524
 prezzo: 2300
 copertina: /img/libri/bea529df-1b36-4155-94a1-1083bc2bb4a3.jpg
 stato: disponibile
-pubblicato: false
+pubblicato: true
 ordine: 100
 descrizione: >-
   Assai rara edizione cinquecentesca delle opere di San Bruno di Colonia (ca.
