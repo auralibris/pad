@@ -63,7 +63,7 @@ descrizione: >-
   31x21,5).
 
 
-  Bibliografia dell'edizione
+  Bibliografie
 
   Pierre Renouard, Bibliographie des impressions et des œuvres de Josse Badius
   Ascensius, imprimeur et humaniste (1462-1535), Paris, 1908, vol. II, pp.
