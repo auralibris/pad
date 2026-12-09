@@ -1,6 +1,6 @@
 ---
 autore: Arciconfraternita dell'Orazione e Morte (Roma)
-titolo_breve: Statuti Arciconfraternita della Morte
+titolo_breve: "Statuti Arciconfraternita "
 titolo: Statuti della ven. Archiconfraternita della Morte, et Oratione.
 note_tipografiche: >-
   Nuouamente ristampati in Roma : nella Stamperia di Filippo M. Mancini, 1673
@@ -47,7 +47,7 @@ descrizione: >-
   Pagine [8], 124, [4].
 
 
-  Legatura coeva in piena pelle con impressioni macabre in oro ai piatti e al
-  dorso raffiguranti piccoli teschi con tibie incrociate. Tagli in oro. Cm
-  21,5x15.
+  Legatura coeva in piena pelle con impressioni in oro di stile macabro ai
+  piatti e al dorso raffiguranti piccoli teschi con tibie incrociate. Tagli in
+  oro. In Cm 21,5x15.
 ---
