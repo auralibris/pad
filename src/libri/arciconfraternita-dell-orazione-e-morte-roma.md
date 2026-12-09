@@ -1,0 +1,45 @@
+---
+autore: Arciconfraternita dell'Orazione e Morte (Roma)
+titolo_breve: Statuti Arciconfraternita della Morte
+titolo: Statuti della ven. Archiconfraternita della Morte, et Oratione.
+note_tipografiche: >-
+  Nuouamente ristampati in Roma : nella Stamperia di Filippo M. Mancini, 1673
+  (In Roma : appresso Filippo M. Mancini, 1673).
+anno: 1673
+prezzo: 1500
+copertina: /img/libri/bea529df-1b36-4155-94a1-1083bc2bb4a3.jpg
+stato: disponibile
+pubblicato: false
+ordine: 100
+descrizione: >-
+  Rara edizione seicentesca degli statuti della Venerabile Arciconfraternita
+  della Morte e Orazione di Roma, una delle più importanti confraternite
+  assistenziali e devozionali dell'età moderna. L'opera costituisce il corpus
+  normativo che regolava l'organizzazione interna del sodalizio, le funzioni dei
+  confratelli, le cerimonie religiose, le opere di carità e le attività
+  amministrative dell'istituzione. 
+
+
+  Gli statuti furono approvati originariamente nel 1590 e successivamente
+  ristampati nel corso del XVII secolo per garantirne la diffusione e
+  l'applicazione tra gli associati. Fondata a Roma nel 1538, la confraternita
+  nacque con lo scopo di raccogliere e seppellire i corpi dei poveri, dei
+  pellegrini e delle persone morte senza assistenza o prive di adeguata
+  sepoltura. Nel 1560 papa Paolo IV elevò il sodalizio al rango di
+  Arciconfraternita. Accanto all'opera materiale di misericordia, l'istituzione
+  si dedicava al suffragio delle anime dei defunti mediante preghiere, messe e
+  pratiche devozionali, da cui derivò la denominazione di "Morte e Orazione". 
+
+
+  Il volume raccoglie gli statuti che disciplinavano ogni aspetto della vita
+  confraternale. I capitoli definiscono l'amministrazione dell'ente, le modalità
+  di ammissione dei confratelli, i doveri religiosi, la partecipazione alle
+  processioni, l'assistenza ai moribondi, il recupero e la sepoltura dei
+  defunti, la gestione delle elemosine, degli archivi e dei beni della
+  confraternita. L'opera offre una preziosa testimonianza delle pratiche
+  assistenziali, religiose e sociali sviluppatesi nella Roma della Controriforma
+  e rappresenta una fonte di prim'ordine per la storia della pietà barocca e
+  delle istituzioni caritative urbane. L'edizione del 1673 conserva la struttura
+  degli statuti approvati nel 1590, prima delle successive riforme introdotte
+  alla fine del XVII secolo.
+---
