@@ -42,4 +42,12 @@ descrizione: >-
   delle istituzioni caritative urbane. L'edizione del 1673 conserva la struttura
   degli statuti approvati nel 1590, prima delle successive riforme introdotte
   alla fine del XVII secolo.
+
+
+  Pagine [8], 124, [4].
+
+
+  Legatura coeva in piena pelle con impressioni macabre in oro ai piatti e al
+  dorso raffiguranti piccoli teschi con tibie incrociate. Tagli in oro. Cm
+  21,5x15.
 ---
