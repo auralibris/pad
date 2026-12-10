@@ -1,21 +1,23 @@
 ---
 autore: Arciconfraternita dell'Orazione e Morte (Roma)
 titolo_breve: "Statuti Arciconfraternita "
-titolo: Statuti della ven. Archiconfraternita della Morte, et Oratione.
+titolo: >-
+  Statuti della ven. Archiconfraternita della Morte, et Oratione. Approvati, e
+  confermati l'anno 1590.
 note_tipografiche: >-
   Nuouamente ristampati in Roma : nella Stamperia di Filippo M. Mancini, 1673
   (In Roma : appresso Filippo M. Mancini, 1673).
 anno: 1673
 prezzo: 1500
-copertina: /img/libri/1796923857223.jpeg
+copertina: /img/libri/1796923857288-2.jpeg
 immagini:
-  - /img/libri/1796923856449-1.jpeg
-  - /img/libri/1796923856600.jpeg
-  - /img/libri/1796923856821.jpeg
-  - /img/libri/1796923856935.jpeg
-  - /img/libri/1796923857022.jpeg
-  - /img/libri/1796923857113.jpeg
-  - /img/libri/1796923857288-1.jpeg
+  - /img/libri/1796923857223-1.jpeg
+  - /img/libri/1796923857113-1.jpeg
+  - /img/libri/1796923857022-1.jpeg
+  - /img/libri/1796923856935-1.jpeg
+  - /img/libri/1796923856821-1.jpeg
+  - /img/libri/1796923856600-1.jpeg
+  - /img/libri/1796923856449-2.jpeg
 stato: disponibile
 pubblicato: false
 ordine: 100
@@ -52,10 +54,16 @@ descrizione: >-
   alla fine del XVII secolo.
 
 
-  Pagine [8], 124, [4].
+  Pagine 3 b.,[8], 124, [4], 3 b. Frontespizio con stemma calcografico
+  dell'Arciconfraternita. In fine opera presente la TAVOLA DEI CAPITOLI,
+  registro al verso della carta Q4. Leggere bruniture omogenee alle carte. Car.
+  corsivo, e romano. 
+
+
+  Segn.: [croce greca]4 A-Q4.
 
 
   Legatura coeva in piena pelle con impressioni in oro di stile macabro ai
-  piatti e al dorso raffiguranti piccoli teschi con tibie incrociate. Tagli in
-  oro. In Cm 21,5x15.
+  piatti raffiguranti piccoli teschi con tibie incrociate. Tagli in oro. In Cm
+  21,5x15.
 ---
