@@ -7,7 +7,9 @@ note_tipografiche: >-
   (In Roma : appresso Filippo M. Mancini, 1673).
 anno: 1673
 prezzo: 1500
-copertina: /img/libri/bea529df-1b36-4155-94a1-1083bc2bb4a3.jpg
+copertina: /img/libri/1796923857223.jpg
+immagini:
+  - /img/libri/1796923856449.jpg
 stato: disponibile
 pubblicato: false
 ordine: 100
