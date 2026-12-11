@@ -18,7 +18,7 @@ immagini:
   - /img/libri/1796923382279.jpg
   - /img/libri/1796923384234.jpg
 stato: disponibile
-pubblicato: false
+pubblicato: true
 ordine: 100
 descrizione: >-
   Assai rara edizione cinquecentesca delle opere di San Bruno di Colonia (ca.
@@ -61,8 +61,11 @@ descrizione: >-
   Carte 8 nn, DXX. Frontespizio in cornice xilografica, testo stampato in rosso
   e nero, al centro grande marca tipografica dello stampatore Josse Bade
   Ascensius. Il testo è distribuito su due colonne e contiene diversi
-  capilettera xilografici di carattere zoomorfo, fitomorfo e antropomorfo. Car.
-  gotico.
+  capilettera xilografici di carattere zoomorfo, fitomorfo e antropomorfo.
+  Frontespizio con modesti segni d'usura, anticamente consolidato mediante
+  restauro su carta d'epoca. Lieve gora d'umidità da c. fffv a c. 2C8. Antiche
+  tracce d'inchiostro a c. AAii. Nel complesso buon esemplare, stampato su carta
+  di ottima qualità, forte e croccante, ben conservata. Car. gotico.
 
 
   Segn.: croce8 a-Z8 A-H8 2A-2Z8 3aA-3h8 2A10 2B6 2C8
