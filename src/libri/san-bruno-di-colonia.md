@@ -58,22 +58,21 @@ descrizione: >-
   certosino. 
 
 
-  Carte 8 nn, DXX. Frontespizio in cornice xilografica, testo stampato in rosso
-  e nero, al centro grande marca tipografica dello stampatore Josse Bade
-  Ascensius. Il testo è distribuito su due colonne e contiene diversi
-  capilettera xilografici di carattere zoomorfo, fitomorfo e antropomorfo.
-  Frontespizio con modesti segni d'usura, anticamente consolidato mediante
-  restauro su carta d'epoca. Lieve gora d'umidità da c. fffv a c. 2C8. Antiche
-  tracce d'inchiostro a c. AAii. Nel complesso buon esemplare, stampato su carta
-  di ottima qualità, forte e croccante, ben conservata. Car. gotico.
+  In 8° (cm 31x21,5). Carte 8 nn, DXX. Frontespizio in cornice xilografica,
+  testo stampato in rosso e nero, al centro grande marca tipografica dello
+  stampatore Josse Bade Ascensius. Il testo è distribuito su due colonne e
+  contiene diversi capilettera xilografici di carattere zoomorfo, fitomorfo e
+  antropomorfo. Frontespizio con modesti segni d'usura, anticamente consolidato
+  mediante restauro su carta d'epoca. Lieve gora d'umidità da c. fffv a c. 2C8.
+  Antiche tracce d'inchiostro a c. AAii. Nel complesso buon esemplare, stampato
+  su carta di ottima qualità, forte e croccante, ben conservata. Car. gotico.
 
 
   Segn.: ✠⁸, a-z⁸, A-H⁸, 2A-2Z⁸, 3A-3H⁸, 4A¹⁰, 4B⁶, 4C⁸.
 
 
   Legatura settecentesca in piena pergamena con tagli rossi. Dorso a quattro
-  nervi con cinque comparti, nel secondo comparto scritta "BRVNONIS". In 8° (cm
-  31x21,5).
+  nervi con cinque comparti, nel secondo comparto scritta "BRVNONIS". 
 
 
   Bibliografie: Pierre Renouard, Bibliographie des impressions et des œuvres de
