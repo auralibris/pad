@@ -67,6 +67,8 @@ descrizione: >-
   di iconografia funeraria. Al centro di ciascun piatto campeggia un ampio
   motivo a teschio sovrastante tibie decussate, affiancato da quattro piccoli
   ferri a teschio impressi agli angoli. La decorazione è racchiusa entro una
-  duplice filettatura dorata che inquadra l'intera composizione.Tagli in oro. In
-  4° (cm 21,5x15).
+  duplice filettatura dorata che inquadra l'intera composizione. Tracce degli
+  originari lacci di chiusura ai piatti, oggi mancanti. Piccole lacune della
+  pelle all'angolo inferiore sinistro del piatto anteriore e al dorso. Tagli in
+  oro. In 4° (cm 21,5x15).
 ---
