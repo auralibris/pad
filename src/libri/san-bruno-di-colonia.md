@@ -76,19 +76,12 @@ descrizione: >-
   31x21,5).
 
 
-  Bibliografie
-
-  Pierre Renouard, Bibliographie des impressions et des œuvres de Josse Badius
-  Ascensius, imprimeur et humaniste (1462-1535), Paris, 1908, vol. II, pp.
-  227-229. Descrive l'edizione del 1524 tra le principali produzioni
-  dell'officina di Josse Bade Ascensius.
-
-
-  Pierre Renouard, Imprimeurs et libraires parisiens du XVIe siècle, t. II,
-  Paris, 1969, n. 535. Repertorio fondamentale per la produzione editoriale di
-  Ascensius.
-
-
-  Bibliographie des éditions parisiennes du XVIe siècle (BP16), notice
-  BP16_104798. Scheda bibliografica completa dell'edizione del 1524.
+  Bibliografie: Pierre Renouard, Bibliographie des impressions et des œuvres de
+  Josse Badius Ascensius, imprimeur et humaniste (1462-1535), Paris, 1908, vol.
+  II, pp. 227-229. Descrive l'edizione del 1524 tra le principali produzioni
+  dell'officina di Josse Bade Ascensius - Pierre Renouard, Imprimeurs et
+  libraires parisiens du XVIe siècle, t. II, Paris, 1969, n. 535. Repertorio
+  fondamentale per la produzione editoriale di Ascensius - Bibliographie des
+  éditions parisiennes du XVIe siècle (BP16), notice BP16_104798. Scheda
+  bibliografica completa dell'edizione del 1524.
 ---
