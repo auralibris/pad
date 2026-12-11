@@ -63,7 +63,7 @@ descrizione: >-
   cultura francese dell'Ottocento. Car. corsivo, romano. 
 
 
-  Segn.: A-H⁸ I⁴
+  Segn.: A-H⁸, I⁴.
 
 
   Legatura ottocentesca in piena pelle, dorso a nervi rilevati ornato da piccoli
