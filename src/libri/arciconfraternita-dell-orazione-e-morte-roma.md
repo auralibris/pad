@@ -71,4 +71,11 @@ descrizione: >-
   originari lacci di chiusura ai piatti, oggi mancanti. Piccole lacune della
   pelle all'angolo inferiore sinistro del piatto anteriore e al dorso. Tagli in
   oro. In 4° (cm 21,5x15).
+
+
+  Bibliografie: Angelo Bevignani, L'Arciconfraternita di S. Maria dell'Orazione
+  e Morte in Roma e le sue rappresentazioni sacre. Roma, Archivio della R.
+  Società Romana di Storia Patria, 1910 - M. Maroni Lumbroso - A. Martini, Le
+  Confraternite romane nelle loro chiese. Roma, Besso, 1963 - Hellmut Hager, S.
+  Maria dell'Orazione e Morte. Roma, Le Chiese di Roma Illustrate, n. 79, 1964.
 ---
