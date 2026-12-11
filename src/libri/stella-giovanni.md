@@ -15,7 +15,7 @@ immagini:
   - /img/libri/img-20261210-175357.jpeg
   - /img/libri/img-20261210-175545.jpg
 stato: disponibile
-pubblicato: false
+pubblicato: true
 ordine: 100
 descrizione: >-
   Rara e interessante prima edizione di una delle prime sintesi storiche
