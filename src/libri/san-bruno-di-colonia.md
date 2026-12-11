@@ -7,7 +7,16 @@ titolo: >-
 note_tipografiche: "[Parigi] : Venundatur Iodoco Ascensio, [in fine] 1524. "
 anno: 1524
 prezzo: 2300
-copertina: /img/libri/bea529df-1b36-4155-94a1-1083bc2bb4a3.jpg
+copertina: /img/libri/1796923384295.jpg
+immagini:
+  - /img/libri/1796923384126.jpg
+  - /img/libri/1796923384035.jpg
+  - /img/libri/1796923383336.jpg
+  - /img/libri/1796923383165.jpeg
+  - /img/libri/1796923382933.jpg
+  - /img/libri/1796923382710.jpeg
+  - /img/libri/1796923382279.jpg
+  - /img/libri/1796923384234.jpg
 stato: disponibile
 pubblicato: false
 ordine: 100
@@ -51,8 +60,9 @@ descrizione: >-
 
   Carte 8 nn, DXX. Frontespizio in cornice xilografica, testo stampato in rosso
   e nero, al centro grande marca tipografica dello stampatore Josse Bade
-  Ascensius. Il testo è distribuito su due colonne e presenta capilettera
-  xilografici zoomorfi, fitomorfi e antropomorfi. Car. gotico.
+  Ascensius. Il testo è distribuito su due colonne e contiene diversi
+  capilettera xilografici di carattere zoomorfo, fitomorfo e antropomorfo. Car.
+  gotico.
 
 
   Segn.: croce8 a-Z8 A-H8 2A-2Z8 3aA-3h8 2A10 2B6 2C8
