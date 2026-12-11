@@ -54,10 +54,10 @@ descrizione: >-
   alla fine del XVII secolo.
 
 
-  Pagine 3 b.,[8], 124, [4], 3 b. Frontespizio con stemma calcografico
-  dell'Arciconfraternita. In fine opera presente la TAVOLA DEI CAPITOLI,
-  registro al verso della carta Q4. Carte interessate da lieve e omogenea
-  brunitura. Car. corsivo, e romano. 
+  In 4° (cm 21,5x15). Pagine 3 b.,[8], 124, [4], 3 b. Frontespizio con stemma
+  calcografico dell'Arciconfraternita. In fine opera presente la TAVOLA DEI
+  CAPITOLI, registro al verso della carta Q4. Carte interessate da lieve e
+  omogenea brunitura. Car. corsivo, e romano. 
 
 
   Segn.: ✠⁴, A-Q⁴.
@@ -70,7 +70,7 @@ descrizione: >-
   duplice filettatura dorata che inquadra l'intera composizione. Tracce degli
   originari lacci di chiusura ai piatti, oggi mancanti. Piccole lacune della
   pelle all'angolo inferiore sinistro del piatto anteriore e al dorso. Tagli in
-  oro. In 4° (cm 21,5x15).
+  oro.
 
 
   Bibliografie: Angelo Bevignani, L'Arciconfraternita di S. Maria dell'Orazione
