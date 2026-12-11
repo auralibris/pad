@@ -51,11 +51,11 @@ descrizione: >-
   studiosi delle arti divinatorie fino all'età moderna.
 
 
-  Carte 68 non numerate. Frontespizio xilografico ornato da elegante cornice
-  architettonico-rinascimentale. Il volume è riccamente illustrato da numerose
-  xilografie nel testo a piena pagina, raffiguranti mani, linee palmari, monti e
-  segni chiromantici destinati all'applicazione pratica del metodo
-  interpretativo elaborato dall'autore. Alle prime carte si rilevano
+  In 12° (cm 15x10,5). Carte 68 non numerate. Frontespizio xilografico ornato da
+  elegante cornice architettonico-rinascimentale. Il volume è riccamente
+  illustrato da numerose xilografie nel testo a piena pagina, raffiguranti mani,
+  linee palmari, monti e segni chiromantici destinati all'applicazione pratica
+  del metodo interpretativo elaborato dall'autore. Alle prime carte si rilevano
   sottolineature e segni di lettura di mano coeva. Al risguardo anteriore è
   applicato l'ex libris di Victor de Laprade (1812-1883), poeta, critico
   letterario e uomo politico francese, eletto all'Académie française nel 1858 al
@@ -70,7 +70,7 @@ descrizione: >-
   ferri decorativi. Lievi ed omogenee gore d'umidità. Alcune carte presentano
   antichi interventi di restauro e consolidamento eseguiti mediante velature e
   integrazioni cartacee, oggi ben stabilizzate. Esemplare nel complesso ben
-  conservato, genuino e integro, di notevole fascino.  In 12° (cm 15x10,5).
+  conservato, genuino e integro, di notevole fascino.
 
 
   Bibliografie: Albert L. Caillet, Manuel bibliographique des sciences
