@@ -19,7 +19,7 @@ immagini:
   - /img/libri/1796923856600-1.jpeg
   - /img/libri/1796923856449-2.jpeg
 stato: disponibile
-pubblicato: false
+pubblicato: true
 ordine: 100
 descrizione: >-
   Rara edizione seicentesca degli statuti della Venerabile Arciconfraternita
@@ -56,14 +56,17 @@ descrizione: >-
 
   Pagine 3 b.,[8], 124, [4], 3 b. Frontespizio con stemma calcografico
   dell'Arciconfraternita. In fine opera presente la TAVOLA DEI CAPITOLI,
-  registro al verso della carta Q4. Leggere bruniture omogenee alle carte. Car.
-  corsivo, e romano. 
+  registro al verso della carta Q4. Carte interessate da lieve e omogenea
+  brunitura. Car. corsivo, e romano. 
 
 
   Segn.: [croce greca]4 A-Q4.
 
 
-  Legatura coeva in piena pelle con impressioni in oro di stile macabro ai
-  piatti raffiguranti piccoli teschi con tibie incrociate. Tagli in oro. In Cm
-  21,5x15.
+  Legatura coeva in piena pelle, piatti decorati con ricche impressioni in oro
+  di iconografia funeraria. Al centro di ciascun piatto campeggia un ampio
+  motivo a teschio sovrastante tibie decussate, affiancato da quattro piccoli
+  ferri a teschio impressi agli angoli. La decorazione è racchiusa entro una
+  duplice filettatura dorata che inquadra l'intera composizione.Tagli in oro. In
+  4° (cm 21,5x15).
 ---
