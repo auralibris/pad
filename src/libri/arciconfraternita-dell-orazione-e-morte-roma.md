@@ -60,7 +60,7 @@ descrizione: >-
   brunitura. Car. corsivo, e romano. 
 
 
-  Segn.: [croce greca]4 A-Q4.
+  Segn.: ✠⁴, A-Q⁴.
 
 
   Legatura coeva in piena pelle, piatti decorati con ricche impressioni in oro
