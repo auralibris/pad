@@ -1,5 +1,5 @@
 ---
-autore: an Benedetto da Norcia
+autore: Benedetto da Norcia
 titolo_breve: Regula sancti patris Benedicti
 titolo: >-
   Regula sancti patris Benedicti. Cum declarationibus et constitutionibus editus
@@ -20,9 +20,9 @@ immagini:
   - /img/libri/1796997852615.jpg
   - /img/libri/1796997852571.jpg
 stato: disponibile
-pubblicato: false
+pubblicato: true
 ordine: 100
-descrizione: >+
+descrizione: >-
   Importante edizione seicentesca della Regola di san Benedetto, pubblicata con
   le dichiarazioni e le costituzioni elaborate dalla Congregazione Cassinese,
   una delle più influenti riforme dell'ordine benedettino in età moderna.
@@ -64,24 +64,26 @@ descrizione: >+
   Segn.: ):(⁸ A-P⁸; (:)² a-q⁸.
 
 
-  Legatura coeva in piena pergamena rigida su assi, con fermagli metallici di
-  cui uno "deperditum". Piatti riccamente decorati mediante impressione a secco
-  ottenuta da grande placca figurata di gusto tardo-rinascimentale. Al centro
-  dei piatti campeggia una monumentale composizione iconografica a carattere
-  devozionale imperniata sulla Crocefissione di Cristo. Il Crocifisso è disposto
-  entro una cornice architettonica, ai lati della croce si trovano le figure
-  della Vergine Maria e di san Giovanni Evangelista, rappresentati secondo il
-  tradizionale schema iconografico del Calvario. Particolarmente significativa
-  la presenza, al di sotto dei bracci della croce, di due iscrizioni oggi
-  parzialmente consunte. La prima a sinistra riporta IN HOCCES ET MORTU DE TRE
-  ET REVIVIT MORACV IVENDOM
+  Legatura coeva in piena pergamena rigida su assi, con dorso a quattro nervi.
+  Fermagli metallici di cui uno "deperditum". Piatti riccamente decorati
+  mediante impressione a secco ottenuta da grande placca figurata di gusto
+  tardo-rinascimentale. Al centro dei piatti campeggia una monumentale
+  composizione iconografica a carattere devozionale imperniata sulla
+  Crocefissione di Cristo. Il Crocifisso è disposto entro una cornice
+  architettonica, ai lati della croce si trovano le figure della Vergine Maria e
+  di san Giovanni Evangelista, rappresentati secondo il tradizionale schema
+  iconografico del Calvario. Particolarmente significativa la presenza, al di
+  sotto dei bracci della croce, di due iscrizioni oggi parzialmente consunte e
+  di difficile lettura. Nella parte inferiore è presente un'ulteriore iscrizione
+  che riporta il celebre versetto Giovanni 3,16 "Sic Deus dilexit mundum, ut
+  Filium suum unigenitum daret: ut omnis qui credit in eum non pereat, sed
+  habeat vitam aeternam". 
 
 
-  Nella parte inferiore è presente un'ulteriore iscrizione che riporta il
-  celebre versetto Giovanni 3,16 "Sic Deus dilexit mundum, ut Filium suum
-  unigenitum daret: ut omnis qui credit in eum non pereat, sed habeat vitam
-  aeternam".
-   
-
-...
+  Bibliografia: Albareda, Anselm M. Bibliografia de la Regla Benedictina.
+  Monestir de Montserrat, 1933. L'edizione di Magonza del 1604 (ristampa tedesca
+  dell'edizione parigina curata da Jacques du Breul presso Drouart nel
+  1603/1604) è descritta analiticamente nella sezione cronologica delle edizioni
+  latine sotto l'anno 1604 (subito dopo l'edizione parigina n. 139, alle pp.
+  346–348 ca.).
 ---
