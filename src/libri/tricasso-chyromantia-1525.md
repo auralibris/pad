@@ -60,7 +60,10 @@ descrizione: >-
   applicato l'ex libris di Victor de Laprade (1812-1883), poeta, critico
   letterario e uomo politico francese, eletto all'Académie française nel 1858 al
   seggio già appartenuto ad Alfred de Musset. Figura di primo piano della
-  cultura francese dell'Ottocento. Car. corsivo, romano.
+  cultura francese dell'Ottocento. Car. corsivo, romano. 
+
+
+  Segn.: A-H⁸ I⁴
 
 
   Legatura ottocentesca in piena pelle, dorso a nervi rilevati ornato da piccoli
