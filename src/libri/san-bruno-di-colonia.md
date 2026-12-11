@@ -68,7 +68,7 @@ descrizione: >-
   di ottima qualità, forte e croccante, ben conservata. Car. gotico.
 
 
-  Segn.: croce8 a-Z8 A-H8 2A-2Z8 3aA-3h8 2A10 2B6 2C8
+  Segn.: ✠⁸, a-z⁸, A-H⁸, 2A-2Z⁸, 3A-3H⁸, 4A¹⁰, 4B⁶, 4C⁸.
 
 
   Legatura settecentesca in piena pergamena con tagli rossi. Dorso a quattro
