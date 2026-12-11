@@ -18,7 +18,7 @@ immagini:
   - /img/libri/img-20261210-173606.jpg
   - /img/libri/img-20261210-173631.jpg
 stato: disponibile
-pubblicato: false
+pubblicato: true
 ordine: 20
 descrizione: >-
   Rara edizione di uno dei più celebri trattati rinascimentali dedicati alla
