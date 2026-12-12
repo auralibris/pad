@@ -73,7 +73,7 @@ descrizione: >-
   oro.
 
 
-  Bibliografie: Angelo Bevignani, L'Arciconfraternita di S. Maria dell'Orazione
+  Bibliografia: Angelo Bevignani, L'Arciconfraternita di S. Maria dell'Orazione
   e Morte in Roma e le sue rappresentazioni sacre. Roma, Archivio della R.
   Società Romana di Storia Patria, 1910 - M. Maroni Lumbroso - A. Martini, Le
   Confraternite romane nelle loro chiese. Roma, Besso, 1963 - Hellmut Hager, S.
