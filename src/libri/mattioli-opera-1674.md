@@ -84,7 +84,7 @@ descrizione: >-
   sbiadito. Alcune imperfezioni alla pergamena. 
 
 
-  Bibliografie: Nissen (BBI). Claus Nissen, Die botanische Buchillustration:
+  Bibliografia: Nissen (BBI). Claus Nissen, Die botanische Buchillustration:
   ihre Geschichte und Bibliographie (Stuttgart, 1951–1956), n. 1309. È il
   riferimento standard per l'apparato iconografico (le circa 1.390 xilografie
   nel testo e il frontespizio calcografico) - Pritzel. Georg August Pritzel,
