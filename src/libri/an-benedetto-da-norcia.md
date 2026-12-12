@@ -58,7 +58,7 @@ descrizione: >-
   romano. L'opera è suddivisa in due parti, la seconda è intitolata
   "Constitutiones Patrum Congregationis Casinensis in duas partes divisae" e
   possiede autonomo frontespizio. Si segnala la ripetizione delle pagine 143-144
-  nella seconda parte. 
+  nella seconda parte. Car. corsivo, e romano.
 
 
   Segn.: ):(⁸ A-P⁸; (:)² a-q⁸.
