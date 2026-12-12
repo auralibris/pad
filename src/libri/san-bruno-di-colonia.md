@@ -75,7 +75,7 @@ descrizione: >-
   nervi con cinque comparti, nel secondo comparto scritta "BRVNONIS". 
 
 
-  Bibliografie: Pierre Renouard, Bibliographie des impressions et des œuvres de
+  Bibliografia: Pierre Renouard, Bibliographie des impressions et des œuvres de
   Josse Badius Ascensius, imprimeur et humaniste (1462-1535), Paris, 1908, vol.
   II, pp. 227-229. Descrive l'edizione del 1524 tra le principali produzioni
   dell'officina di Josse Bade Ascensius - Pierre Renouard, Imprimeurs et
