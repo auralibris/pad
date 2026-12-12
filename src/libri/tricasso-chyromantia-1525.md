@@ -73,7 +73,7 @@ descrizione: >-
   conservato, genuino e integro, di notevole fascino.
 
 
-  Bibliografie: Albert L. Caillet, Manuel bibliographique des sciences
+  Bibliografia: Albert L. Caillet, Manuel bibliographique des sciences
   psychiques ou occultes, Paris, Lucien Dorbon, 1912-1913, alla voce dedicata a
   Tricasso e alla letteratura chiromantica rinascimentale - lisa Ruiz García -
   Eustaquio Sánchez Salor (a cura di), Super chyromantiam Coclytis
