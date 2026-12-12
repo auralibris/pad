@@ -77,7 +77,8 @@ descrizione: >-
   di difficile lettura. Nella parte inferiore è presente un'ulteriore iscrizione
   che riporta il celebre versetto Giovanni 3,16 "Sic Deus dilexit mundum, ut
   Filium suum unigenitum daret: ut omnis qui credit in eum non pereat, sed
-  habeat vitam aeternam". 
+  habeat vitam aeternam". Sulla controguardia anteriore, ex libris della
+  biblioteca (oggi estinta) del Monastero di Sant'Agostino a Ramsgate. 
 
 
   Bibliografia: Albareda, Anselm M. Bibliografia de la Regla Benedictina.
