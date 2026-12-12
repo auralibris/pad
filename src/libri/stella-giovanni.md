@@ -47,7 +47,7 @@ descrizione: >-
   xilografia a piena pagina raffigurante Papa Giulio II assiso in trono
   nell'atto di benedire, affiancato dagli stemmi pontifici e dall'arme della
   famiglia Della Rovere. L'opera è inoltre arricchita da tre grandi capilettera
-  xilografici e da ulteriori spazi per iniziali guida. 
+  xilografici e da ulteriori spazi per iniziali guida.  Car. gotico.
 
 
   Segn.: A-L⁴, M².
@@ -56,7 +56,7 @@ descrizione: >-
   Legatura muta seicentesca in piena pergamena.
 
 
-  Bibliografie: EDIT16, CNCE 37877 - BM/STC Italian Books, p. 647 - Harvard
+  Bibliografia: EDIT16, CNCE 37877 - BM/STC Italian Books, p. 647 - Harvard
   University Library, Mortimer, Italian 16th Century Books, n. 486 - Sander, Le
   Livre à Figures Italien, n. 7074 - Brunet, Manuel du libraire, V, col. 529 -
   Prince d'Essling, Les Livres à Figures Vénitiens, n. 1503.
