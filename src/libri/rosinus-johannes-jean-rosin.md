@@ -1,5 +1,5 @@
 ---
-autore: ROSINUS, Johannes (Jean Rosin)
+autore: Rosinus Johannes
 titolo_breve: Antiquitatum Romanarum
 titolo: >-
   Antiquitatum romanarum corpus absolutissimum, cum notis doctissimis et
@@ -42,13 +42,15 @@ descrizione: >-
   dagli apporti di Dempster, Manuzio e Schott.
 
 
-  In-folio (cm 25 × 21); pp. (16), 792, (2), 815-956, (32), con errore di
-  numerazione; antiporta calcografica, 8 tavole incise in rame fuori testo, di
-  cui 3 ripiegate; frontespizio stampato in rosso e nero con marca tipografica
-  recante il motto De lumine lumen.
+  In-folio (cm 25 × 21). Pagine (16), 792, (2), 815-956, (32), con errore di
+  numerazione. Frontespizio stampato in rosso e nero, vignetta calcografica al
+  frontespizio con motto "De lumine lumen". Anticipa il frontespizio antiporta
+  calcografica con titolo "Ioh. Rosini Romanarum antiquitatum corpus
+  absolutissimum ...". Presenti 8 tavole incise in rame fuori testo, di cui 3
+  ripiegate. 
 
 
-  Segn,: 
+  Segn,: *-2*⁴, A-5G⁴, 5G-H⁴, 5I-6G⁴.
 
 
   Legatura coeva in piena pelle con piatti decorati da una duplice cornice di
