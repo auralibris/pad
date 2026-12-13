@@ -9,9 +9,20 @@ titolo: >-
 note_tipografiche: Amstelaedami, apud Salomonem Schouten, 1743.
 anno: 1743
 prezzo: 1100
-copertina: /img/libri/bea529df-1b36-4155-94a1-1083bc2bb4a3.jpg
+copertina: /img/libri/1797178660837.jpg
+immagini:
+  - /img/libri/1797178660921.jpg
+  - /img/libri/1797178660669.jpg
+  - /img/libri/1797178660528.jpg
+  - /img/libri/1797178660403.jpg
+  - /img/libri/1797178660328.jpg
+  - /img/libri/1797178660238.jpeg
+  - /img/libri/1797178660020.jpeg
+  - /img/libri/1797178659935.jpg
+  - /img/libri/1797178659857.jpg
+  - /img/libri/1797178659758.jpg
 stato: disponibile
-pubblicato: false
+pubblicato: true
 ordine: 100
 descrizione: >-
   Importante e monumentale repertorio antiquario dedicato alla civiltà romana,
@@ -42,26 +53,23 @@ descrizione: >-
   dagli apporti di Dempster, Manuzio e Schott.
 
 
-  In-folio (cm 25 × 21). Pagine (16), 792, (2), 815-956, (32), con errore di
+  In 4° (cm 25 × 21). Pagine (16), 792, (2), 815-956, (32), con errore di
   numerazione. Frontespizio stampato in rosso e nero, vignetta calcografica al
   frontespizio con motto "De lumine lumen". Anticipa il frontespizio antiporta
   calcografica con titolo "Ioh. Rosini Romanarum antiquitatum corpus
   absolutissimum ...". Presenti 8 tavole incise in rame fuori testo, di cui 3
-  ripiegate. 
+  ripiegate.
 
 
   Segn,: *-2*⁴, A-5G⁴, 5G-H⁴, 5I-6G⁴.
 
 
-  Legatura coeva in piena pelle con piatti decorati da una duplice cornice di
-  filetti dorati. Gli angoli sono impreziositi da raffinati ferri floreali
-  impressi in oro, mentre al centro di ciascun piatto campeggia una ricca
-  decorazione dorata raffigurante ...
-
-
-  Dorso a sei nervi rilevati che delimitano sette scomparti decorati da ferri
-  floreali dorati ripetuti. Nel secondo scomparto è presente il tassello con
-  titolo impresso in oro. 
+  Legatura coeva in piena pelle marrone, piatti decorati da duplice filetto in
+  oro a riquadro, con ferri fogliacei dorati agli angoli. Al centro dei piatti
+  elegante arme di possesso raffigurante un unicorno rampante recante nello
+  scudo un corno da caccia. Dorso a sei nervi rilevati, compartimenti scanditi
+  da filetti dorati e piccoli ferri floreali impressi in oro. Titolo impresso in
+  oro su tassello.
 
 
   Bibliografia: Graesse, Trésor de livres rares et précieux, VI, pp. 164-165 -
