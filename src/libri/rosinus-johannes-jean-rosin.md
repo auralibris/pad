@@ -1,0 +1,71 @@
+---
+autore: ROSINUS, Johannes (Jean Rosin)
+titolo_breve: Antiquitatum Romanarum
+titolo: >-
+  Antiquitatum romanarum corpus absolutissimum, cum notis doctissimis et
+  locupletissimis Thomae Dempsteri J.C. Cui accedunt Pauli Manutii Libri II de
+  Legibus, et de Senatu. Cum Andreae Schotti Electis... Editio novissima
+  prioribus omnibus longe emendatior.
+note_tipografiche: Amstelaedami, apud Salomonem Schouten, 1743.
+anno: 1743
+prezzo: 1100
+copertina: /img/libri/bea529df-1b36-4155-94a1-1083bc2bb4a3.jpg
+stato: disponibile
+pubblicato: false
+ordine: 100
+descrizione: >-
+  Importante e monumentale repertorio antiquario dedicato alla civiltà romana,
+  tra le opere più fortunate e autorevoli della tradizione erudita europea tra
+  Sei e Settecento. Il volume raccoglie nella sua forma più ampia e completa il
+  celebre trattato di Johannes Rosinus (1551-1626), filologo, storico e
+  antiquario tedesco la cui opera costituì per oltre un secolo uno dei
+  principali strumenti di studio delle istituzioni, della religione e della vita
+  pubblica dell'antica Roma. Questa elegante edizione olandese del 1743 presenta
+  il testo arricchito dalle ampie annotazioni di Thomas Dempster (1579-1625),
+  umanista e giurista scozzese, tra i maggiori studiosi di antichità classiche
+  del Seicento, le cui note accrescono considerevolmente il valore scientifico
+  dell'opera attraverso continui rimandi alle fonti letterarie, epigrafiche e
+  numismatiche. l volume incorpora inoltre due fondamentali trattati di Paolo
+  Manuzio (1512-1574), illustre umanista veneziano e continuatore della celebre
+  tipografia aldina, il De Legibus e il De Senatu. A completamento dell'opera
+  figurano gli Electa di Andreas Schottus (1552-1629), dedicati alle famiglie
+  romane, alle tribù e alle festività del calendario romano.
+
+
+  Pubblicato originariamente nel 1583, il trattato di Rosino divenne rapidamente
+  uno dei più consultati manuali di antichità romane in tutta Europa, conoscendo
+  numerose ristampe, ampliamenti e traduzioni. La sua fortuna editoriale deriva
+  dall'ambizioso tentativo di riunire in forma sistematica tutte le conoscenze
+  disponibili sulla civiltà romana ricavate dalle fonti classiche. L'edizione
+  del 1743 appartiene all'ultima fase della lunga fortuna editoriale dell'opera
+  e costituisce una delle più complete e mature redazioni del testo, arricchita
+  dagli apporti di Dempster, Manuzio e Schott.
+
+
+  In-folio (cm 25 × 21); pp. (16), 792, (2), 815-956, (32), con errore di
+  numerazione; antiporta calcografica, 8 tavole incise in rame fuori testo, di
+  cui 3 ripiegate; frontespizio stampato in rosso e nero con marca tipografica
+  recante il motto De lumine lumen.
+
+
+  Segn,: 
+
+
+  Legatura coeva in piena pelle con piatti decorati da una duplice cornice di
+  filetti dorati. Gli angoli sono impreziositi da raffinati ferri floreali
+  impressi in oro, mentre al centro di ciascun piatto campeggia una ricca
+  decorazione dorata raffigurante ...
+
+
+  Dorso a sei nervi rilevati che delimitano sette scomparti decorati da ferri
+  floreali dorati ripetuti. Nel secondo scomparto è presente il tassello con
+  titolo impresso in oro. 
+
+
+  Bibliografia: Graesse, Trésor de livres rares et précieux, VI, pp. 164-165 -
+  Brunet, Manuel du libraire et de l'amateur de livres, IV, col. 1402-1404 -
+  Ebert, Allgemeines bibliographisches Lexicon, n. 19509 - Fabricius,
+  Bibliotheca Latina, V, pp. 378-379 - Schweiger, Handbuch der classischen
+  Bibliographie, II, pp. 878-879 - ICCU, Catalogo del Servizio Bibliotecario
+  Nazionale.
+---
