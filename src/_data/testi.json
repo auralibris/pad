@@ -68,7 +68,11 @@
     "filtro_etichetta": "Mostra",
     "filtro_tutti": "Tutti",
     "filtro_disponibili": "Disponibili",
-    "filtro_venduti": "Venduti"
+    "filtro_venduti": "Venduti",
+    "paginazione_etichetta": "Pagine del catalogo",
+    "pagina_precedente": "Precedente",
+    "pagina_successiva": "Successiva",
+    "pagina": "Pagina"
   },
   "condizioni": {
     "titolo": "Condizioni di vendita",

@@ -34,15 +34,19 @@ permalink: "/catalogo/{{ libro.fileSlug }}/"
           the lightbox on it (src/js/lightbox.js). -#}
       <div class="scheda__media">
         <div class="scheda-foto" data-lb-etichetta="{{ testi.libro.galleria_etichetta }}" data-lb-chiudi="{{ testi.libro.galleria_chiudi }}" data-lb-precedente="{{ testi.libro.galleria_precedente }}" data-lb-successiva="{{ testi.libro.galleria_successiva }}">
-          <a class="frame frame--photo scheda-foto__main" href="{% imgurl d.copertina %}" {% if scatti.length > 1 %}data-lightbox-main aria-label="{{ testi.libro.galleria_apri }}"{% else %}data-lightbox data-alt="{{ sigla }}"{% endif %}>
+          <a class="frame frame--photo scheda-foto__main" href="{% imgurl d.copertina, "webp" %}" {% if scatti.length > 1 %}data-lightbox-main aria-label="{{ testi.libro.galleria_apri }}"{% else %}data-lightbox data-alt="{{ sigla }}"{% endif %}>
             {%- asyncEach f in scatti %}
-            <div class="scheda-foto__slide{% if loop.first %} is-on{% endif %}"{% if not loop.first %} aria-hidden="true"{% endif %}>{% img f, sigla if loop.first else (sigla + ': ' + testi.libro.immagine + ' ' + loop.index), '(min-width: 1360px) 628px, 100vw', 'eager' if loop.first else 'lazy' %}</div>
+            {%- if loop.first %}
+            <div class="scheda-foto__slide is-on">{% img f, sigla, '(min-width: 1360px) 628px, 100vw', 'eager' %}</div>
+            {%- else %}
+            <div class="scheda-foto__slide" aria-hidden="true"><template>{% img f, sigla + ': ' + testi.libro.immagine + ' ' + loop.index, '(min-width: 1360px) 628px, 100vw', 'lazy' %}</template></div>
+            {%- endif %}
             {%- endeach %}
           </a>
           {%- if scatti.length > 1 %}
           <ul class="scheda-foto__thumbs" role="list" style="--n: {{ scatti.length if scatti.length < 6 else 5 }}">
             {%- asyncEach f in scatti %}
-            <li><a class="fig{% if loop.first %} is-on{% endif %}" href="{% imgurl f %}" data-lightbox data-alt="{{ sigla }}{% if not loop.first %}: {{ testi.libro.immagine }} {{ loop.index }}{% endif %}">{% img f, sigla + ': ' + testi.libro.immagine + ' ' + loop.index, '120px', 'lazy' %}</a></li>
+            <li><a class="fig{% if loop.first %} is-on{% endif %}" href="{% imgurl f, "webp" %}" data-lightbox data-alt="{{ sigla }}{% if not loop.first %}: {{ testi.libro.immagine }} {{ loop.index }}{% endif %}">{% img f, sigla + ': ' + testi.libro.immagine + ' ' + loop.index, '120px', 'lazy' %}</a></li>
             {%- endeach %}
           </ul>
           {%- endif %}

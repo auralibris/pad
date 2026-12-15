@@ -5,7 +5,8 @@
   "description": "Aura Libris - libreria antiquaria online",
   "scripts": {
     "start": "eleventy --serve",
-    "build": "eleventy"
+    "build": "eleventy",
+    "riduci-foto": "node scripts/riduci-foto.mjs"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.0.0",
