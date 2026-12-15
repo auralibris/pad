@@ -75,12 +75,12 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter('md', (s) => md.render(String(s || '')));
 
   // {% img "/img/libri/x/copertina.jpg", "alt text", "sizes", "eager" | "lazy", "class" %}
-  // Generates webp + jpeg at 480 / 960 / 1600 px and returns a <picture>.
+  // Generates webp + jpeg at 240 / 480 / 960 / 1600 px and returns a <picture>.
   eleventyConfig.addAsyncShortcode('img', async function (src, alt = '', sizes = SIZES, loading = 'lazy', cls = '', extra = '') {
     src = fotoSicura(src, 'img ' + alt);
     const file = path.join(SRC, src.replace(/^\/+/, ''));
     const meta = await Image(file, {
-      widths: [480, 960, 1600],
+      widths: [240, 480, 960, 1600],
       formats: ['webp', 'jpeg'],
       urlPath: '/img/',
       outputDir: './_site/img/',
@@ -98,11 +98,17 @@ export default function (eleventyConfig) {
     return `<picture>${sources}<img${cls ? ` class="${cls}"` : ''} src="${first.url}" srcset="${jpeg.map((e) => e.srcset).join(', ')}" sizes="${sizes}" width="${last.width}" height="${last.height}" alt="${String(alt).replace(/"/g, '&quot;')}" loading="${hero ? 'eager' : 'lazy'}" decoding="${hero ? 'sync' : 'async'}"${hero ? ' fetchpriority="high"' : ''}${extra ? ' ' + extra : ''}></picture>`;
   });
 
-  // {% imgurl "/img/x.jpg" %} -> URL of the 1600px jpeg (for the lightbox links)
-  eleventyConfig.addAsyncShortcode('imgurl', async (src) => {
+  // {% imgurl "/img/x.jpg" %} gives a 1600px JPEG URL for sharing; pass "webp" for lightbox links.
+  eleventyConfig.addAsyncShortcode('imgurl', async (src, format = 'jpeg') => {
     src = fotoSicura(src, 'imgurl');
-    const meta = await Image(path.join(SRC, src.replace(/^\/+/, '')), { widths: [1600], formats: ['jpeg'], urlPath: '/img/', outputDir: './_site/img/', sharpJpegOptions: { quality: 80, progressive: true } });
-    return meta.jpeg[0].url;
+    const meta = await Image(path.join(SRC, src.replace(/^\/+/, '')), {
+      widths: [1600],
+      formats: [format],
+      urlPath: '/img/',
+      outputDir: './_site/img/',
+      ...(format === 'webp' ? { sharpWebpOptions: { quality: 80 } } : { sharpJpegOptions: { quality: 80, progressive: true } }),
+    });
+    return meta[format][0].url;
   });
   // {% ratio "/img/x.jpg" %} -> "w / h", the natural aspect ratio of a photograph (gallery frames keep it, so nothing is cropped).
   eleventyConfig.addAsyncShortcode('ratio', async (src) => {
