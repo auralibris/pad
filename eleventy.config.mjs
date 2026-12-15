@@ -116,15 +116,16 @@ export default function (eleventyConfig) {
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
   // The no-JavaScript fallback text comes from src/_data/testi.json (ui.email_fallback, ui.telefono_fallback).
   const testoUi = (ctx, chiave) => ctx?.testi?.ui?.[chiave] || '';
-  eleventyConfig.addShortcode('email', function (cls = '', label = '', oggetto = '') {
-    return `<a${cls ? ` class="${esc(cls)}"` : ''} data-email data-u="${esc(sito.email_utente)}" data-d="${esc(sito.email_dominio)}"${oggetto ? ` data-subject="${esc(oggetto)}"` : ''}${label ? ' data-keep' : ''}>${esc(label || testoUi(this.ctx, 'email_fallback'))}</a>`;
+  eleventyConfig.addShortcode('email', function (cls = '', label = '', oggetto = '', corpo = '') {
+    return `<a${cls ? ` class="${esc(cls)}"` : ''} data-email data-u="${esc(sito.email_utente)}" data-d="${esc(sito.email_dominio)}"${oggetto ? ` data-subject="${esc(oggetto)}"` : ''}${corpo ? ` data-body="${esc(corpo)}"` : ''}${label ? ' data-keep' : ''}>${esc(label || testoUi(this.ctx, 'email_fallback'))}</a>`;
   });
-  // {% telefono "css classes", "label (optional)" %}
+  // {% telefono "css classes", "label (optional)", "url (optional)" %}
+  // With a url, the link goes there (e.g. the Contatti page) and js/email.js turns it into tel: on phones only.
   // Like the e-mail, the phone number is never written in the HTML: it is stored reversed and
   // base64-encoded in data-t, and js/email.js turns it back into the visible text and the tel: link.
   const codifica = (s) => Buffer.from([...String(s)].reverse().join(''), 'utf8').toString('base64');
-  eleventyConfig.addShortcode('telefono', function (cls = '', label = '') {
-    return `<a${cls ? ` class="${esc(cls)}"` : ''} data-tel data-t="${codifica(sito.telefono_visibile)}"${label ? ' data-keep' : ''}>${esc(label || testoUi(this.ctx, 'telefono_fallback'))}</a>`;
+  eleventyConfig.addShortcode('telefono', function (cls = '', label = '', altrove = '') {
+    return `<a${cls ? ` class="${esc(cls)}"` : ''}${altrove ? ` href="${esc(altrove)}" data-solo-telefono` : ''} data-tel data-t="${codifica(sito.telefono_visibile)}"${label ? ' data-keep' : ''}>${esc(label || testoUi(this.ctx, 'telefono_fallback'))}</a>`;
   });
   // First n items of a list.
   eleventyConfig.addFilter('primi', (arr, n) => (arr || []).slice(0, n));
