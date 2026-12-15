@@ -4,7 +4,7 @@ pagina: catalogo
 permalink: "/catalogo/"
 cerca: true
 ---
-{#- All the books in one grid: 4 per row from 1024px, 3 from 640px, 2 below. Without JavaScript the search box and the status filter stay hidden. -#}
+{#- All the books in one grid: 4 per row from 1024px, 3 from 640px, 2 below. Without JavaScript the search box, the status filter and the pagination stay hidden. -#}
 <section class="hero hero--catalogo hero--fluido" data-enter aria-labelledby="hero-h">
   <div class="wrap"><div class="hero-text hero__in">
     <h1 id="hero-h">{{ testi.catalogo.titolo }}</h1>
@@ -21,8 +21,12 @@ cerca: true
       </fieldset>
     </div>
     <p class="cerca__vuoto" data-cerca-vuoto role="status" hidden>{{ testi.catalogo.nessun_risultato }}</p>
-    <div class="cat-grid" data-cerca-griglia>
+    <div class="cat-grid" data-cerca-griglia data-per-pagina="24" tabindex="-1">
       {%- asyncEach libro in collections.libri %}{% include "partials/tile.njk" %}{% endeach %}
     </div>
+    {#- Runs before the first layout: hides the tiles outside the requested page, so the browser never fetches their
+        lazy covers (js/cerca.js is a module and runs too late for that). js/cerca.js then takes over. -#}
+    <script>(() => { const g = document.currentScript.previousElementSibling, n = Number(g.dataset.perPagina) || 24, t = g.querySelectorAll('.tile'); const p = Math.max(1, parseInt(new URLSearchParams(location.search).get('pagina'), 10) || 1); const s = Math.min((p - 1) * n, Math.max(0, Math.ceil(t.length / n) - 1) * n); t.forEach((el, i) => { el.hidden = i < s || i >= s + n; }); })();</script>
+    <nav class="pagine" data-pagine hidden aria-label="{{ testi.catalogo.paginazione_etichetta }}" data-precedente="{{ testi.catalogo.pagina_precedente }}" data-successiva="{{ testi.catalogo.pagina_successiva }}" data-pagina="{{ testi.catalogo.pagina }}"></nav>
   </div></div>
 </section>

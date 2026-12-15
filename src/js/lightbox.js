@@ -2,6 +2,7 @@
 // Arrow keys and the buttons move between the images of the same page; Escape closes (native <dialog>).
 // Book gallery: hovering or focusing a thumbnail shows its photo in the big frame ([data-lightbox-main]);
 // a click on the big frame opens the lightbox on the photo it shows.
+// The gallery adds the remaining large slides on the first pointer, focus or touch interaction.
 const links = [...document.querySelectorAll('a[data-lightbox]')];
 if (links.length) {
   // The labels come from the page (data-lb-* on the gallery).
@@ -35,8 +36,23 @@ if (links.length) {
   const main = document.querySelector('a[data-lightbox-main]');
   if (main) {
     const slides = [...main.querySelectorAll('.scheda-foto__slide')];
+    let filled = false;
+    function fill() {
+      if (filled) return;
+      filled = true;
+      for (const slide of slides) {
+        const template = slide.querySelector('template');
+        if (template) slide.replaceChildren(template.content.cloneNode(true));
+      }
+    }
+    const gallery = main.closest('.scheda-foto');
+    gallery.addEventListener('pointerenter', fill, { once: true });
+    gallery.addEventListener('focusin', fill, { once: true });
+    gallery.addEventListener('touchstart', fill, { once: true, passive: true });
+
     let cur = 0;
     const select = (n) => {
+      fill();
       if (n === cur) return;
       slides[cur]?.classList.remove('is-on'); slides[cur]?.setAttribute('aria-hidden', 'true');
       links[cur].classList.remove('is-on');

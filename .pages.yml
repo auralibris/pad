@@ -285,6 +285,18 @@ content:
           - name: filtro_venduti
             label: "Filtro venduti"
             type: string
+          - name: paginazione_etichetta
+            label: "Paginazione etichetta"
+            type: string
+          - name: pagina_precedente
+            label: "Pagina precedente"
+            type: string
+          - name: pagina_successiva
+            label: "Pagina successiva"
+            type: string
+          - name: pagina
+            label: "Pagina"
+            type: string
       - name: condizioni
         label: "Condizioni di vendita"
         type: object

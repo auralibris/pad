@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -26,6 +26,21 @@ jobs:
       # No `enablement`: the workflow never turns Pages on by itself. The owner enables it in Settings > Pages.
       - uses: actions/configure-pages@v6
       - run: npm ci
+      # Shrink Pages CMS uploads once and commit them back to keep the repository, CMS and later builds light.
+      # A push made with GITHUB_TOKEN does not start another workflow run.
+      - name: Shrink uploaded photos
+        if: github.ref == 'refs/heads/main'
+        run: |
+          npm run riduci-foto
+          if [ -n "$(git status --porcelain -- src/img)" ]; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898296+github-actions[bot]@users.noreply.github.com'
+            git add src/img
+            git commit -m 'Shrink uploaded photos [skip ci]'
+            if ! git push; then
+              echo '::warning::Could not push shrunk photos. This build still uses them and the next push will retry.'
+            fi
+          fi
       - name: Build
         run: |
           # Until a custom domain is added the site lives at https://auralibris.github.io/pad/ .
