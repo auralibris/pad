@@ -273,6 +273,18 @@ content:
           - name: nessun_risultato
             label: "Nessun risultato"
             type: string
+          - name: filtro_etichetta
+            label: "Filtro etichetta"
+            type: string
+          - name: filtro_tutti
+            label: "Filtro tutti"
+            type: string
+          - name: filtro_disponibili
+            label: "Filtro disponibili"
+            type: string
+          - name: filtro_venduti
+            label: "Filtro venduti"
+            type: string
       - name: condizioni
         label: "Condizioni di vendita"
         type: object
@@ -334,6 +346,17 @@ content:
         label: "Scheda libro"
         type: object
         fields:
+          - name: acquista
+            label: "Acquista"
+            type: string
+          - name: oggetto_acquisto
+            label: "Oggetto acquisto"
+            type: string
+          - name: testo_acquisto
+            label: "Testo acquisto"
+            description: "Elenco di paragrafi: uno per voce."
+            type: text
+            list: true
           - name: richiedi_informazioni
             label: "Richiedi informazioni"
             type: string
@@ -363,6 +386,40 @@ content:
             type: string
           - name: prezzo
             label: "Prezzo"
+            type: string
+      - name: posta
+        label: "Posta"
+        type: object
+        fields:
+          - name: titolo
+            label: "Titolo"
+            type: string
+          - name: testo
+            label: "Testo"
+            type: string
+          - name: copia_indirizzo
+            label: "Copia indirizzo"
+            type: string
+          - name: apri_gmail
+            label: "Apri gmail"
+            type: string
+          - name: apri_outlook
+            label: "Apri outlook"
+            type: string
+          - name: apri_programma
+            label: "Apri programma"
+            type: string
+          - name: copia_messaggio
+            label: "Copia messaggio"
+            type: string
+          - name: copiato
+            label: "Copiato"
+            type: string
+          - name: chiudi
+            label: "Chiudi"
+            type: string
+          - name: oggetto
+            label: "Oggetto"
             type: string
       - name: alt
         label: "Testi alternativi delle immagini"

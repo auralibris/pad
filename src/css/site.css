@@ -260,6 +260,18 @@ main > section.hero--testo + .section { padding-top: 0; }
 .cerca__input { height: 52px; padding: 0 var(--s-4); border: 1px solid var(--ink); border-radius: 0; background: transparent; color: var(--ink); font: 400 1.1rem/1 var(--font-text); width: 100%; }
 .cerca__input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .cerca__vuoto { margin: 0; font-size: var(--t-lead); }
+/* Catalogue status filter: three joined choices under the search box, the chosen one filled with ink. */
+.filtro { border: 0; margin: var(--s-3) 0 0; padding: 0; min-width: 0; display: grid; gap: var(--s-2); }
+.filtro > legend { padding: 0; margin-bottom: var(--s-2); }
+.filtro__scelte { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--ink); }
+.filtro__voce { position: relative; display: flex; }
+.filtro__voce + .filtro__voce { border-left: 1px solid var(--ink); }
+.filtro__voce input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.filtro__voce span { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 var(--s-3); font: 500 0.95rem/1 var(--font-text); color: var(--ink); transition: background-color .18s ease, color .18s ease; }
+.filtro__voce:hover span { background: color-mix(in oklab, var(--ink) 8%, transparent); }
+.filtro__voce input:checked + span { background: var(--ink); color: var(--bg); }
+.filtro__voce input:active + span { transform: scale(0.98); }
+.filtro__voce input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* Book page: words left, gallery right (sticky), the buttons under the gallery.
    Phone and tablet: title, gallery, buttons, then the full title and the description. */
@@ -302,3 +314,19 @@ main > section.hero--product .hero__stage.hero__stage:has(> picture) {
    is closer to its paragraph. */
 main > section#valutazioni, main > section#acquisto { --flow-pad: clamp(20px, 2vw, 32px); --bar: 0px; }
 :is(#valutazioni, #acquisto) .section-head { --head-gap: var(--s-5); }
+
+/* E-mail dialog (js/email.js, partials/posta.njk): opened on PC and tablet by the e-mail buttons. */
+.posta { box-sizing: border-box; width: calc(100% - 2 * var(--s-4)); max-width: 34rem; margin: auto; padding: var(--s-6); border: 1px solid var(--ink); border-radius: 0; background: var(--bg); color: var(--ink); }
+.posta::backdrop { background: rgb(28 24 20 / 0.7); }
+.posta__titolo { margin: 0 0 var(--s-3); font-family: var(--font-display); font-weight: 400; font-size: 1.75rem; line-height: 1.15; }
+.posta__testo { margin: 0; }
+.posta__indirizzo { margin: var(--s-2) 0 var(--s-5); font-weight: 600; overflow-wrap: anywhere; }
+.posta__azioni { display: flex; flex-direction: column; gap: var(--s-3); }
+.posta__azioni > .btn, .posta__azioni > .btn[hidden] { width: 100%; min-height: 44px; justify-content: center; text-align: center; box-sizing: border-box; }
+.posta__azioni > [hidden] { display: none; }
+/* Copy and close are not links to somewhere: no arrow on them. */
+.posta__azioni > button.btn::after { content: none; display: none; }
+/* Read out by screen readers only: the button itself already says "Copiato". */
+.posta__stato { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+@media (prefers-reduced-motion: no-preference) { .posta[open] { animation: posta-in 0.18s ease-out; } }
+@keyframes posta-in { from { opacity: 0; transform: translateY(8px); } }

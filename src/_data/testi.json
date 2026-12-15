@@ -64,7 +64,11 @@
     "titolo": "Catalogo",
     "cerca_etichetta": "Cerca nel catalogo",
     "cerca_segnaposto": "Autore, titolo, anno",
-    "nessun_risultato": "Nessun libro trovato"
+    "nessun_risultato": "Nessun libro trovato",
+    "filtro_etichetta": "Mostra",
+    "filtro_tutti": "Tutti",
+    "filtro_disponibili": "Disponibili",
+    "filtro_venduti": "Venduti"
   },
   "condizioni": {
     "titolo": "Condizioni di vendita",
@@ -72,6 +76,7 @@
     "pagamenti_titolo": "Pagamenti",
     "pagamenti": [
       "I pagamenti sono consentiti solo con bonifico bancario. Al momento della richiesta del libro, previa telefonata e/o email, verrano inviati tutti gli estremi per eseguire il pagamento.",
+      "Le coordinate bancarie vengono inviate per email insieme alla conferma di disponibilità del volume. Aura Libris non comunica mai cambi di IBAN per email: in caso di dubbio, telefonateci prima di pagare.",
       "Qualora fosse necessaria l'emissione della fattura, è indispensabile farne richiesta al momento dell'ordine e prima dell'effettuazione del pagamento, fornendo contestualmente tutti i dati necessari per la fatturazione."
     ],
     "spedizioni_titolo": "Spedizioni",
@@ -93,6 +98,16 @@
     ]
   },
   "libro": {
+    "acquista": "Acquista il libro",
+    "oggetto_acquisto": "Richiesta di acquisto",
+    "testo_acquisto": [
+      "Buongiorno,",
+      "vorrei acquistare questo libro:",
+      "{libro}",
+      "Vi chiedo di confermarne la disponibilità e di inviarmi le coordinate per il bonifico.",
+      "Nome e cognome:\nIndirizzo di spedizione:\nTelefono:",
+      "Cordiali saluti"
+    ],
     "richiedi_informazioni": "Richiedi informazioni",
     "oggetto_email": "Richiesta informazioni",
     "venduto": "Venduto",
@@ -103,6 +118,18 @@
     "galleria_precedente": "Immagine precedente",
     "galleria_successiva": "Immagine successiva",
     "prezzo": "Prezzo {prezzo} euro"
+  },
+  "posta": {
+    "titolo": "Scrivici",
+    "testo": "Scegli come inviare il messaggio a",
+    "copia_indirizzo": "Copia indirizzo",
+    "apri_gmail": "Apri Gmail",
+    "apri_outlook": "Apri Outlook",
+    "apri_programma": "Apri il programma di posta",
+    "copia_messaggio": "Copia il messaggio",
+    "copiato": "Copiato",
+    "chiudi": "Chiudi",
+    "oggetto": "Oggetto"
   },
   "alt": {
     "home_hero": "Libri antichi: volume aperto su due pagine con xilografie di piante",

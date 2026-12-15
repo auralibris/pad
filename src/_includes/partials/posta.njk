@@ -1,0 +1,17 @@
+{#- Dialog opened by js/email.js on PC and tablet when an e-mail button is clicked. Closed without JS.
+    The address is NOT written here: js/email.js fills it in. Texts: testi.json > posta. -#}
+<dialog class="posta" aria-labelledby="posta-titolo" data-posta data-copiato="{{ testi.posta.copiato }}">
+  <h2 class="posta__titolo" id="posta-titolo">{{ testi.posta.titolo }}</h2>
+  <p class="posta__testo">{{ testi.posta.testo }}</p>
+  <p class="posta__indirizzo" data-posta-indirizzo></p>
+  <div class="posta__azioni">
+    <button type="button" class="btn btn--secondary" data-posta-copia-indirizzo data-etichetta="{{ testi.posta.copia_indirizzo }}">{{ testi.posta.copia_indirizzo }}</button>
+    <a class="btn btn--primary" data-posta-gmail target="_blank" rel="noopener">{{ testi.posta.apri_gmail }}</a>
+    <a class="btn btn--primary" data-posta-outlook target="_blank" rel="noopener">{{ testi.posta.apri_outlook }}</a>
+    <a class="btn btn--secondary" data-posta-programma>{{ testi.posta.apri_programma }}</a>
+    <button type="button" class="btn btn--secondary" data-posta-copia-messaggio data-etichetta="{{ testi.posta.copia_messaggio }}" hidden>{{ testi.posta.copia_messaggio }}</button>
+    <button type="button" class="btn btn--secondary" data-posta-chiudi>{{ testi.posta.chiudi }}</button>
+  </div>
+  <p class="posta__stato" role="status" aria-live="polite" data-posta-stato></p>
+  <span data-posta-oggetto hidden>{{ testi.posta.oggetto }}</span>
+</dialog>
