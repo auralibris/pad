@@ -14,6 +14,13 @@ permalink: "/catalogo/{{ libro.fileSlug }}/"
 {%- set d = libro.data %}
 {%- set scatti = [d.copertina].concat(d.immagini or []) %}
 {%- set sigla = d.autore + ', ' + d.anno %}
+{#- The purchase e-mail: the owner's template (testi.libro.testo_acquisto, one paragraph per item) with {libro}
+    replaced by author and short title, imprint, price and the page's address. -#}
+{%- set righe = [d.autore + ((', ' + d.titolo_breve) if d.titolo_breve else '')] %}
+{%- if d.note_tipografiche %}{% set righe = righe.concat([d.note_tipografiche]) %}{% endif %}
+{%- if d.prezzo %}{% set righe = righe.concat([testi.libro.prezzo | replace('{prezzo}', d.prezzo | euro)]) %}{% endif %}
+{%- set righe = righe.concat([sito.url + page.url]) %}
+{%- set corpo_acquisto = testi.libro.testo_acquisto | join('\n\n') | replace('{libro}', righe | join('\n')) %}
 <section class="hero hero--libro hero--fluido hero--scheda" data-enter aria-labelledby="hero-h">
   <div class="wrap">
     <div class="scheda">
@@ -44,8 +51,13 @@ permalink: "/catalogo/{{ libro.fileSlug }}/"
         <p class="scheda__prezzo">{{ testi.libro.prezzo | replace('{prezzo}', d.prezzo | euro) }}</p>
         {%- endif %}
         <div class="btn-row">
+          {%- if d.stato != 'venduto' %}
+          {% email "btn btn--primary", testi.libro.acquista, testi.libro.oggetto_acquisto + ': ' + d.autore + ', ' + d.anno, corpo_acquisto %}
+          {% email "btn btn--secondary", testi.libro.richiedi_informazioni, testi.libro.oggetto_email + ': ' + d.autore + ', ' + d.anno %}
+          {%- else %}
           {% email "btn btn--primary", testi.libro.richiedi_informazioni, testi.libro.oggetto_email + ': ' + d.autore + ', ' + d.anno %}
-          {% telefono "btn btn--secondary", testi.ui.chiama %}
+          {%- endif %}
+          {% telefono "btn btn--secondary", testi.ui.chiama, '/contatti/' | url %}
         </div>
       </div>
       <div class="scheda__testo libro-testo">
