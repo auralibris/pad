@@ -273,18 +273,6 @@ content:
           - name: nessun_risultato
             label: "Nessun risultato"
             type: string
-          - name: filtro_etichetta
-            label: "Filtro etichetta"
-            type: string
-          - name: filtro_tutti
-            label: "Filtro tutti"
-            type: string
-          - name: filtro_disponibili
-            label: "Filtro disponibili"
-            type: string
-          - name: filtro_venduti
-            label: "Filtro venduti"
-            type: string
           - name: paginazione_etichetta
             label: "Paginazione etichetta"
             type: string
