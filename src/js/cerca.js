@@ -1,5 +1,5 @@
-// Catalogue search, status filter and client-side pagination.
-// Each tile carries its searchable text in data-cerca (case and accent insensitive) and status in data-stato.
+// Catalogue search and client-side pagination.
+// Each tile carries its searchable text in data-cerca (case and accent insensitive).
 // Only the current page of matching tiles is shown (hidden tiles do not download lazy cover images).
 // The search box and pagination nav are hidden in the HTML and shown here, so without JavaScript every book stays visible.
 const box = document.querySelector('[data-cerca-box]');
@@ -9,9 +9,8 @@ const nav = document.querySelector('[data-pagine]');
 
 if (box && grid) {
   const norm = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
-  const tiles = [...grid.querySelectorAll('[data-cerca]')].map((el) => ({ el, text: norm(el.dataset.cerca), status: el.dataset.stato }));
+  const tiles = [...grid.querySelectorAll('[data-cerca]')].map((el) => ({ el, text: norm(el.dataset.cerca) }));
   const input = box.querySelector('input[type="search"]');
-  const statuses = [...box.querySelectorAll('input[name="stato"]')];
   const perPage = Math.max(1, parseInt(grid.dataset.perPagina, 10) || 24);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const labels = {
@@ -123,10 +122,9 @@ if (box && grid) {
 
   const apply = ({ scroll = false } = {}) => {
     const words = norm(input.value).split(' ').filter(Boolean);
-    const status = statuses.find((r) => r.checked)?.value || '';
     const matches = [];
     for (const t of tiles) {
-      const ok = (!status || t.status === status) && words.every((w) => t.text.includes(w));
+      const ok = words.every((w) => t.text.includes(w));
       if (ok) matches.push(t.el);
       else t.el.hidden = true;
     }
@@ -152,7 +150,6 @@ if (box && grid) {
   };
 
   input.addEventListener('input', filter);
-  for (const r of statuses) r.addEventListener('change', filter);
   box.addEventListener('submit', (e) => e.preventDefault());
   if (nav) {
     nav.addEventListener('click', (e) => {
