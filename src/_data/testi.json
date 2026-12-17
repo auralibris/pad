@@ -72,16 +72,16 @@
   },
   "condizioni": {
     "titolo": "Condizioni di vendita",
-    "generale": "I volumi si garantiscono completi e in buono stato, salvo indicazione contraria. I prezzi sono fissi per tutti, l'invio dei volumi viene effettuato dietro pagamento anticipato, previa conferma della disponibilità dei volumi stessi. Le spese di spedizione sono a carico del committente, salvo diverso accordo. Aura Libris non effettua vendite e spedizioni all'estero.",
+    "generale": "I volumi si garantiscono completi e in buono stato, salvo indicazione contraria. I prezzi sono fissi per tutti, l'invio dei volumi viene effettuato dietro pagamento anticipato, previa conferma della disponibilità dei volumi stessi. Le spese di spedizione sono a carico del committente, salvo diverso accordo. Aura Libris non effettua vendite e spedizioni fuori dal territorio nazionale italiano.",
     "pagamenti_titolo": "Pagamenti",
     "pagamenti": [
       "I pagamenti sono consentiti solo con bonifico bancario. Al momento della richiesta del libro, previa telefonata e/o email, verrano inviati tutti gli estremi per eseguire il pagamento.",
-      "Le coordinate bancarie vengono inviate per email insieme alla conferma di disponibilità del volume. Aura Libris non comunica mai cambi di IBAN per email: in caso di dubbio, telefonateci prima di pagare.",
+      "Le coordinate bancarie vengono inviate per email insieme alla conferma di disponibilità del volume. ",
       "Qualora fosse necessaria l'emissione della fattura, è indispensabile farne richiesta al momento dell'ordine e prima dell'effettuazione del pagamento, fornendo contestualmente tutti i dati necessari per la fatturazione."
     ],
     "spedizioni_titolo": "Spedizioni",
     "spedizioni": [
-      "Le spedizioni (qualora non accordato diversamente) vengono effettuate con Poste Italiane, sempre tramite Pacco Express. Gli ordini vengono evasi entro i 4 giorni lavorativi. Le spese postali sono a carico dell'acquirente."
+      "Le spedizioni (qualora non accordato diversamente) vengono effettuate con Poste Italiane, sempre tramite servizio di Pacco Express. Gli ordini vengono evasi entro i 4 giorni lavorativi. Le spese postali sono a carico dell'acquirente."
     ]
   },
   "valutazioni": {
