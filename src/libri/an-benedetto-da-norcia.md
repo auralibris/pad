@@ -61,7 +61,7 @@ descrizione: >-
   nella seconda parte. Car. corsivo, e romano.
 
 
-  Segn.: ):(⁸ A-P⁸; (:)² a-q⁸.
+  Segn.: ):(⁸, A-P⁸; (:)², a-q⁸.
 
 
   Legatura coeva in piena pergamena rigida su assi, con dorso a quattro nervi.
