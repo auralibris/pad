@@ -1,5 +1,5 @@
 ---
-autore: Johann Nicolai (1665-1708)
+autore: Johann Nicolai
 titolo_breve: De Sepulchris Hebræorum
 titolo: >-
   Johannis Nicolai antiq. prof. in Academ. Tubing. Libri 4. De Sepulchris
