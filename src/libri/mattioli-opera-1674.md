@@ -77,7 +77,7 @@ descrizione: >-
   omogenea. Car. corsivo, gotico, greco, romano.
 
 
-  Segn.: π² )(⁶ a-i⁶ A-4Q⁶ 4R⁸ 4S-4T⁴; 2A-2T⁶ 2V-2X⁴. 
+  Segn.: π², )(⁶, a-i⁶, A-4Q⁶, 4R⁸, 4S-4T⁴; 2A-2T⁶, 2V-2X⁴. 
 
 
   Legatura coeva in piena pergamena con titolo manoscritto al dorso un pò
