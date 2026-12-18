@@ -7,16 +7,16 @@ titolo: >-
 note_tipografiche: "[Parigi] : Venundatur Iodoco Ascensio, [in fine] 1524. "
 anno: 1524
 prezzo: 2300
-copertina: /img/libri/1796923384295.jpg
+copertina: /img/libri/1796923383336-1.jpg
 immagini:
   - /img/libri/1796923384126.jpg
   - /img/libri/1796923384035.jpg
-  - /img/libri/1796923383336.jpg
   - /img/libri/1796923383165.jpeg
   - /img/libri/1796923382933.jpg
   - /img/libri/1796923382710.jpeg
   - /img/libri/1796923382279.jpg
   - /img/libri/1796923384234.jpg
+  - /img/libri/1796923384295-1.jpg
 stato: disponibile
 pubblicato: true
 ordine: 100
