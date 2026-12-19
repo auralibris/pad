@@ -22,7 +22,9 @@ cerca: true
     <nav class="pagine" data-pagine hidden aria-label="{{ testi.catalogo.paginazione_etichetta }}" data-precedente="{{ testi.catalogo.pagina_precedente }}" data-successiva="{{ testi.catalogo.pagina_successiva }}" data-pagina="{{ testi.catalogo.pagina }}"></nav>
     <div class="btn-row catalogo-pdf">
       <a class="btn btn--primary" href="/catalogo/catalogo.pdf" download>{{ testi.catalogo.scarica_pdf }}</a>
+      {%- if cataloghi.length %}
       <a class="btn btn--secondary" href="/cataloghi/">{{ testi.catalogo.storico }}</a>
+      {%- endif %}
     </div>
   </div></div>
 </section>

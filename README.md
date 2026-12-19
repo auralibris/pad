@@ -104,9 +104,9 @@ Quando si segna un libro come venduto conviene compilare `data_vendita` (`AAAA-M
 
 ### Catalogo annuale e storico
 
-Il catalogo annuale raccoglie i libri in vendita e quelli venduti nell'anno, viene salvato in `src/cataloghi/<anno>.pdf` ed è pubblicato nella pagina `/cataloghi/`.
+Il catalogo annuale raccoglie i libri in vendita e quelli venduti nell'anno, viene salvato in `src/cataloghi/<anno>.pdf` ed è pubblicato nella pagina `/cataloghi/`. Il pulsante "Cataloghi degli anni passati" nella pagina del catalogo compare solo quando c'è almeno un PDF.
 
-- **Esecuzione automatica:** il workflow "Annual PDF catalogue" (`.github/workflows/catalogo-annuale.yml`) parte da solo la sera del 31 dicembre, committa il PDF dell'anno e rilancia la pubblicazione del sito.
+- **Esecuzione automatica:** il workflow "Annual PDF catalogue" (`.github/workflows/catalogo-annuale.yml`) parte da solo la sera del 31 dicembre (il primo sarà quello del 2027), committa il PDF dell'anno e rilancia la pubblicazione del sito.
 - **Avvio manuale:** su GitHub, in **Actions > Annual PDF catalogue > Run workflow**, si possono impostare `anno` (vuoto = anno corrente, o quello appena concluso se si lancia a gennaio) e `sovrascrivi` (per sostituire un PDF già presente per quell'anno). Se si genera un anno passato, la sezione "In vendita" mostra comunque i libri disponibili oggi.
 - **Se l'esecuzione del 31 dicembre fallisce:** basta rilanciare manualmente il workflow "Annual PDF catalogue" da Actions indicando quell'anno in `anno` (a gennaio si può anche lasciare il campo vuoto).
 - **Togliere un PDF di prova:** su GitHub aprire il file `src/cataloghi/<anno>.pdf` ed eliminarlo; il sito si ripubblica da solo senza quel file.

@@ -55,6 +55,12 @@ jobs:
             echo "::error::Invalid year '${ANNO}': expected four digits (YYYY)."
             exit 1
           fi
+          # The site went live at the end of 2026: the yearly run starts with the 2027 catalogue.
+          if [ "$EVENT_NAME" = "schedule" ] && (( 10#$ANNO < 2027 )); then
+            echo "::notice::No yearly catalogue before 2027; skipping ${ANNO}."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           PDF_PATH="src/cataloghi/${ANNO}.pdf"
           if [ -f "$PDF_PATH" ]; then
             if [ "$EVENT_NAME" = "schedule" ]; then
