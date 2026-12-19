@@ -47,7 +47,7 @@
 - `ordineAlfabetico(libri) -> libri[]` (nuovo array, non modifica l'originale)
 - `bianchePerMultiploDi4(pagine: number) -> number`
 
-- [ ] Scrivere i test in `selezione.test.mjs`:
+- [x] Scrivere i test in `selezione.test.mjs`:
 
 ```js
 const L = (data) => ({ data });
@@ -91,10 +91,10 @@ test('bianchePerMultiploDi4', () => {
 });
 ```
 
-- [ ] Eseguire `npm test`: deve fallire (modulo mancante).
-- [ ] Implementare le funzioni in `scripts/catalogo/selezione.mjs` (stringhe: valide solo se `/^\d{4}-\d{2}-\d{2}$/`; `Date`: `getUTCFullYear()`, `null` se non valida).
-- [ ] Eseguire `npm test`: tutti i test passano.
-- [ ] Commit: `Add book selection and ordering for the PDF catalogue`.
+- [x] Eseguire `npm test`: deve fallire (modulo mancante).
+- [x] Implementare le funzioni in `scripts/catalogo/selezione.mjs` (stringhe: valide solo se `/^\d{4}-\d{2}-\d{2}$/`; `Date`: `getUTCFullYear()`, `null` se non valida).
+- [x] Eseguire `npm test`: tutti i test passano.
+- [x] Commit: `Add book selection and ordering for the PDF catalogue`.
 
 ## Task 2: dati, Pages CMS e collezioni
 
@@ -107,14 +107,14 @@ test('bianchePerMultiploDi4', () => {
 - Produce: `dataCambioStato(file: string, cwd = process.cwd()) -> string | null` in `data-git.mjs`: data `AAAA-MM-GG` in ora italiana (`Europe/Rome`) del commit più recente il cui diff aggiunge una riga che corrisponde a `^stato:\s*['"]?venduto['"]?\s*$` (`git log -1 --format=%ct -G<regex> -- <file>`, via `execFileSync`); `null` se git manca, il file non è tracciato o non c'è un commit simile. È la `dataRiserva` passata alle funzioni del Compito 1.
 - Produce: dato globale `stampa = { anno: number | null, oggi: string }` (`anno` da `process.env.CATALOGO_ANNO`, `oggi` = data della build in italiano, es. "19 dicembre 2026"); collezioni `libriInVendita` (alfabetica) e `vendutiAnno` (alfabetica, vuota se `stampa.anno` è `null`). Entrambe partono da tutti i file `src/libri/*.md`, compresi i nascosti.
 
-- [ ] In `genera-pages-yml.mjs`, campi della collezione `libri`: aggiungere dopo `stato` il campo `data_vendita` (`type: date`, label "Data di vendita", descrizione "Da compilare quando segni il libro come venduto: decide in quale catalogo annuale compare."); per `pubblicato` label "Visibile sul sito" e descrizione "Spegnilo per nascondere il libro dal sito. Non cancellare mai un libro: nascosto resta nei cataloghi annuali.". Aggiungere `data_vendita` alla `view.fields`.
-- [ ] Rilanciare `node scripts/genera-pages-yml.mjs` e controllare con `git diff .pages.yml` che cambino solo quei campi.
-- [ ] Scrivere `data-git.test.mjs`: in un repository git temporaneo (`git init`, utente di prova) si committa `libro.md` con `stato: disponibile`, poi con `stato: venduto` e `GIT_COMMITTER_DATE=2025-12-31T23:30:00Z`, poi un'altra modifica che non tocca lo stato: `dataCambioStato('libro.md', dir)` vale `'2026-01-01'`. Un file mai venduto → `null`; un file non tracciato → `null`.
-- [ ] Eseguire `npm test`: il nuovo test fallisce. Implementare `dataCambioStato`. Eseguire `npm test`: tutti passano.
-- [ ] Aggiungere `src/_data/stampa.js` e le due collezioni in `eleventy.config.mjs`, passando `(l) => dataCambioStato(l.inputPath)` come data di riserva (chiamata solo per i venduti senza `data_vendita`). Se `stampa.anno` è impostato, stampare un `::warning::Libro venduto senza data di vendita: <file>` per ogni libro di `vendutiSenzaData`.
-- [ ] Aggiornare `README.md`, sezioni "Aggiungere, modificare, togliere un libro" e "Segnare un libro come venduto": compilare la data di vendita (se manca vale il giorno in cui il libro è stato segnato venduto); nascondere invece di cancellare.
-- [ ] Verifica: `npm run build` senza errori; `CATALOGO_ANNO=2026 npm run build` mostra gli avvisi attesi per i venduti senza data.
-- [ ] Commit: `Add sale date and archive-aware collections for the catalogue`.
+- [x] In `genera-pages-yml.mjs`, campi della collezione `libri`: aggiungere dopo `stato` il campo `data_vendita` (`type: date`, label "Data di vendita", descrizione "Da compilare quando segni il libro come venduto: decide in quale catalogo annuale compare."); per `pubblicato` label "Visibile sul sito" e descrizione "Spegnilo per nascondere il libro dal sito. Non cancellare mai un libro: nascosto resta nei cataloghi annuali.". Aggiungere `data_vendita` alla `view.fields`.
+- [x] Rilanciare `node scripts/genera-pages-yml.mjs` e controllare con `git diff .pages.yml` che cambino solo quei campi.
+- [x] Scrivere `data-git.test.mjs`: in un repository git temporaneo (`git init`, utente di prova) si committa `libro.md` con `stato: disponibile`, poi con `stato: venduto` e `GIT_COMMITTER_DATE=2025-12-31T23:30:00Z`, poi un'altra modifica che non tocca lo stato: `dataCambioStato('libro.md', dir)` vale `'2026-01-01'`. Un file mai venduto → `null`; un file non tracciato → `null`.
+- [x] Eseguire `npm test`: il nuovo test fallisce. Implementare `dataCambioStato`. Eseguire `npm test`: tutti passano.
+- [x] Aggiungere `src/_data/stampa.js` e le due collezioni in `eleventy.config.mjs`, passando `(l) => dataCambioStato(l.inputPath)` come data di riserva (chiamata solo per i venduti senza `data_vendita`). Se `stampa.anno` è impostato, stampare un `::warning::Libro venduto senza data di vendita: <file>` per ogni libro di `vendutiSenzaData`.
+- [x] Aggiornare `README.md`, sezioni "Aggiungere, modificare, togliere un libro" e "Segnare un libro come venduto": compilare la data di vendita (se manca vale il giorno in cui il libro è stato segnato venduto); nascondere invece di cancellare.
+- [x] Verifica: `npm run build` senza errori; `CATALOGO_ANNO=2026 npm run build` mostra gli avvisi attesi per i venduti senza data.
+- [x] Commit: `Add sale date and archive-aware collections for the catalogue`.
 
 ## Task 3: pagine di stampa
 
@@ -126,14 +126,14 @@ test('bianchePerMultiploDi4', () => {
 - Consuma: `stampa`, `libriInVendita`, `vendutiAnno` (Compito 2); `sito.json`, `foto.home_hero`, `testi.condizioni`.
 - Produce: pagina `/catalogo/stampa/` (sempre) e `/cataloghi/stampa/` (solo se `stampa.anno`, altrimenti `permalink: false`); entrambe `noindex`, senza menu, piè di pagina, animazioni né script del sito tranne `email.js`. Shortcode `{% qr url %}` che restituisce un SVG inline.
 
-- [ ] Invocare la skill `design-taste-frontend` e definire l'impaginazione A4 (`@page { size: A4 }`, margini, interruzioni con `break-before`/`break-inside: avoid`).
-- [ ] Copertina: logo, "Catalogo" (o "Catalogo <anno>"), "Aggiornato al <stampa.oggi>", foto `foto.home_hero`.
-- [ ] Scheda (`stampa-scheda.njk`): numero progressivo, foto di copertina (`{% img %}` con `loading` "eager"), autore, titolo, note tipografiche, anno, descrizione (`| md`), prezzo (`| euro`) se presente e il libro non è venduto, altrimenti "Venduto" per i venduti.
-- [ ] Chiusura: le voci di `testi.condizioni.pagamenti` e `testi.condizioni.spedizioni`, rimando alla pagina delle condizioni, telefono, `{% email %}`, P. IVA, `{% qr sito.url %}` con l'indirizzo scritto sotto.
-- [ ] Annuale: sezioni "In vendita" e "Venduti nel <anno>", ciascuna con titolo a inizio pagina; numerazione continua.
-- [ ] Testi nuovi in `testi.stampa` (titolo, titolo annuale con `{anno}`, aggiornato al, sezioni, venduto, `nessun_libro`, testi della chiusura); rigenerare `.pages.yml`.
-- [ ] Verifica: `npm start`, aprire `/catalogo/stampa/` in Chrome e controllare l'anteprima di stampa (A4, copertina sola in prima pagina, schede non spezzate, chiusura in fondo); con `CATALOGO_ANNO=2026` controllare `/cataloghi/stampa/`; spostando temporaneamente tutti i libri a `venduto` (senza committare) controllare la frase `nessun_libro`.
-- [ ] Commit: `Add print pages for the PDF catalogue`.
+- [x] Invocare la skill `design-taste-frontend` e definire l'impaginazione A4 (`@page { size: A4 }`, margini, interruzioni con `break-before`/`break-inside: avoid`).
+- [x] Copertina: logo, "Catalogo" (o "Catalogo <anno>"), "Aggiornato al <stampa.oggi>", foto `foto.home_hero`.
+- [x] Scheda (`stampa-scheda.njk`): numero progressivo, foto di copertina (`{% img %}` con `loading` "eager"), autore, titolo, note tipografiche, anno, descrizione (`| md`), prezzo (`| euro`) se presente e il libro non è venduto, altrimenti "Venduto" per i venduti.
+- [x] Chiusura: le voci di `testi.condizioni.pagamenti` e `testi.condizioni.spedizioni`, rimando alla pagina delle condizioni, telefono, `{% email %}`, P. IVA, `{% qr sito.url %}` con l'indirizzo scritto sotto.
+- [x] Annuale: sezioni "In vendita" e "Venduti nel <anno>", ciascuna con titolo a inizio pagina; numerazione continua.
+- [x] Testi nuovi in `testi.stampa` (titolo, titolo annuale con `{anno}`, aggiornato al, sezioni, venduto, `nessun_libro`, testi della chiusura); rigenerare `.pages.yml`.
+- [x] Verifica: `npm start`, aprire `/catalogo/stampa/` in Chrome e controllare l'anteprima di stampa (A4, copertina sola in prima pagina, schede non spezzate, chiusura in fondo); con `CATALOGO_ANNO=2026` controllare `/cataloghi/stampa/`; spostando temporaneamente tutti i libri a `venduto` (senza committare) controllare la frase `nessun_libro`.
+- [x] Commit: `Add print pages for the PDF catalogue`.
 
 ## Task 4: generazione del PDF
 
@@ -145,12 +145,12 @@ test('bianchePerMultiploDi4', () => {
 - Consuma: `bianchePerMultiploDi4` (Compito 1); le pagine del Compito 3 dentro `_site`.
 - Produce: `aggiungiBianche(pdf: Uint8Array) -> Promise<Uint8Array>` in `bianche.mjs`; CLI `genera-pdf.mjs --pagina <percorso relativo> --uscita <file>` che legge `PATH_PREFIX` (default `/`), serve `_site` sotto quel prefisso con `node:http` su una porta libera, attende `document.fonts.ready` e il caricamento delle immagini, chiama `page.pdf({ format: 'A4', printBackground: true, preferCSSPageSize: true })`, applica `aggiungiBianche` e scrive il file (creando le cartelle). Esce con codice diverso da 0 se la pagina risponde con un errore.
 
-- [ ] Scrivere `bianche.test.mjs`: un PDF di 5 pagine creato con pdf-lib, l'ultima larga 600 pt, diventa di 8 pagine; l'ultima è ancora larga 600 pt; le pagine 5-7 sono A4 (595.28 × 841.89); un PDF di 8 pagine resta di 8.
-- [ ] Eseguire `npm test`: il nuovo test fallisce.
-- [ ] Implementare `aggiungiBianche` (pagine bianche inserite prima dell'ultima) e `genera-pdf.mjs`.
-- [ ] Eseguire `npm test`: tutti i test passano.
-- [ ] Verifica: `npm run build`, poi `npm run catalogo`; aprire `_site/catalogo/catalogo.pdf` e controllare numero di pagine multiplo di 4, foto e caratteri del sito, QR leggibile, email visibile. Ripetere con `PATH_PREFIX=/pad/` sia per la build sia per lo script.
-- [ ] Commit: `Generate the PDF catalogue with headless Chrome`.
+- [x] Scrivere `bianche.test.mjs`: un PDF di 5 pagine creato con pdf-lib, l'ultima larga 600 pt, diventa di 8 pagine; l'ultima è ancora larga 600 pt; le pagine 5-7 sono A4 (595.28 × 841.89); un PDF di 8 pagine resta di 8.
+- [x] Eseguire `npm test`: il nuovo test fallisce.
+- [x] Implementare `aggiungiBianche` (pagine bianche inserite prima dell'ultima) e `genera-pdf.mjs`.
+- [x] Eseguire `npm test`: tutti i test passano.
+- [x] Verifica: `npm run build`, poi `npm run catalogo`; aprire `_site/catalogo/catalogo.pdf` e controllare numero di pagine multiplo di 4, foto e caratteri del sito, QR leggibile, email visibile. Ripetere con `PATH_PREFIX=/pad/` sia per la build sia per lo script.
+- [x] Commit: `Generate the PDF catalogue with headless Chrome`.
 
 ## Task 5: link nel catalogo e pagina storico
 
@@ -161,36 +161,36 @@ test('bianchePerMultiploDi4', () => {
 **Interfacce:**
 - Produce: `elencaCataloghi(cartella: string) -> { anno: number, url: string, kb: number }[]` (solo file `^\d{4}\.pdf$`, dal più recente; `url` = `/cataloghi/<anno>.pdf`; cartella mancante → `[]`); dato globale `cataloghi`; pagina `/cataloghi/` con `pagina: cataloghi`.
 
-- [ ] Scrivere `storico.test.mjs` con una cartella temporanea contenente `2025.pdf`, `2026.pdf`, `bozza.pdf`, `.gitkeep`: risultato anni `[2026, 2025]`, url `/cataloghi/2026.pdf`; cartella inesistente → `[]`.
-- [ ] Eseguire `npm test`: il nuovo test fallisce.
-- [ ] Implementare `elencaCataloghi` e `src/_data/cataloghi.js`.
-- [ ] Eseguire `npm test`: tutti i test passano.
-- [ ] Invocare `design-taste-frontend`; in `catalogo.njk`, sotto la griglia, i link "Scarica il catalogo (PDF)" (`/catalogo/catalogo.pdf`) e "Cataloghi degli anni passati" (`/cataloghi/`); pagina `/cataloghi/` con l'elenco (anno, link, peso) o, se vuoto, il testo `testi.cataloghi.vuoto` ("Il primo catalogo annuale sarà pubblicato a fine anno."). I percorsi seguono lo stesso schema degli altri link del sito, così funzionano anche con `PATH_PREFIX=/pad/`.
-- [ ] Verifica in Chrome con `npm start`: link presenti nel catalogo, pagina storico vuota corretta; copiando un PDF di prova in `src/cataloghi/2025.pdf` (da non committare) la pagina lo elenca e il link lo scarica.
-- [ ] Commit: `Add catalogue download link and archive page`.
+- [x] Scrivere `storico.test.mjs` con una cartella temporanea contenente `2025.pdf`, `2026.pdf`, `bozza.pdf`, `.gitkeep`: risultato anni `[2026, 2025]`, url `/cataloghi/2026.pdf`; cartella inesistente → `[]`.
+- [x] Eseguire `npm test`: il nuovo test fallisce.
+- [x] Implementare `elencaCataloghi` e `src/_data/cataloghi.js`.
+- [x] Eseguire `npm test`: tutti i test passano.
+- [x] Invocare `design-taste-frontend`; in `catalogo.njk`, sotto la griglia, i link "Scarica il catalogo (PDF)" (`/catalogo/catalogo.pdf`) e "Cataloghi degli anni passati" (`/cataloghi/`); pagina `/cataloghi/` con l'elenco (anno, link, peso) o, se vuoto, il testo `testi.cataloghi.vuoto` ("Il primo catalogo annuale sarà pubblicato a fine anno."). I percorsi seguono lo stesso schema degli altri link del sito, così funzionano anche con `PATH_PREFIX=/pad/`.
+- [x] Verifica in Chrome con `npm start`: link presenti nel catalogo, pagina storico vuota corretta; copiando un PDF di prova in `src/cataloghi/2025.pdf` (da non committare) la pagina lo elenca e il link lo scarica.
+- [x] Commit: `Add catalogue download link and archive page`.
 
 ## Task 6: PDF corrente nel deploy
 
 **File:**
 - Modifica: `.github/workflows/deploy.yml`
 
-- [ ] Nel passo `Build`, scrivere anche `PATH_PREFIX` in `$GITHUB_ENV`; subito dopo aggiungere il passo `Build the PDF catalogue` con `npm run catalogo`, prima di `upload-pages-artifact`.
-- [ ] Verifica: `npm ci && npm run build && npm run catalogo` da zero in locale passa; rileggere il diff del workflow (YAML valido, ordine dei passi). La verifica su GitHub avviene dopo il merge su `main`, che fa l'utente.
-- [ ] Commit: `Build the PDF catalogue on every deploy`.
+- [x] Nel passo `Build`, scrivere anche `PATH_PREFIX` in `$GITHUB_ENV`; subito dopo aggiungere il passo `Build the PDF catalogue` con `npm run catalogo`, prima di `upload-pages-artifact`.
+- [x] Verifica: `npm ci && npm run build && npm run catalogo` da zero in locale passa; rileggere il diff del workflow (YAML valido, ordine dei passi). La verifica su GitHub avviene dopo il merge su `main`, che fa l'utente.
+- [x] Commit: `Build the PDF catalogue on every deploy`.
 
 ## Task 7: catalogo annuale
 
 **File:**
 - Crea: `.github/workflows/catalogo-annuale.yml`
 
-- [ ] Workflow con `schedule: cron '0 21 31 12 *'` (22:00 ora italiana) e `workflow_dispatch` con input `anno` (testo, vuoto = anno corrente) e `sovrascrivi` (booleano, default `false`); `permissions: contents: write, actions: write`; `concurrency: catalogo-annuale`.
-- [ ] Passi: checkout di `main` con `fetch-depth: 0` (serve la storia per le date di riserva), Node 24, `npm ci`; calcolo di `ANNO`; se `src/cataloghi/$ANNO.pdf` esiste e `sovrascrivi` non è vero, `::notice::` e uscita senza errori; build con `CATALOGO_ANNO=$ANNO` e lo stesso `PATH_PREFIX` del deploy; `node scripts/catalogo/genera-pdf.mjs --pagina cataloghi/stampa/ --uscita src/cataloghi/$ANNO.pdf`; commit `Add the $ANNO catalogue [skip ci]` come `github-actions[bot]` e push; `gh workflow run deploy.yml --ref main` con `GH_TOKEN: ${{ github.token }}`.
-- [ ] Per un anno passato lanciato a mano, scrivere nel log un `::warning::` che la sezione "In vendita" riflette i libri di oggi.
-- [ ] Verifica locale: `CATALOGO_ANNO=2026 npm run build` e lo script con `--uscita` nella cartella temporanea; aprire il PDF e controllare sezioni, venduti senza prezzo, pagine multiple di 4. Non committare PDF di prova.
-- [ ] Commit: `Add the yearly catalogue workflow`.
+- [x] Workflow con `schedule: cron '0 21 31 12 *'` (22:00 ora italiana) e `workflow_dispatch` con input `anno` (testo, vuoto = anno corrente) e `sovrascrivi` (booleano, default `false`); `permissions: contents: write, actions: write`; `concurrency: catalogo-annuale`.
+- [x] Passi: checkout di `main` con `fetch-depth: 0` (serve la storia per le date di riserva), Node 24, `npm ci`; calcolo di `ANNO`; se `src/cataloghi/$ANNO.pdf` esiste e `sovrascrivi` non è vero, `::notice::` e uscita senza errori; build con `CATALOGO_ANNO=$ANNO` e lo stesso `PATH_PREFIX` del deploy; `node scripts/catalogo/genera-pdf.mjs --pagina cataloghi/stampa/ --uscita src/cataloghi/$ANNO.pdf`; commit `Add the $ANNO catalogue [skip ci]` come `github-actions[bot]` e push; `gh workflow run deploy.yml --ref main` con `GH_TOKEN: ${{ github.token }}`.
+- [x] Per un anno passato lanciato a mano, scrivere nel log un `::warning::` che la sezione "In vendita" riflette i libri di oggi.
+- [x] Verifica locale: `CATALOGO_ANNO=2026 npm run build` e lo script con `--uscita` nella cartella temporanea; aprire il PDF e controllare sezioni, venduti senza prezzo, pagine multiple di 4. Non committare PDF di prova.
+- [x] Commit: `Add the yearly catalogue workflow`.
 
 ## Chiusura
 
-- [ ] `npm test` e `npm run build && npm run catalogo` passano da zero.
-- [ ] Revisione dell'intero branch rispetto al design.
-- [ ] Spiegare all'utente cosa resta da verificare dopo il merge su `main`: il deploy produce `/catalogo/catalogo.pdf`; un lancio manuale del workflow annuale con `sovrascrivi` crea un PDF di prova da cancellare.
+- [x] `npm test` e `npm run build && npm run catalogo` passano da zero.
+- [x] Revisione dell'intero branch rispetto al design.
+- [x] Spiegare all'utente cosa resta da verificare dopo il merge su `main`: il deploy produce `/catalogo/catalogo.pdf`; un lancio manuale del workflow annuale con `sovrascrivi` crea un PDF di prova da cancellare.
