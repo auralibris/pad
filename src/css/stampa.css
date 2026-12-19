@@ -2,8 +2,26 @@
    Palette and fonts are the site's: paper, ink, rubric red, Instrument Serif / Sans. The page stays white (it is printed);
    the cream and the rubric red appear as accents. Nothing moves and nothing depends on the screen. */
 
-@page { size: A4; margin: 18mm 16mm 20mm; }
-@page :first { margin: 0; }
+/* Page numbers sit on the scheda pages only. The cover and the closing page are named pages with an empty margin box;
+   the blank pages are inserted after rendering (scripts/catalogo/bianche.mjs), so they never get a number. The number
+   is the position in the PDF (the cover is 1). */
+@page {
+  size: A4;
+  margin: 18mm 16mm 20mm;
+  @bottom-center {
+    content: counter(page);
+    font-family: "Instrument Sans", system-ui, sans-serif;
+    font-size: 8pt;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: #1c1814;
+    vertical-align: top;
+    padding-top: 6mm;
+  }
+}
+@page :first { margin: 0; @bottom-center { content: none; } }
+@page copertina { margin: 0; @bottom-center { content: none; } }
+@page chiusura { margin: 18mm 16mm 20mm; @bottom-center { content: none; } }
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -39,6 +57,7 @@ a { color: inherit; text-decoration: none; }
   overflow: hidden;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
+  page: copertina;
   break-after: page;
 }
 
@@ -211,6 +230,7 @@ a { color: inherit; text-decoration: none; }
 /* ---------- Closing page ---------- */
 
 .chiusura {
+  page: chiusura;
   break-before: page;
   break-inside: avoid;
 }

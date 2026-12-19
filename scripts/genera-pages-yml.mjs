@@ -9,6 +9,10 @@ const etichette = {
   home: 'Home', catalogo: 'Catalogo', condizioni: 'Condizioni di vendita', valutazioni: 'Valutazioni e acquisto', contatti: 'Contatti',
   libro: 'Scheda libro', stampa: 'Catalogo PDF', cataloghi: 'Cataloghi annuali', alt: 'Testi alternativi delle immagini',
 };
+// Labels for nested keys whose prettified name is not clear enough (by key name).
+const etichetteChiavi = {
+  qr_alt: 'Testo alternativo del QR code', unita_peso: 'Unità di misura (KB)', unita_peso_mb: 'Unità di misura (MB)',
+};
 const q = (s) => JSON.stringify(s);
 const pretty = (k) => k.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase());
 
@@ -16,7 +20,7 @@ function campi(obj, ind, top) {
   let y = '';
   for (const [k, v] of Object.entries(obj)) {
     const pad = ' '.repeat(ind);
-    const label = top && etichette[k] ? etichette[k] : pretty(k);
+    const label = top && etichette[k] ? etichette[k] : etichetteChiavi[k] || pretty(k);
     if (Array.isArray(v)) {
       y += `${pad}- name: ${k}\n${pad}  label: ${q(label)}\n${pad}  description: "Elenco di paragrafi: uno per voce."\n${pad}  type: text\n${pad}  list: true\n`;
     } else if (v && typeof v === 'object') {

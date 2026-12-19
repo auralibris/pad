@@ -322,10 +322,10 @@ content:
             label: "Scarica"
             type: string
           - name: unita_peso
-            label: "Unita peso"
+            label: "Unità di misura (KB)"
             type: string
           - name: unita_peso_mb
-            label: "Unita peso mb"
+            label: "Unità di misura (MB)"
             type: string
           - name: vuoto
             label: "Vuoto"
@@ -524,7 +524,7 @@ content:
             label: "Condizioni rimando"
             type: string
           - name: qr_alt
-            label: "Qr alt"
+            label: "Testo alternativo del QR code"
             type: string
 
   - name: foto_sito
