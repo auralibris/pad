@@ -1,6 +1,11 @@
 {#- Dark footer: the name, information links, contacts and the legal row. -#}
-<footer class="footer footer--dark ground-inverse" id="contact">
+<footer class="footer footer--dark ground-inverse closing" id="contact" aria-labelledby="close-h">
   <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head"><h2 id="close-h">{{ testi.footer.contatti }}</h2></div>
+      <a class="btn btn--primary btn--xl" href="/contatti/">{{ testi.footer.chiusura_pulsante }}</a>
+    </div>
+    <div class="closing__links">
     <div class="grid">
       <div class="span-6 footer__testa">
         <a class="nav__logo footer__brand" href="/"><span>{{ sito.nome }}</span></a>
@@ -17,6 +22,7 @@
     </div>
     <div class="footer__legal">
       <span>&copy; {{ sito.anno }} {{ sito.nome }} &nbsp; {{ testi.ui.piva }} {{ sito.piva }}</span>
+    </div>
     </div>
   </div>
 </footer>

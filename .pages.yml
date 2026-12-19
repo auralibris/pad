@@ -169,6 +169,9 @@ content:
           - name: contatti
             label: "Contatti"
             type: string
+          - name: chiusura_pulsante
+            label: "Chiusura pulsante"
+            type: string
       - name: meta
         label: "Titoli e descrizioni per i motori di ricerca"
         type: object

@@ -85,7 +85,7 @@ a.hero-visual.frame { cursor: zoom-in; }
 /* The kit's placeholder guard flags any [bracketed] text. On this site brackets are real
    bibliographic notation in the client's copy ("[...]", "[124]") and the no-JS email
    fallback, so the debug outline must never reach visitors. */
-[data-placeholder] { outline: none; }
+[data-placeholder]:not(a, button, input, textarea, select, [tabindex]) { outline: none; }
 
 /* ==========================================================================
    Antiquarian restyle: square plates, one button system, chapter marks, drop caps.
@@ -245,7 +245,6 @@ main > section.hero--testo + .section { padding-top: 0; }
 /* Catalogue: every book the same size; 4 per row from 1024px, 3 from 640px, 2 below. */
 .hero--catalogo .hero-text { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
 .cat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6) var(--gutter); align-items: stretch; scroll-margin-top: calc(var(--nav) + var(--s-5)); }
-.cat-grid:focus:not(:focus-visible) { outline: none; }
 @media (min-width: 640px) { .cat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .cat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .cat-grid > .tile { align-content: start; gap: var(--s-3); min-width: 0; }
@@ -279,17 +278,17 @@ a.pagine__voce:focus-visible { outline: 2px solid var(--accent); outline-offset:
 
 /* Book page: words left, gallery right (sticky), the buttons under the gallery.
    Phone and tablet: title, gallery, buttons, then the full title and the description. */
-.scheda { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
+.scheda { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6); height: auto; }
 .scheda__testa > h1 { margin: 0; }
 .scheda__testa .prezzo { margin-top: var(--s-3); }
 /* Book page: the price sits between the gallery and the buttons. */
 .scheda__prezzo { font: 500 var(--t-lead)/1.3 var(--font-text); margin: var(--s-5) 0 0; }
 .scheda__media .btn-row { margin-top: var(--s-5); }
 @media (min-width: 1024px) {
-  .scheda { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "testa media" "testo media"; grid-template-rows: auto 1fr; column-gap: clamp(32px, 4vw, 64px); row-gap: var(--s-5); }
-  .scheda__testa { grid-area: testa; }
-  .scheda__testo { grid-area: testo; }
-  .scheda__media { grid-area: media; position: sticky; top: calc(var(--nav) + var(--s-6)); align-self: start; }
+  .scheda { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr; column-gap: var(--gutter); row-gap: var(--s-5); }   /* the kit's 12 columns: words 1-6, gallery 7-12 */
+  .scheda__testa { grid-column: 1 / span 6; grid-row: 1; }
+  .scheda__testo { grid-column: 1 / span 6; grid-row: 2; }
+  .scheda__media { grid-column: 7 / span 6; grid-row: 1 / span 2; position: sticky; top: calc(var(--nav) + var(--s-6)); align-self: start; }
 }
 
 /* A short page (Contatti) keeps its footer at the bottom of the window instead of a bare band under it. */
@@ -307,12 +306,12 @@ main .libro-testo li {
    this outweighs the kit's hyphenation of long words in headings. */
 body, body * { hyphens: manual; -webkit-hyphens: manual; }
 
-/* Home: the photograph is a thin band under the title, as the client asked, and the hero ends with it
-   instead of filling the first screen. */
-main > section.hero--product { height: auto; min-height: 0; }
+/* Home: the photograph is a thin band under the title, as the client asked. The hero is still exactly the
+   first screen (the kit's height): the words take the room the band leaves and sit in the middle of it. */
 main > section.hero--product .hero__stage.hero__stage:has(> picture) {
   flex: none; aspect-ratio: auto; min-height: 0; height: clamp(160px, 22vw, 320px); margin-bottom: 0;
 }
+main > section.hero--product .hero__copy { flex: 1 1 auto; align-content: center; }
 
 /* Valutazioni: two text-only sections (no photographs), so they sit closer together and the heading
    is closer to its paragraph. */
@@ -342,3 +341,17 @@ main > section#valutazioni, main > section#acquisto { --flow-pad: clamp(20px, 2v
 .storico__anno { font: var(--display-weight) var(--t-lead)/1.2 var(--font-display); letter-spacing: var(--display-tracking); font-variant-numeric: lining-nums; }
 .storico__peso { opacity: 0.7; }
 @media (max-width: 640px) { .storico__riga { flex-direction: column; align-items: stretch; gap: var(--s-3); } }
+
+/* Home intro: one full screen, its text and painting centred in it (the kit's one-screen section). */
+main > section#chi-siamo.section {
+  min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: center;
+}
+main > section#chi-siamo.section > .wrap { flex: 0 0 auto; }
+
+/* picture-develops (film look) on a <picture>: the kit's rules name a direct <img>, the photographs here sit in a <picture>. */
+.mo-pd--film.is-armed > picture > img { filter: grayscale(1) contrast(.55) brightness(1.32); transform: scale(1.06); }
+.mo-pd--film:is(.is-done, .mo-safe, [data-moment-still]) > picture > img { filter: none; transform: none; }
+[data-moment="picture-develops"] > picture > img { width: 100%; height: 100%; object-fit: cover; }
+@media (prefers-reduced-motion: reduce) { .mo-pd--film > picture > img { filter: none !important; transform: none !important; } }
+@media (max-width: 639px) { main > section#chi-siamo.section { min-height: 200svh; } }

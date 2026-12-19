@@ -23,7 +23,7 @@ permalink: "/catalogo/{{ libro.fileSlug }}/"
 {%- set corpo_acquisto = testi.libro.testo_acquisto | join('\n\n') | replace('{libro}', righe | join('\n')) %}
 <section class="hero hero--libro hero--fluido hero--scheda" data-enter aria-labelledby="hero-h">
   <div class="wrap">
-    <div class="scheda">
+    <div class="scheda hero-text">
       <div class="scheda__testa hero-copy">
         <h1 id="hero-h">{{ d.autore }}</h1>
         <p class="hero__lead">{{ d.note_tipografiche }}</p>
