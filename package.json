@@ -6,6 +6,7 @@
   "scripts": {
     "start": "eleventy --serve",
     "build": "eleventy",
+    "test": "node --test scripts/",
     "riduci-foto": "node scripts/riduci-foto.mjs"
   },
   "devDependencies": {
