@@ -47,9 +47,10 @@ lavoro manuale: chi gestisce i libri usa solo Pages CMS.
 ## Dati e Pages CMS
 
 - **Nuovo campo `data_vendita`** (data) nel modulo dei libri in Pages CMS, da compilare quando si segna un libro
-  venduto. Nessuna ricostruzione dalla storia git: la data è solo quella inserita in Pages CMS. Un libro venduto
-  senza data non entra in nessun catalogo annuale; la generazione annuale lo segnala con un avviso nel log del
-  workflow, elencando i libri senza data.
+  venduto. Se manca, si usa la data del cambio di stato a venduto: il commit più recente che ha introdotto la riga
+  `stato: venduto` nel file del libro (storia git, data convertita all'ora italiana; il workflow annuale fa il
+  checkout completo). Solo se non si trova nemmeno quella il libro resta fuori dai cataloghi annuali e la generazione
+  lo segnala con un avviso nel log del workflow.
 - **Nascondere un libro:** il campo `pubblicato` esiste già e fa proprio questo. Si rende più chiaro in Pages CMS
   (etichetta "Visibile sul sito", descrizione che dice di non cancellare mai un libro: nasconderlo basta e lo
   conserva per il catalogo annuale). Il dato su disco non cambia.

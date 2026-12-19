@@ -18,7 +18,7 @@
 - Ordine dei libri: alfabetico per `autore`, poi `titolo_breve`, `localeCompare` con locale `it` e `sensitivity: 'base'`.
 - PDF corrente: solo libri con `pubblicato != false` e `stato == disponibile`; pubblicato in `/catalogo/catalogo.pdf`, mai committato.
 - PDF annuale: sezioni "In vendita" e "Venduti nel <anno>"; i venduti senza prezzo e con la dicitura "Venduto"; un venduto entra se `data_vendita` cade nell'anno, anche se nascosto. Committato in `src/cataloghi/<anno>.pdf`, pubblicato in `/cataloghi/<anno>.pdf`.
-- `data_vendita` viene solo da Pages CMS: nessuna ricostruzione dalla storia git.
+- Data di vendita: `data_vendita` da Pages CMS; se manca, la data (ora italiana) del commit più recente che ha introdotto la riga `stato: venduto` nel file del libro.
 - Tutte le scritte visibili vanno in `src/_data/testi.json` (nuova sezione `stampa`, chiavi nuove in `catalogo` e `meta`), poi `node scripts/genera-pages-yml.mjs` rigenera `.pages.yml`. `.pages.yml` non si modifica a mano.
 - Pagine di stampa e pagina storico: invocare la skill `design-taste-frontend` prima di scrivere HTML/CSS; seguire il sistema già usato dal sito (`src/assets`, palette carta/inchiostro/rosso rubrica, Instrument Serif/Sans).
 - L'email resta protetta nell'HTML (`{% email %}`): nel PDF compare per intero perché Chrome esegue `email.js` (scelta voluta: è un catalogo da spedire).
@@ -31,6 +31,7 @@
 - Autori con apostrofi, accenti o minuscole ("d'Alembert", "Ériu"): ordinamento italiano, non per codice carattere (test nel Compito 1).
 - Nessun libro in vendita: il PDF esce comunque, con copertina, la frase `testi.stampa.nessun_libro` e chiusura (verifica nel Compito 3).
 - Rilancio del catalogo annuale per un anno già archiviato: non sovrascrive, salvo `sovrascrivi: true` (Compito 7).
+- Libro segnato venduto il 1° gennaio alle 00:30 ora italiana (31 dicembre 23:30 UTC nel commit): conta per l'anno nuovo (test nel Compito 2).
 
 ## Compito 1: selezione e ordinamento dei libri
 
@@ -40,8 +41,8 @@
 
 **Interfacce prodotte** (gli argomenti sono elementi di collezione Eleventy, `{ data: {...} }`):
 - `inVendita(libri) -> libri[]`
-- `vendutiNellAnno(libri, anno: number) -> libri[]`
-- `vendutiSenzaData(libri) -> libri[]`
+- `vendutiNellAnno(libri, anno: number, dataRiserva = (libro) => null) -> libri[]` (usa `data_vendita`; se non valida, `dataRiserva(libro)`, stringa `AAAA-MM-GG` o `null`)
+- `vendutiSenzaData(libri, dataRiserva = (libro) => null) -> libri[]` (venduti senza `data_vendita` valida né data di riserva)
 - `annoVendita(valore: Date | string | undefined) -> number | null`
 - `ordineAlfabetico(libri) -> libri[]` (nuovo array, non modifica l'originale)
 - `bianchePerMultiploDi4(pagine: number) -> number`
@@ -68,9 +69,16 @@ test('vendutiNellAnno: anche nascosti, solo l\'anno chiesto', () => {
     L({ autore: 'D', stato: 'disponibile', data_vendita: '2026-01-02' })], 2026);
   assert.deepEqual(r.map((l) => l.data.autore), ['A']);
 });
+test('vendutiNellAnno: data di riserva solo se manca data_vendita', () => {
+  const riserva = (l) => ({ C: '2026-05-05', B: '2026-07-07' })[l.data.autore] ?? null;
+  const r = vendutiNellAnno([L({ autore: 'B', stato: 'venduto', data_vendita: '2025-06-01' }),
+    L({ autore: 'C', stato: 'venduto' }), L({ autore: 'E', stato: 'venduto' })], 2026, riserva);
+  assert.deepEqual(r.map((l) => l.data.autore), ['C']);
+});
 test('vendutiSenzaData', () => {
-  const r = vendutiSenzaData([L({ autore: 'A', stato: 'venduto' }), L({ autore: 'B', stato: 'venduto', data_vendita: '2026-03-14' }), L({ autore: 'C' })]);
-  assert.deepEqual(r.map((l) => l.data.autore), ['A']);
+  const libri = [L({ autore: 'A', stato: 'venduto' }), L({ autore: 'B', stato: 'venduto', data_vendita: '2026-03-14' }), L({ autore: 'C' })];
+  assert.deepEqual(vendutiSenzaData(libri).map((l) => l.data.autore), ['A']);
+  assert.deepEqual(vendutiSenzaData(libri, () => '2026-01-01'), []);
 });
 test('ordineAlfabetico: autore poi titolo breve, regole italiane', () => {
   const r = ordineAlfabetico([L({ autore: 'Mattioli', titolo_breve: 'Opera' }), L({ autore: "d'Alembert", titolo_breve: 'Essai' }),
@@ -92,16 +100,19 @@ test('bianchePerMultiploDi4', () => {
 
 **File:**
 - Modifica: `scripts/genera-pages-yml.mjs`, `.pages.yml` (rigenerato), `eleventy.config.mjs`, `README.md`
-- Crea: `src/_data/stampa.js`
+- Crea: `src/_data/stampa.js`, `scripts/catalogo/data-git.mjs`, `scripts/catalogo/data-git.test.mjs`
 
 **Interfacce:**
 - Consuma: `inVendita`, `vendutiNellAnno`, `vendutiSenzaData`, `ordineAlfabetico` (Compito 1).
+- Produce: `dataCambioStato(file: string, cwd = process.cwd()) -> string | null` in `data-git.mjs`: data `AAAA-MM-GG` in ora italiana (`Europe/Rome`) del commit più recente il cui diff aggiunge una riga che corrisponde a `^stato:\s*['"]?venduto['"]?\s*$` (`git log -1 --format=%ct -G<regex> -- <file>`, via `execFileSync`); `null` se git manca, il file non è tracciato o non c'è un commit simile. È la `dataRiserva` passata alle funzioni del Compito 1.
 - Produce: dato globale `stampa = { anno: number | null, oggi: string }` (`anno` da `process.env.CATALOGO_ANNO`, `oggi` = data della build in italiano, es. "19 dicembre 2026"); collezioni `libriInVendita` (alfabetica) e `vendutiAnno` (alfabetica, vuota se `stampa.anno` è `null`). Entrambe partono da tutti i file `src/libri/*.md`, compresi i nascosti.
 
 - [ ] In `genera-pages-yml.mjs`, campi della collezione `libri`: aggiungere dopo `stato` il campo `data_vendita` (`type: date`, label "Data di vendita", descrizione "Da compilare quando segni il libro come venduto: decide in quale catalogo annuale compare."); per `pubblicato` label "Visibile sul sito" e descrizione "Spegnilo per nascondere il libro dal sito. Non cancellare mai un libro: nascosto resta nei cataloghi annuali.". Aggiungere `data_vendita` alla `view.fields`.
 - [ ] Rilanciare `node scripts/genera-pages-yml.mjs` e controllare con `git diff .pages.yml` che cambino solo quei campi.
-- [ ] Aggiungere `src/_data/stampa.js` e le due collezioni in `eleventy.config.mjs`. Se `stampa.anno` è impostato, stampare un `::warning::Libro venduto senza data di vendita: <file>` per ogni libro di `vendutiSenzaData`.
-- [ ] Aggiornare `README.md`, sezioni "Aggiungere, modificare, togliere un libro" e "Segnare un libro come venduto": compilare la data di vendita; nascondere invece di cancellare.
+- [ ] Scrivere `data-git.test.mjs`: in un repository git temporaneo (`git init`, utente di prova) si committa `libro.md` con `stato: disponibile`, poi con `stato: venduto` e `GIT_COMMITTER_DATE=2025-12-31T23:30:00Z`, poi un'altra modifica che non tocca lo stato: `dataCambioStato('libro.md', dir)` vale `'2026-01-01'`. Un file mai venduto → `null`; un file non tracciato → `null`.
+- [ ] Eseguire `npm test`: il nuovo test fallisce. Implementare `dataCambioStato`. Eseguire `npm test`: tutti passano.
+- [ ] Aggiungere `src/_data/stampa.js` e le due collezioni in `eleventy.config.mjs`, passando `(l) => dataCambioStato(l.inputPath)` come data di riserva (chiamata solo per i venduti senza `data_vendita`). Se `stampa.anno` è impostato, stampare un `::warning::Libro venduto senza data di vendita: <file>` per ogni libro di `vendutiSenzaData`.
+- [ ] Aggiornare `README.md`, sezioni "Aggiungere, modificare, togliere un libro" e "Segnare un libro come venduto": compilare la data di vendita (se manca vale il giorno in cui il libro è stato segnato venduto); nascondere invece di cancellare.
 - [ ] Verifica: `npm run build` senza errori; `CATALOGO_ANNO=2026 npm run build` mostra gli avvisi attesi per i venduti senza data.
 - [ ] Commit: `Add sale date and archive-aware collections for the catalogue`.
 
@@ -173,7 +184,7 @@ test('bianchePerMultiploDi4', () => {
 - Crea: `.github/workflows/catalogo-annuale.yml`
 
 - [ ] Workflow con `schedule: cron '0 21 31 12 *'` (22:00 ora italiana) e `workflow_dispatch` con input `anno` (testo, vuoto = anno corrente) e `sovrascrivi` (booleano, default `false`); `permissions: contents: write, actions: write`; `concurrency: catalogo-annuale`.
-- [ ] Passi: checkout di `main`, Node 24, `npm ci`; calcolo di `ANNO`; se `src/cataloghi/$ANNO.pdf` esiste e `sovrascrivi` non è vero, `::notice::` e uscita senza errori; build con `CATALOGO_ANNO=$ANNO` e lo stesso `PATH_PREFIX` del deploy; `node scripts/catalogo/genera-pdf.mjs --pagina cataloghi/stampa/ --uscita src/cataloghi/$ANNO.pdf`; commit `Add the $ANNO catalogue [skip ci]` come `github-actions[bot]` e push; `gh workflow run deploy.yml --ref main` con `GH_TOKEN: ${{ github.token }}`.
+- [ ] Passi: checkout di `main` con `fetch-depth: 0` (serve la storia per le date di riserva), Node 24, `npm ci`; calcolo di `ANNO`; se `src/cataloghi/$ANNO.pdf` esiste e `sovrascrivi` non è vero, `::notice::` e uscita senza errori; build con `CATALOGO_ANNO=$ANNO` e lo stesso `PATH_PREFIX` del deploy; `node scripts/catalogo/genera-pdf.mjs --pagina cataloghi/stampa/ --uscita src/cataloghi/$ANNO.pdf`; commit `Add the $ANNO catalogue [skip ci]` come `github-actions[bot]` e push; `gh workflow run deploy.yml --ref main` con `GH_TOKEN: ${{ github.token }}`.
 - [ ] Per un anno passato lanciato a mano, scrivere nel log un `::warning::` che la sezione "In vendita" riflette i libri di oggi.
 - [ ] Verifica locale: `CATALOGO_ANNO=2026 npm run build` e lo script con `--uscita` nella cartella temporanea; aprire il PDF e controllare sezioni, venduti senza prezzo, pagine multiple di 4. Non committare PDF di prova.
 - [ ] Commit: `Add the yearly catalogue workflow`.
