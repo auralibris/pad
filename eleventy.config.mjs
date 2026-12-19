@@ -6,6 +6,7 @@ import path from 'node:path';
 import { HtmlBasePlugin } from '@11ty/eleventy';
 import Image from '@11ty/eleventy-img';
 import MarkdownIt from 'markdown-it';
+import QRCode from 'qrcode';
 import stampaData from './src/_data/stampa.js';
 import { inVendita, vendutiNellAnno, vendutiSenzaData, ordineAlfabetico } from './scripts/catalogo/selezione.mjs';
 import { dataCambioStato } from './scripts/catalogo/data-git.mjs';
@@ -56,6 +57,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ 'src/img/sito/favicon.png': 'favicon.png' });
   eleventyConfig.addPassthroughCopy({ 'src/img/sito/logo-monogramma-chiaro-sm.png': 'img/logo-monogramma-chiaro-sm.png' });
   eleventyConfig.addPassthroughCopy({ 'src/img/sito/logo-monogramma-sm.png': 'img/logo-monogramma-sm.png' });
+  eleventyConfig.addPassthroughCopy({ 'src/img/sito/logo-completo.png': 'img/logo-completo.png' });
   if (fs.existsSync(path.join(SRC, 'CNAME'))) {
     eleventyConfig.addPassthroughCopy({ 'src/CNAME': 'CNAME' });
   }
@@ -157,6 +159,19 @@ export default function (eleventyConfig) {
   eleventyConfig.addShortcode('telefono', function (cls = '', label = '', altrove = '') {
     return `<a${cls ? ` class="${esc(cls)}"` : ''}${altrove ? ` href="${esc(altrove)}" data-solo-telefono` : ''} data-tel data-t="${codifica(sito.telefono_visibile)}"${label ? ' data-keep' : ''}>${esc(label || testoUi(this.ctx, 'telefono_fallback'))}</a>`;
   });
+  // {% qr "https://example.com", "accessible name" %} -> inline SVG of a QR code (used by the printable catalogue).
+  eleventyConfig.addAsyncShortcode('qr', async (url, etichetta = '') => {
+    const svg = await QRCode.toString(String(url), { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#1c1814', light: '#ffffff' } });
+    return svg.replace('<svg ', `<svg class="qr" role="img" aria-label="${String(etichetta).replace(/"/g, '&quot;')}" `);
+  });
+
+  // The printable catalogue pages go through headless Chrome, which would embed the WebP sources of every <picture> as
+  // uncompressed pixels (huge PDFs). Keeping only the JPEG fallback lets Chrome embed the JPEG as it is.
+  eleventyConfig.addTransform('stampa-solo-jpeg', function (content) {
+    if (!this.page.outputPath || !/[\\/](catalogo|cataloghi)[\\/]stampa[\\/]index\.html$/.test(this.page.outputPath)) return content;
+    return content.replace(/<source[^>]*>/g, '');
+  });
+
   // First n items of a list.
   eleventyConfig.addFilter('primi', (arr, n) => (arr || []).slice(0, n));
 

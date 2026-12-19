@@ -1,0 +1,33 @@
+{#- Last page of the printable catalogue: sale conditions in short, contacts and a QR code to the site. -#}
+<footer class="chiusura" data-chiusura>
+  <h2 class="chiusura__titolo">{{ testi.stampa.condizioni_titolo }}</h2>
+  <div class="chiusura__colonne">
+    <section>
+      <h3>{{ testi.condizioni.pagamenti_titolo }}</h3>
+      {%- for p in testi.condizioni.pagamenti %}
+      <p>{{ p }}</p>
+      {%- endfor %}
+    </section>
+    <section>
+      <h3>{{ testi.condizioni.spedizioni_titolo }}</h3>
+      {%- for p in testi.condizioni.spedizioni %}
+      <p>{{ p }}</p>
+      {%- endfor %}
+      <p class="chiusura__rimando">{{ testi.stampa.condizioni_rimando }} {{ (sito.url + '/condizioni-di-vendita/') | replace('https://', '') }}</p>
+    </section>
+  </div>
+  <div class="chiusura__contatti">
+    <div class="chiusura__indirizzi">
+      <h3>{{ sito.nome }}</h3>
+      <ul>
+        <li><span>{{ testi.ui.cellulare }}</span> {% telefono %}</li>
+        <li><span>{{ testi.ui.email }}</span> {% email %}</li>
+        <li><span>{{ testi.ui.piva }}</span> {{ sito.piva }}</li>
+      </ul>
+    </div>
+    <div class="chiusura__qr">
+      {% qr sito.url, testi.stampa.qr_alt %}
+      <p>{{ sito.url | replace('https://', '') }}</p>
+    </div>
+  </div>
+</footer>

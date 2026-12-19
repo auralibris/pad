@@ -139,5 +139,18 @@
     "titolo": "Pagina non trovata",
     "testo": "Il libro che cercavi potrebbe essere stato venduto e tolto dal catalogo, oppure l'indirizzo non è più valido.",
     "pulsante": "Vai al catalogo"
+  },
+  "stampa": {
+    "titolo": "Catalogo",
+    "titolo_annuale": "Catalogo {anno}",
+    "aggiornato_al": "Aggiornato al {data}",
+    "sezione_in_vendita": "In vendita",
+    "sezione_venduti": "Venduti nel {anno}",
+    "venduto": "Venduto",
+    "nessun_libro": "Al momento non ci sono libri in vendita.",
+    "nessun_venduto": "Nessun libro è stato venduto in questo anno.",
+    "condizioni_titolo": "Come acquistare",
+    "condizioni_rimando": "Le condizioni di vendita complete sono online:",
+    "qr_alt": "Codice QR che porta al sito"
   }
 }

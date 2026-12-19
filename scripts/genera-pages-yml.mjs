@@ -7,7 +7,7 @@ const testi = JSON.parse(fs.readFileSync('src/_data/testi.json', 'utf8'));
 const etichette = {
   ui: 'Interfaccia (voci fisse)', nav: 'Menu', footer: 'Piè di pagina', meta: 'Titoli e descrizioni per i motori di ricerca',
   home: 'Home', catalogo: 'Catalogo', condizioni: 'Condizioni di vendita', valutazioni: 'Valutazioni e acquisto', contatti: 'Contatti',
-  libro: 'Scheda libro', alt: 'Testi alternativi delle immagini',
+  libro: 'Scheda libro', stampa: 'Catalogo PDF', alt: 'Testi alternativi delle immagini',
 };
 const q = (s) => JSON.stringify(s);
 const pretty = (k) => k.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase());

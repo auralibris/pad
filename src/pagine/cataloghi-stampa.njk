@@ -1,0 +1,9 @@
+---js
+{
+  layout: 'layouts/stampa.njk',
+  annuale: true,
+  eleventyExcludeFromCollections: true,
+  // Only built when CATALOGO_ANNO is set (the annual catalogue run); otherwise the page does not exist.
+  permalink: (data) => (data.stampa.anno ? '/cataloghi/stampa/' : false),
+}
+---

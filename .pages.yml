@@ -448,6 +448,43 @@ content:
           - name: pulsante
             label: "Pulsante"
             type: string
+      - name: stampa
+        label: "Catalogo PDF"
+        type: object
+        fields:
+          - name: titolo
+            label: "Titolo"
+            type: string
+          - name: titolo_annuale
+            label: "Titolo annuale"
+            type: string
+          - name: aggiornato_al
+            label: "Aggiornato al"
+            type: string
+          - name: sezione_in_vendita
+            label: "Sezione in vendita"
+            type: string
+          - name: sezione_venduti
+            label: "Sezione venduti"
+            type: string
+          - name: venduto
+            label: "Venduto"
+            type: string
+          - name: nessun_libro
+            label: "Nessun libro"
+            type: string
+          - name: nessun_venduto
+            label: "Nessun venduto"
+            type: string
+          - name: condizioni_titolo
+            label: "Condizioni titolo"
+            type: string
+          - name: condizioni_rimando
+            label: "Condizioni rimando"
+            type: string
+          - name: qr_alt
+            label: "Qr alt"
+            type: string
 
   - name: foto_sito
     label: Foto del sito
