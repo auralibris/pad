@@ -61,7 +61,7 @@ descrizione: >-
   ripiegate.
 
 
-  Segn.: *-2*⁴, A-5G⁴, 5G-H⁴, 5I-6G⁴.
+  Segn.:  *-2*⁴, A-5G⁴, 5G-H⁴, 5I-6G⁴.
 
 
   Legatura coeva in piena pelle marrone, piatti decorati da duplice filetto in
