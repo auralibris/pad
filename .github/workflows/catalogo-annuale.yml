@@ -1,0 +1,105 @@
+name: Annual PDF catalogue
+
+on:
+  schedule:
+    # 21:00 UTC on December 31 is 22:00 Europe/Rome (CET).
+    - cron: '0 21 31 12 *'
+  workflow_dispatch:
+    inputs:
+      anno:
+        description: 'Anno del catalogo (AAAA; vuoto = anno corrente)'
+        required: false
+        type: string
+        default: ''
+      sovrascrivi:
+        description: 'Sovrascrivi il catalogo se già presente'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: catalogo-annuale
+  cancel-in-progress: false
+
+jobs:
+  catalogo-annuale:
+    runs-on: ubuntu-latest
+    steps:
+      # Full history is required so sold books without data_vendita can fall back to git history.
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Resolve catalogue year
+        id: anno
+        env:
+          INPUT_ANNO: ${{ inputs.anno }}
+          INPUT_SOVRASCRIVI: ${{ inputs.sovrascrivi }}
+        run: |
+          CURRENT_YEAR="$(TZ=Europe/Rome date +%Y)"
+          if [ -n "$INPUT_ANNO" ]; then
+            ANNO="$INPUT_ANNO"
+          else
+            ANNO="$CURRENT_YEAR"
+          fi
+          if ! [[ "$ANNO" =~ ^[0-9]{4}$ ]]; then
+            echo "::error::Invalid year '${ANNO}': expected four digits (YYYY)."
+            exit 1
+          fi
+          PDF_PATH="src/cataloghi/${ANNO}.pdf"
+          if [ -f "$PDF_PATH" ] && [ "$INPUT_SOVRASCRIVI" != "true" ]; then
+            echo "::notice::${PDF_PATH} already exists and sovrascrivi is false; skipping."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if (( 10#$ANNO < 10#$CURRENT_YEAR )); then
+            echo "::warning::Generating the ${ANNO} catalogue manually: the 'In vendita' section reflects today's available books."
+          fi
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+          echo "CATALOGO_ANNO=${ANNO}" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@v7
+        if: steps.anno.outputs.skip != 'true'
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install dependencies
+        if: steps.anno.outputs.skip != 'true'
+        run: npm ci
+      - name: Build
+        if: steps.anno.outputs.skip != 'true'
+        run: |
+          # Until a custom domain is added the site lives at https://auralibris.github.io/pad/ .
+          # When src/CNAME exists (custom domain) the site lives at the root of the domain.
+          if [ -f src/CNAME ]; then
+            export PATH_PREFIX="/"
+          else
+            export PATH_PREFIX="/pad/"
+          fi
+          echo "PATH_PREFIX=$PATH_PREFIX" >> "$GITHUB_ENV"
+          npm run build
+      - name: Build the annual PDF catalogue
+        if: steps.anno.outputs.skip != 'true'
+        run: node scripts/catalogo/genera-pdf.mjs --pagina cataloghi/stampa/ --uscita "src/cataloghi/${CATALOGO_ANNO}.pdf"
+      - name: Commit and push the annual catalogue
+        if: steps.anno.outputs.skip != 'true'
+        run: |
+          PDF_PATH="src/cataloghi/${CATALOGO_ANNO}.pdf"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898296+github-actions[bot]@users.noreply.github.com'
+          git add -- "$PDF_PATH"
+          if ! git diff --cached --quiet -- "$PDF_PATH"; then
+            git commit -m "Add the ${CATALOGO_ANNO} catalogue [skip ci]"
+            git push origin HEAD:main
+          else
+            echo "::notice::${PDF_PATH} is unchanged; skipping commit and push."
+          fi
+      # A push made with GITHUB_TOKEN does not trigger other workflows, so re-run deploy explicitly.
+      - name: Trigger site deploy
+        if: steps.anno.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main
