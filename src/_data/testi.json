@@ -27,6 +27,10 @@
       "titolo": "Aura Libris: libreria antiquaria online di libri antichi e rari",
       "descrizione": "Aura Libris è una libreria antiquaria online specializzata nella selezione di opere a stampa comprese tra la seconda metà del XV secolo e la metà dell'Ottocento."
     },
+    "cataloghi": {
+      "titolo": "Cataloghi annuali: Aura Libris",
+      "descrizione": "I cataloghi annuali di Aura Libris in formato PDF, con i libri in vendita e quelli venduti nell'anno."
+    },
     "catalogo": {
       "titolo": "Catalogo: libri antichi e rari, Aura Libris",
       "descrizione": "Il nostro catalogo si concentra rigorosamente sul periodo compreso tra le origini della stampa a caratteri mobili e la metà del XIX secolo."
@@ -68,7 +72,17 @@
     "paginazione_etichetta": "Pagine del catalogo",
     "pagina_precedente": "Precedente",
     "pagina_successiva": "Successiva",
-    "pagina": "Pagina"
+    "pagina": "Pagina",
+    "scarica_pdf": "Scarica il catalogo (PDF)",
+    "storico": "Cataloghi degli anni passati"
+  },
+  "cataloghi": {
+    "titolo": "Cataloghi degli anni passati",
+    "introduzione": "Ogni anno raccogliamo in un catalogo da stampare i libri in vendita e quelli venduti nell'anno.",
+    "elenco_etichetta": "Cataloghi annuali in PDF",
+    "scarica": "Scarica il PDF",
+    "unita_peso": "KB",
+    "vuoto": "Il primo catalogo annuale sarà pubblicato a fine anno."
   },
   "condizioni": {
     "titolo": "Condizioni di vendita",

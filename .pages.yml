@@ -183,6 +183,16 @@ content:
               - name: descrizione
                 label: "Descrizione"
                 type: text
+          - name: cataloghi
+            label: "Cataloghi"
+            type: object
+            fields:
+              - name: titolo
+                label: "Titolo"
+                type: string
+              - name: descrizione
+                label: "Descrizione"
+                type: text
           - name: catalogo
             label: "Catalogo"
             type: object
@@ -288,6 +298,34 @@ content:
             type: string
           - name: pagina
             label: "Pagina"
+            type: string
+          - name: scarica_pdf
+            label: "Scarica pdf"
+            type: string
+          - name: storico
+            label: "Storico"
+            type: string
+      - name: cataloghi
+        label: "Cataloghi annuali"
+        type: object
+        fields:
+          - name: titolo
+            label: "Titolo"
+            type: string
+          - name: introduzione
+            label: "Introduzione"
+            type: text
+          - name: elenco_etichetta
+            label: "Elenco etichetta"
+            type: string
+          - name: scarica
+            label: "Scarica"
+            type: string
+          - name: unita_peso
+            label: "Unita peso"
+            type: string
+          - name: vuoto
+            label: "Vuoto"
             type: string
       - name: condizioni
         label: "Condizioni di vendita"

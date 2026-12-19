@@ -334,3 +334,11 @@ main > section#valutazioni, main > section#acquisto { --flow-pad: clamp(20px, 2v
 .posta__stato { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
 @media (prefers-reduced-motion: no-preference) { .posta[open] { animation: posta-in 0.18s ease-out; } }
 @keyframes posta-in { from { opacity: 0; transform: translateY(8px); } }
+
+/* Catalogue page: PDF links under the grid. Archive page: one ruled row per year. */
+.catalogo-pdf { margin-top: var(--s-7); }
+.storico { list-style: none; margin: 0; padding: 0; max-width: 46rem; border-top: 1px solid var(--line-strong); }
+.storico__riga { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); padding-block: var(--s-4); border-bottom: 1px solid var(--line-strong); }
+.storico__anno { font: var(--display-weight) var(--t-lead)/1.2 var(--font-display); letter-spacing: var(--display-tracking); font-variant-numeric: lining-nums; }
+.storico__peso { opacity: 0.7; }
+@media (max-width: 640px) { .storico__riga { flex-direction: column; align-items: stretch; gap: var(--s-3); } }

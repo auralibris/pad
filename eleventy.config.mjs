@@ -54,6 +54,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ 'src/assets': 'assets' });
   eleventyConfig.addPassthroughCopy({ 'src/css': 'css' });
   eleventyConfig.addPassthroughCopy({ 'src/js': 'js' });
+  // The annual catalogue PDFs (src/cataloghi/<year>.pdf), without the .gitkeep placeholder.
+  eleventyConfig.addPassthroughCopy({ 'src/cataloghi/*.pdf': 'cataloghi' });
   eleventyConfig.addPassthroughCopy({ 'src/img/sito/favicon.png': 'favicon.png' });
   eleventyConfig.addPassthroughCopy({ 'src/img/sito/logo-monogramma-chiaro-sm.png': 'img/logo-monogramma-chiaro-sm.png' });
   eleventyConfig.addPassthroughCopy({ 'src/img/sito/logo-monogramma-sm.png': 'img/logo-monogramma-sm.png' });
