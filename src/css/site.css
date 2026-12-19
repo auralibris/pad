@@ -84,8 +84,10 @@ a.hero-visual.frame { cursor: zoom-in; }
 
 /* The kit's placeholder guard flags any [bracketed] text. On this site brackets are real
    bibliographic notation in the client's copy ("[...]", "[124]") and the no-JS email
-   fallback, so the debug outline must never reach visitors. */
-[data-placeholder]:not(a, button, input, textarea, select, [tabindex]) { outline: none; }
+   fallback, so the debug outline must never reach visitors. Focusable ones (the footer
+   e-mail link) keep the site's normal keyboard focus ring. */
+[data-placeholder] { outline: none; }
+[data-placeholder]:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
 
 /* ==========================================================================
    Antiquarian restyle: square plates, one button system, chapter marks, drop caps.
