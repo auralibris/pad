@@ -23,7 +23,7 @@ permalink: "/cataloghi/"
       {%- for cat in cataloghi %}
       <li class="storico__riga">
         <span class="storico__anno">{{ cat.anno }}</span>
-        <a class="btn btn--secondary" href="{{ cat.url }}" download>{{ c.scarica }} <span class="storico__peso">({{ cat.kb | euro }} {{ c.unita_peso }})</span></a>
+        <a class="btn btn--secondary" href="{{ cat.url }}" download>{{ c.scarica }} <span class="storico__peso">({% if cat.mb %}{{ cat.mb }} {{ c.unita_peso_mb }}{% else %}{{ cat.kb }} {{ c.unita_peso }}{% endif %})</span></a>
       </li>
       {%- endfor %}
     </ul>

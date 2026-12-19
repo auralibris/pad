@@ -324,6 +324,9 @@ content:
           - name: unita_peso
             label: "Unita peso"
             type: string
+          - name: unita_peso_mb
+            label: "Unita peso mb"
+            type: string
           - name: vuoto
             label: "Vuoto"
             type: string

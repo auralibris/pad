@@ -10,7 +10,9 @@ export function elencaCataloghi(cartella) {
     .map((nome) => {
       const anno = Number(nome.slice(0, 4));
       const byte = fs.statSync(path.join(cartella, nome)).size;
-      return { anno, url: `/cataloghi/${anno}.pdf`, kb: Math.max(1, Math.round(byte / 1024)) };
+      const kb = Math.max(1, Math.round(byte / 1024));
+      const mb = kb >= 1024 ? (byte / (1024 * 1024)).toFixed(1).replace('.', ',') : null;
+      return { anno, url: `/cataloghi/${anno}.pdf`, kb, mb };
     })
     .sort((a, b) => b.anno - a.anno);
 }

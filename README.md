@@ -4,7 +4,7 @@ Sito statico della libreria antiquaria online Aura Libris. Costruito con [Eleven
 
 ## Avviare il sito in locale
 
-Servono Node.js 20 o più recente e npm.
+Servono Node.js 22.12 o più recente e npm.
 
 ```
 npm install
@@ -15,7 +15,7 @@ npm run build  # genera il sito finito nella cartella _site
 ## Struttura
 
 - `src/libri/*.md`: un file per ogni libro (solo dati: la pagina di ogni libro, `/catalogo/<nome-del-file>/`, è generata dal modello `libro.njk`).
-- `src/pagine/`: i modelli delle pagine (home, catalogo, condizioni, valutazioni, contatti, scheda libro). Ognuno genera una pagina con il suo indirizzo fisso.
+- `src/pagine/`: i modelli delle pagine (home, catalogo, cataloghi annuali, condizioni, valutazioni, contatti, scheda libro). Ognuno genera una pagina con il suo indirizzo fisso.
 - `src/_data/testi.json`: tutti i testi visibili (testi del cliente, scritte dell'interfaccia, titoli e descrizioni delle pagine, testi alternativi delle immagini).
 - `src/_data/foto.json`: le immagini delle pagine (non dei libri), indicate per nome. I testi alternativi sono in `testi.json`, sezione `alt`.
 - `src/_data/sito.json`: nome, telefono, partita IVA e le due metà dell'indirizzo email.
@@ -23,13 +23,13 @@ npm run build  # genera il sito finito nella cartella _site
 - `src/_includes/`: la struttura comune (testata, piè di pagina, scheda libro nel catalogo).
 - `src/assets/`: il kit grafico (non modificare). `src/css/site.css`: gli stili propri del sito. `src/js/`: i piccoli script (ricerca nel catalogo, galleria, email e telefono).
 - `_import/`: i testi e le immagini estratti dal vecchio sito Google. Resta solo in locale (è in `.gitignore`) e non entra nel sito.
-- `.pages.yml`: configurazione di Pages CMS, generata da `scripts/genera-pages-yml.mjs` a partire da `src/_data/testi.json` (se si aggiunge o si rinomina una chiave nei testi si rilancia `node scripts/genera-pages-yml.mjs`). Gli altri script in `scripts/` si sono usati una sola volta.
+- `.pages.yml`: configurazione di Pages CMS, generata da `scripts/genera-pages-yml.mjs` a partire da `src/_data/testi.json` (se si aggiunge o si rinomina una chiave nei testi si rilancia `node scripts/genera-pages-yml.mjs`). In `scripts/` si trovano anche `scripts/catalogo/` (che gira a ogni pubblicazione e nel workflow del catalogo annuale), `scripts/riduci-foto.mjs` (riduce le foto caricate su `main`) e gli altri script di importazione usati una sola volta.
 
 Le foto vengono ridimensionate e convertite (webp e jpeg, tre larghezze) automaticamente durante `npm run build`: si possono caricare i file originali.
 
 ## Indirizzi
 
-Il sito è solo in italiano. Le pagine hanno indirizzi fissi, scritti nel `permalink` di ciascun modello in `src/pagine/`: `/`, `/catalogo/`, `/condizioni-di-vendita/`, `/valutazioni-e-acquisto/`, `/contatti/`. Un libro sta in `/catalogo/<nome-del-file>/`, ad esempio `/catalogo/mattioli-opera-1674/`. Ogni pagina ha `lang="it"` e il collegamento `canonical`.
+Il sito è solo in italiano. Le pagine hanno indirizzi fissi, scritti nel `permalink` di ciascun modello in `src/pagine/`: `/`, `/catalogo/`, `/cataloghi/`, `/condizioni-di-vendita/`, `/valutazioni-e-acquisto/`, `/contatti/`, oltre al PDF corrente `/catalogo/catalogo.pdf`. Un libro sta in `/catalogo/<nome-del-file>/`, ad esempio `/catalogo/mattioli-opera-1674/`. Ogni pagina ha `lang="it"` e il collegamento `canonical`.
 
 ## Testi e immagini delle pagine
 
@@ -93,6 +93,23 @@ Cambiare `stato: disponibile` in `stato: venduto` e compilare `data_vendita` ("D
 ### Il catalogo
 
 Quattro libri per riga su computer, tre su tablet, due su telefono. Sopra l'elenco c'è un campo di ricerca che filtra i libri mentre si scrive (titolo, autore, note tipografiche, anno; senza distinguere maiuscole e accenti). Senza JavaScript il campo non compare e si vedono tutti i libri.
+
+## Catalogo PDF
+
+Il catalogo PDF corrente (`/catalogo/catalogo.pdf`, scaricabile dalla pagina Catalogo) raccoglie solo i libri in vendita (`stato: disponibile` e visibili sul sito), in ordine alfabetico per autore e titolo breve. Viene rigenerato da zero a ogni pubblicazione del sito e non viene committato nel repository. Se la generazione del PDF fallisce durante il deploy, la pubblicazione del sito si ferma (online resta la versione precedente): in quel caso va controllato il log nella scheda Actions su GitHub.
+
+In locale il PDF corrente si genera eseguendo prima `npm run build` e poi `npm run catalogo` (usando lo stesso `PATH_PREFIX` per entrambi i comandi, così link e immagini coincidono). I test automatici degli script si eseguono con `npm test`.
+
+Quando si segna un libro come venduto conviene compilare `data_vendita` (`AAAA-MM-GG`): stabilisce in quale catalogo annuale comparirà. Se manca, il sistema risale automaticamente al giorno in cui il libro è stato segnato come venduto nella storia git. Non cancellare mai un libro: per toglierlo dal sito basta nasconderlo (`pubblicato: false`, "Visibile sul sito" spento in Pages CMS), così resta conservato per lo storico dei cataloghi annuali.
+
+### Catalogo annuale e storico
+
+Il catalogo annuale raccoglie i libri in vendita e quelli venduti nell'anno, viene salvato in `src/cataloghi/<anno>.pdf` ed è pubblicato nella pagina `/cataloghi/`.
+
+- **Esecuzione automatica:** il workflow "Annual PDF catalogue" (`.github/workflows/catalogo-annuale.yml`) parte da solo la sera del 31 dicembre, committa il PDF dell'anno e rilancia la pubblicazione del sito.
+- **Avvio manuale:** su GitHub, in **Actions > Annual PDF catalogue > Run workflow**, si possono impostare `anno` (vuoto = anno corrente, o quello appena concluso se si lancia a gennaio) e `sovrascrivi` (per sostituire un PDF già presente per quell'anno). Se si genera un anno passato, la sezione "In vendita" mostra comunque i libri disponibili oggi.
+- **Se l'esecuzione del 31 dicembre fallisce:** basta rilanciare manualmente il workflow "Annual PDF catalogue" da Actions indicando quell'anno in `anno` (a gennaio si può anche lasciare il campo vuoto).
+- **Togliere un PDF di prova:** su GitHub aprire il file `src/cataloghi/<anno>.pdf` ed eliminarlo; il sito si ripubblica da solo senza quel file.
 
 ## Pubblicare su GitHub Pages
 

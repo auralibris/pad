@@ -7,6 +7,9 @@ import { parseArgs } from 'node:util';
 import puppeteer from 'puppeteer';
 import { aggiungiBianche } from './bianche.mjs';
 
+const ATTESA_RISORSE_MS = 60_000;
+const FONT_RICHIESTI = ['16px "Instrument Serif"', '16px "Instrument Sans"'];
+
 const MIME = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -113,24 +116,66 @@ async function main() {
 
     browser = await puppeteer.launch({ args: ['--no-sandbox', '--disable-setuid-sandbox'] });
     const page = await browser.newPage();
+
+    const risorseFallite = [];
+    page.on('response', (res) => {
+      const reqUrl = res.url();
+      if (reqUrl.startsWith('data:')) return;
+      if (res.status() >= 400) {
+        risorseFallite.push(`HTTP ${res.status()} ${reqUrl}`);
+      }
+    });
+    page.on('requestfailed', (req) => {
+      const reqUrl = req.url();
+      if (reqUrl.startsWith('data:')) return;
+      const motivo = req.failure()?.errorText || 'request failed';
+      risorseFallite.push(`${motivo} ${reqUrl}`);
+    });
+
     const risposta = await page.goto(url, { waitUntil: 'networkidle0' });
     if (!risposta || !risposta.ok()) {
-      throw new Error(`HTTP ${risposta ? risposta.status() : 'nessuna risposta'} per ${url}`);
+      const dettagli = risorseFallite.length ? `\n${risorseFallite.join('\n')}` : '';
+      throw new Error(`HTTP ${risposta ? risposta.status() : 'nessuna risposta'} per ${url}${dettagli}`);
     }
 
-    // Wait for Google Fonts and all images before printing to PDF.
-    await page.evaluate(async () => {
-      await document.fonts.ready;
-      await Promise.all(
-        Array.from(document.images, (img) => {
-          if (img.complete) return img.decode?.().catch(() => {});
-          return new Promise((resolve) => {
-            img.addEventListener('load', () => resolve(img.decode?.().catch(() => {})), { once: true });
-            img.addEventListener('error', () => resolve(), { once: true });
-          });
+    // Wait for Google Fonts and all images before printing to PDF (bounded by a 60s timeout).
+    let timer;
+    try {
+      await Promise.race([
+        page.evaluate(async () => {
+          await document.fonts.ready;
+          await Promise.all(
+            Array.from(document.images, (img) => {
+              if (img.complete) return img.decode?.().catch(() => {});
+              return new Promise((resolve) => {
+                img.addEventListener('load', () => resolve(img.decode?.().catch(() => {})), { once: true });
+                img.addEventListener('error', () => resolve(), { once: true });
+              });
+            }),
+          );
         }),
-      );
-    });
+        new Promise((_, reject) => {
+          timer = setTimeout(
+            () => reject(new Error(`Timeout (${ATTESA_RISORSE_MS / 1000}s) waiting for fonts and images to load.`)),
+            ATTESA_RISORSE_MS,
+          );
+        }),
+      ]);
+    } finally {
+      clearTimeout(timer);
+    }
+
+    if (risorseFallite.length > 0) {
+      throw new Error(`Failed to load required resources:\n${risorseFallite.join('\n')}`);
+    }
+
+    const fontMancanti = await page.evaluate(
+      (richiesti) => richiesti.filter((font) => !document.fonts.check(font)),
+      FONT_RICHIESTI,
+    );
+    if (fontMancanti.length > 0) {
+      throw new Error(`Required fonts did not load: ${fontMancanti.join(', ')}`);
+    }
 
     const pdfGrezzo = await page.pdf({
       format: 'A4',

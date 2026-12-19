@@ -82,6 +82,7 @@
     "elenco_etichetta": "Cataloghi annuali in PDF",
     "scarica": "Scarica il PDF",
     "unita_peso": "KB",
+    "unita_peso_mb": "MB",
     "vuoto": "Il primo catalogo annuale sarà pubblicato a fine anno."
   },
   "condizioni": {

@@ -2,12 +2,12 @@ name: Annual PDF catalogue
 
 on:
   schedule:
-    # 21:00 UTC on December 31 is 22:00 Europe/Rome (CET).
-    - cron: '0 21 31 12 *'
+    # 19:23 UTC on December 31 is 20:23 Europe/Rome (CET).
+    - cron: '23 19 31 12 *'
   workflow_dispatch:
     inputs:
       anno:
-        description: 'Anno del catalogo (AAAA; vuoto = anno corrente)'
+        description: 'Anno del catalogo (AAAA; vuoto = anno corrente, o anno precedente a gennaio)'
         required: false
         type: string
         default: ''
@@ -28,6 +28,7 @@ concurrency:
 jobs:
   catalogo-annuale:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       # Full history is required so sold books without data_vendita can fall back to git history.
       - uses: actions/checkout@v7
@@ -37,12 +38,16 @@ jobs:
       - name: Resolve catalogue year
         id: anno
         env:
+          EVENT_NAME: ${{ github.event_name }}
           INPUT_ANNO: ${{ inputs.anno }}
           INPUT_SOVRASCRIVI: ${{ inputs.sovrascrivi }}
         run: |
           CURRENT_YEAR="$(TZ=Europe/Rome date +%Y)"
+          CURRENT_MONTH="$(TZ=Europe/Rome date +%m)"
           if [ -n "$INPUT_ANNO" ]; then
             ANNO="$INPUT_ANNO"
+          elif [ "$CURRENT_MONTH" = "01" ]; then
+            ANNO="$(( 10#$CURRENT_YEAR - 1 ))"
           else
             ANNO="$CURRENT_YEAR"
           fi
@@ -51,12 +56,16 @@ jobs:
             exit 1
           fi
           PDF_PATH="src/cataloghi/${ANNO}.pdf"
-          if [ -f "$PDF_PATH" ] && [ "$INPUT_SOVRASCRIVI" != "true" ]; then
-            echo "::notice::${PDF_PATH} already exists and sovrascrivi is false; skipping."
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-            exit 0
+          if [ -f "$PDF_PATH" ]; then
+            if [ "$EVENT_NAME" = "schedule" ]; then
+              echo "::warning::${PDF_PATH} already exists; replacing it with the year-end snapshot."
+            elif [ "$INPUT_SOVRASCRIVI" != "true" ]; then
+              echo "::warning::${PDF_PATH} already exists and sovrascrivi is false; skipping."
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
           fi
-          if (( 10#$ANNO < 10#$CURRENT_YEAR )); then
+          if [ "$EVENT_NAME" != "schedule" ] && (( 10#$ANNO < 10#$CURRENT_YEAR )); then
             echo "::warning::Generating the ${ANNO} catalogue manually: the 'In vendita' section reflects today's available books."
           fi
           echo "skip=false" >> "$GITHUB_OUTPUT"
@@ -85,6 +94,7 @@ jobs:
         if: steps.anno.outputs.skip != 'true'
         run: node scripts/catalogo/genera-pdf.mjs --pagina cataloghi/stampa/ --uscita "src/cataloghi/${CATALOGO_ANNO}.pdf"
       - name: Commit and push the annual catalogue
+        id: commit
         if: steps.anno.outputs.skip != 'true'
         run: |
           PDF_PATH="src/cataloghi/${CATALOGO_ANNO}.pdf"
@@ -93,13 +103,30 @@ jobs:
           git add -- "$PDF_PATH"
           if ! git diff --cached --quiet -- "$PDF_PATH"; then
             git commit -m "Add the ${CATALOGO_ANNO} catalogue [skip ci]"
-            git push origin HEAD:main
+            pushed=false
+            for attempt in 1 2 3; do
+              if git pull --rebase origin main && git push origin HEAD:main; then
+                pushed=true
+                break
+              fi
+              git rebase --abort 2>/dev/null || true
+              echo "::warning::Push attempt ${attempt}/3 failed."
+              if [ "$attempt" -lt 3 ]; then
+                sleep 5
+              fi
+            done
+            if [ "$pushed" != "true" ]; then
+              echo "::error::Failed to push ${PDF_PATH} after 3 attempts."
+              exit 1
+            fi
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
           else
             echo "::notice::${PDF_PATH} is unchanged; skipping commit and push."
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
           fi
       # A push made with GITHUB_TOKEN does not trigger other workflows, so re-run deploy explicitly.
       - name: Trigger site deploy
-        if: steps.anno.outputs.skip != 'true'
+        if: steps.anno.outputs.skip != 'true' && steps.commit.outputs.pushed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run deploy.yml --ref main
