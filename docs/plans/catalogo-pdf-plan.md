@@ -33,7 +33,7 @@
 - Rilancio del catalogo annuale per un anno già archiviato: non sovrascrive, salvo `sovrascrivi: true` (Compito 7).
 - Libro segnato venduto il 1° gennaio alle 00:30 ora italiana (31 dicembre 23:30 UTC nel commit): conta per l'anno nuovo (test nel Compito 2).
 
-## Compito 1: selezione e ordinamento dei libri
+## Task 1: selezione e ordinamento dei libri
 
 **File:**
 - Crea: `scripts/catalogo/selezione.mjs`, `scripts/catalogo/selezione.test.mjs`
@@ -96,7 +96,7 @@ test('bianchePerMultiploDi4', () => {
 - [ ] Eseguire `npm test`: tutti i test passano.
 - [ ] Commit: `Add book selection and ordering for the PDF catalogue`.
 
-## Compito 2: dati, Pages CMS e collezioni
+## Task 2: dati, Pages CMS e collezioni
 
 **File:**
 - Modifica: `scripts/genera-pages-yml.mjs`, `.pages.yml` (rigenerato), `eleventy.config.mjs`, `README.md`
@@ -116,7 +116,7 @@ test('bianchePerMultiploDi4', () => {
 - [ ] Verifica: `npm run build` senza errori; `CATALOGO_ANNO=2026 npm run build` mostra gli avvisi attesi per i venduti senza data.
 - [ ] Commit: `Add sale date and archive-aware collections for the catalogue`.
 
-## Compito 3: pagine di stampa
+## Task 3: pagine di stampa
 
 **File:**
 - Crea: `src/_includes/layouts/stampa.njk`, `src/_includes/partials/stampa-copertina.njk`, `src/_includes/partials/stampa-scheda.njk`, `src/_includes/partials/stampa-chiusura.njk`, `src/pagine/catalogo-stampa.njk`, `src/pagine/cataloghi-stampa.njk`, `src/css/stampa.css`
@@ -135,7 +135,7 @@ test('bianchePerMultiploDi4', () => {
 - [ ] Verifica: `npm start`, aprire `/catalogo/stampa/` in Chrome e controllare l'anteprima di stampa (A4, copertina sola in prima pagina, schede non spezzate, chiusura in fondo); con `CATALOGO_ANNO=2026` controllare `/cataloghi/stampa/`; spostando temporaneamente tutti i libri a `venduto` (senza committare) controllare la frase `nessun_libro`.
 - [ ] Commit: `Add print pages for the PDF catalogue`.
 
-## Compito 4: generazione del PDF
+## Task 4: generazione del PDF
 
 **File:**
 - Crea: `scripts/catalogo/genera-pdf.mjs`, `scripts/catalogo/bianche.mjs`, `scripts/catalogo/bianche.test.mjs`
@@ -152,7 +152,7 @@ test('bianchePerMultiploDi4', () => {
 - [ ] Verifica: `npm run build`, poi `npm run catalogo`; aprire `_site/catalogo/catalogo.pdf` e controllare numero di pagine multiplo di 4, foto e caratteri del sito, QR leggibile, email visibile. Ripetere con `PATH_PREFIX=/pad/` sia per la build sia per lo script.
 - [ ] Commit: `Generate the PDF catalogue with headless Chrome`.
 
-## Compito 5: link nel catalogo e pagina storico
+## Task 5: link nel catalogo e pagina storico
 
 **File:**
 - Crea: `scripts/catalogo/storico.mjs`, `scripts/catalogo/storico.test.mjs`, `src/_data/cataloghi.js`, `src/pagine/cataloghi.njk`, `src/cataloghi/.gitkeep`
@@ -169,7 +169,7 @@ test('bianchePerMultiploDi4', () => {
 - [ ] Verifica in Chrome con `npm start`: link presenti nel catalogo, pagina storico vuota corretta; copiando un PDF di prova in `src/cataloghi/2025.pdf` (da non committare) la pagina lo elenca e il link lo scarica.
 - [ ] Commit: `Add catalogue download link and archive page`.
 
-## Compito 6: PDF corrente nel deploy
+## Task 6: PDF corrente nel deploy
 
 **File:**
 - Modifica: `.github/workflows/deploy.yml`
@@ -178,7 +178,7 @@ test('bianchePerMultiploDi4', () => {
 - [ ] Verifica: `npm ci && npm run build && npm run catalogo` da zero in locale passa; rileggere il diff del workflow (YAML valido, ordine dei passi). La verifica su GitHub avviene dopo il merge su `main`, che fa l'utente.
 - [ ] Commit: `Build the PDF catalogue on every deploy`.
 
-## Compito 7: catalogo annuale
+## Task 7: catalogo annuale
 
 **File:**
 - Crea: `.github/workflows/catalogo-annuale.yml`
