@@ -24,7 +24,7 @@ content:
     format: yaml-frontmatter
     filename: "{primary}.md"
     view:
-      fields: [autore, titolo_breve, anno, stato, pubblicato]
+      fields: [autore, titolo_breve, anno, stato, data_vendita, pubblicato]
       primary: autore
       sort: [ordine]
       default:
@@ -81,9 +81,13 @@ content:
           values:
             - { value: disponibile, label: Disponibile }
             - { value: venduto, label: Venduto }
+      - name: data_vendita
+        label: Data di vendita
+        description: "Da compilare quando segni il libro come venduto: decide in quale catalogo annuale compare."
+        type: date
       - name: pubblicato
-        label: Pubblicato
-        description: Disattivalo per nascondere il libro dal sito senza cancellarlo.
+        label: Visibile sul sito
+        description: "Spegnilo per nascondere il libro dal sito. Non cancellare mai un libro: nascosto resta nei cataloghi annuali."
         type: boolean
         default: true
       - name: ordine

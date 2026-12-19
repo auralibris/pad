@@ -6,6 +6,9 @@ import path from 'node:path';
 import { HtmlBasePlugin } from '@11ty/eleventy';
 import Image from '@11ty/eleventy-img';
 import MarkdownIt from 'markdown-it';
+import stampaData from './src/_data/stampa.js';
+import { inVendita, vendutiNellAnno, vendutiSenzaData, ordineAlfabetico } from './scripts/catalogo/selezione.mjs';
+import { dataCambioStato } from './scripts/catalogo/data-git.mjs';
 
 // URL prefix. Served from the root of a domain (custom domain, local) it is "/".
 // On GitHub Pages without a custom domain the site lives under "/<repository>/":
@@ -67,6 +70,27 @@ export default function (eleventyConfig) {
       .filter((b) => b.data.pubblicato !== false)
       .sort((a, b) => (Number(b.data.ordine) || 0) - (Number(a.data.ordine) || 0))
   );
+
+  // Alphabetical collections for the printable PDF catalogue (both start from all books, including hidden ones).
+  eleventyConfig.addCollection('libriInVendita', (api) =>
+    ordineAlfabetico(inVendita(api.getFilteredByGlob('src/libri/*.md')))
+  );
+  eleventyConfig.addCollection('vendutiAnno', (api) => {
+    const { anno } = stampaData();
+    if (anno === null) return [];
+    const tutti = api.getFilteredByGlob('src/libri/*.md');
+    const cache = new Map();
+    const riserva = (libro) => {
+      if (!cache.has(libro.inputPath)) {
+        cache.set(libro.inputPath, dataCambioStato(libro.inputPath));
+      }
+      return cache.get(libro.inputPath);
+    };
+    for (const libro of vendutiSenzaData(tutti, riserva)) {
+      console.log(`::warning::Libro venduto senza data di vendita: ${libro.inputPath}`);
+    }
+    return ordineAlfabetico(vendutiNellAnno(tutti, anno, riserva));
+  });
 
   // Markdown to HTML (the book descriptions).
   const md = new MarkdownIt({ html: true });

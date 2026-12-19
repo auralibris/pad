@@ -69,6 +69,8 @@ descrizione: |-
 - `ordine`: i numeri più alti compaiono per primi nel catalogo.
 - `descrizione`: la descrizione del libro (paragrafi separati da una riga vuota; si può usare la formattazione Markdown).
 - `autore`, `titolo_breve`, `titolo` e `note_tipografiche` sono dati bibliografici. Nel catalogo ogni libro mostra l'autore, sotto il titolo breve e sotto ancora le note tipografiche (luogo di stampa e anno). `prezzo` (in euro, solo il numero) compare nella scheda del libro tra le foto e i pulsanti; se manca o il libro è venduto non compare.
+- `data_vendita`: data di vendita nel formato `AAAA-MM-GG` (da compilare quando il libro viene segnato come venduto; se manca vale il giorno in cui lo stato è passato a `venduto`).
+- Per togliere un libro dal sito usare `pubblicato: false` ("Visibile sul sito" spento) invece di cancellare il file: nascosto resta disponibile per i cataloghi annuali.
 - Il libro compare automaticamente nel catalogo e ha la sua pagina.
 
 ### Con Pages CMS (consigliato, da browser)
@@ -76,7 +78,7 @@ descrizione: |-
 1. Aprire [app.pagescms.org](https://app.pagescms.org), accedere con l'account GitHub che ha accesso al repository e, la prima volta, installare l'app Pages CMS sull'organizzazione `auralibris` (solo sul repository `pad`).
 2. Scegliere il repository e la collezione "Libri". Pages CMS salva sul ramo predefinito del repository: deve essere `main`, altrimenti le modifiche non vengono pubblicate.
 3. "Add an entry" per un nuovo libro: compilare i campi (compresa la descrizione), trascinare le foto, salvare. "Salva" crea un commit e il sito si aggiorna da solo in uno o due minuti.
-4. Per modificare o togliere un libro: aprirlo, cambiare i campi oppure disattivare "Pubblicato" (il libro sparisce dal sito ma resta salvato), oppure eliminarlo.
+4. Per modificare o nascondere un libro: aprirlo, cambiare i campi oppure spegnere "Visibile sul sito" (`pubblicato: false`). Non cancellare mai un libro: nascosto sparisce dal sito ma resta salvato per i cataloghi annuali.
 
 ### Con l'editor web di GitHub
 
@@ -86,7 +88,7 @@ descrizione: |-
 
 ### Segnare un libro come venduto
 
-Cambiare `stato: disponibile` in `stato: venduto`. Il libro resta visibile con la scritta "Venduto". Per toglierlo dal sito: `pubblicato: false` (il libro resta salvato e si può rimettere in vendita), oppure si elimina il libro da Pages CMS ("Delete" nella scheda del libro). Dopo l'eliminazione le sue foto restano nella cartella delle immagini, inutilizzate: si possono togliere dalla sezione Media di Pages CMS (cartella "Foto dei libri") oppure cancellando la cartella `src/img/libri/<nome-libro>/` su GitHub.
+Cambiare `stato: disponibile` in `stato: venduto` e compilare `data_vendita` ("Data di vendita" in Pages CMS, formato `AAAA-MM-GG`): decide in quale catalogo annuale compare il libro (se manca, vale automaticamente il giorno in cui il libro è stato segnato come venduto). Il libro resta visibile sul sito con la scritta "Venduto". Per toglierlo dal sito, spegnere "Visibile sul sito" (`pubblicato: false`) invece di cancellarlo: un libro nascosto non compare più sul sito, ma resta salvato, si può rimettere in vendita e continua a entrare nei cataloghi annuali.
 
 ### Il catalogo
 
