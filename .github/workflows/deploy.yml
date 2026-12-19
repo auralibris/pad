@@ -50,7 +50,10 @@ jobs:
           else
             export PATH_PREFIX="/pad/"
           fi
+          echo "PATH_PREFIX=$PATH_PREFIX" >> "$GITHUB_ENV"
           npm run build
+      - name: Build the PDF catalogue
+        run: npm run catalogo
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
