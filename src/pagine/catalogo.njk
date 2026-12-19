@@ -20,5 +20,9 @@ cerca: true
         lazy covers (js/cerca.js is a module and runs too late for that). js/cerca.js then takes over. -#}
     <script>(() => { const g = document.currentScript.previousElementSibling, n = Number(g.dataset.perPagina) || 24, t = g.querySelectorAll('.tile'); const p = Math.max(1, parseInt(new URLSearchParams(location.search).get('pagina'), 10) || 1); const s = Math.min((p - 1) * n, Math.max(0, Math.ceil(t.length / n) - 1) * n); t.forEach((el, i) => { el.hidden = i < s || i >= s + n; }); })();</script>
     <nav class="pagine" data-pagine hidden aria-label="{{ testi.catalogo.paginazione_etichetta }}" data-precedente="{{ testi.catalogo.pagina_precedente }}" data-successiva="{{ testi.catalogo.pagina_successiva }}" data-pagina="{{ testi.catalogo.pagina }}"></nav>
+    <div class="btn-row catalogo-pdf">
+      <a class="btn btn--primary" href="/catalogo/catalogo.pdf" download>{{ testi.catalogo.scarica_pdf }}</a>
+      <a class="btn btn--secondary" href="/cataloghi/">{{ testi.catalogo.storico }}</a>
+    </div>
   </div></div>
 </section>

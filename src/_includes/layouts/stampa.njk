@@ -1,0 +1,57 @@
+<!doctype html>
+{#- Shell of the printable PDF catalogue pages (/catalogo/stampa/ and /cataloghi/stampa/). They are only meant to be turned
+    into an A4 PDF by headless Chrome (scripts/catalogo), never linked from the site: no navigation, footer or motion scripts,
+    only js/email.js (it assembles the address that the PDF prints in full). Palette and fonts are the site's own. -#}
+{%- if annuale %}
+  {%- set titolo_catalogo = testi.stampa.titolo_annuale | replace('{anno}', stampa.anno) %}
+{%- else %}
+  {%- set titolo_catalogo = testi.stampa.titolo %}
+{%- endif %}
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ titolo_catalogo }}: {{ sito.nome }}</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wdth,wght@75..100,400..600&display=block" rel="stylesheet">
+<style>
+:root {
+  --p-bg: #f3eee4; --p-surface: #e7e2d8; --p-ink: #1c1814; --p-muted: #65605a; --p-accent: #8c2b1f;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-text: "Instrument Sans", system-ui, sans-serif;
+}
+</style>
+<link rel="stylesheet" href="{{ '/css/stampa.css' | ver }}">
+</head>
+<body class="stampa">
+{%- set sezioni = [{ titolo: '', libri: collections.libriInVendita, inizio: 0, vuoto: testi.stampa.nessun_libro }] %}
+{%- if annuale %}
+  {%- set sezioni = [
+    { titolo: testi.stampa.sezione_in_vendita, libri: collections.libriInVendita, inizio: 0, vuoto: testi.stampa.nessun_libro },
+    { titolo: testi.stampa.sezione_venduti | replace('{anno}', stampa.anno), libri: collections.vendutiAnno, inizio: collections.libriInVendita.length, vuoto: testi.stampa.nessun_venduto }
+  ] %}
+{%- endif %}
+{% include "partials/stampa-copertina.njk" %}
+<main>
+{%- asyncEach sezione in sezioni %}
+<section class="sezione">
+  {%- if sezione.titolo %}
+  <h2 class="sezione__titolo">{{ sezione.titolo }}</h2>
+  {%- endif %}
+  {%- if not sezione.libri.length %}
+  <p class="sezione__vuoto">{{ sezione.vuoto }}</p>
+  {%- endif %}
+  {%- asyncEach libro in sezione.libri %}
+  {%- set n = sezione.inizio + loop.index %}
+  {% include "partials/stampa-scheda.njk" %}
+  {%- endeach %}
+</section>
+{%- endeach %}
+</main>
+{% include "partials/stampa-chiusura.njk" %}
+<script type="module" src="{{ '/js/email.js' | ver }}"></script>
+</body>
+</html>

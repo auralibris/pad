@@ -1,0 +1,34 @@
+---
+layout: layouts/base.njk
+pagina: cataloghi
+permalink: "/cataloghi/"
+---
+{#- Archive of the annual PDF catalogues (src/cataloghi/<year>.pdf, listed by src/_data/cataloghi.js). -#}
+{%- set c = testi.cataloghi %}
+<section class="hero hero--libro hero--fluido hero--testo" data-enter aria-labelledby="hero-h">
+  <div class="wrap">
+    <div class="hero-text">
+      <div class="hero-copy">
+        <h1 id="hero-h">{{ c.titolo }}</h1>
+        <p class="t-lead testo-largo">{{ c.introduzione }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="elenco" style="--hm: 1" aria-label="{{ c.elenco_etichetta }}">
+  <div class="wrap">
+    {%- if cataloghi.length %}
+    <ul class="storico">
+      {%- for cat in cataloghi %}
+      <li class="storico__riga">
+        <span class="storico__anno">{{ cat.anno }}</span>
+        <a class="btn btn--secondary" href="{{ cat.url }}" download>{{ c.scarica }} <span class="storico__peso">({% if cat.mb %}{{ cat.mb }} {{ c.unita_peso_mb }}{% else %}{{ cat.kb }} {{ c.unita_peso }}{% endif %})</span></a>
+      </li>
+      {%- endfor %}
+    </ul>
+    {%- else %}
+    <p class="t-lead testo-largo">{{ c.vuoto }}</p>
+    {%- endif %}
+  </div>
+</section>

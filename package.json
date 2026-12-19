@@ -6,11 +6,16 @@
   "scripts": {
     "start": "eleventy --serve",
     "build": "eleventy",
+    "test": "node --test scripts/",
+    "catalogo": "node scripts/catalogo/genera-pdf.mjs --pagina catalogo/stampa/ --uscita _site/catalogo/catalogo.pdf",
     "riduci-foto": "node scripts/riduci-foto.mjs"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.0.0",
     "@11ty/eleventy-img": "^6.0.0",
+    "pdf-lib": "^1.17.1",
+    "puppeteer": "^26.3.0",
+    "qrcode": "^1.5.4",
     "sharp": "^0.34.0"
   }
 }

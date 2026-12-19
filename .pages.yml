@@ -24,7 +24,7 @@ content:
     format: yaml-frontmatter
     filename: "{primary}.md"
     view:
-      fields: [autore, titolo_breve, anno, stato, pubblicato]
+      fields: [autore, titolo_breve, anno, stato, data_vendita, pubblicato]
       primary: autore
       sort: [ordine]
       default:
@@ -81,9 +81,13 @@ content:
           values:
             - { value: disponibile, label: Disponibile }
             - { value: venduto, label: Venduto }
+      - name: data_vendita
+        label: Data di vendita
+        description: "Da compilare quando segni il libro come venduto: decide in quale catalogo annuale compare."
+        type: date
       - name: pubblicato
-        label: Pubblicato
-        description: Disattivalo per nascondere il libro dal sito senza cancellarlo.
+        label: Visibile sul sito
+        description: "Spegnilo per nascondere il libro dal sito. Non cancellare mai un libro: nascosto resta nei cataloghi annuali."
         type: boolean
         default: true
       - name: ordine
@@ -171,6 +175,16 @@ content:
         fields:
           - name: home
             label: "Home"
+            type: object
+            fields:
+              - name: titolo
+                label: "Titolo"
+                type: string
+              - name: descrizione
+                label: "Descrizione"
+                type: text
+          - name: cataloghi
+            label: "Cataloghi"
             type: object
             fields:
               - name: titolo
@@ -284,6 +298,37 @@ content:
             type: string
           - name: pagina
             label: "Pagina"
+            type: string
+          - name: scarica_pdf
+            label: "Scarica pdf"
+            type: string
+          - name: storico
+            label: "Storico"
+            type: string
+      - name: cataloghi
+        label: "Cataloghi annuali"
+        type: object
+        fields:
+          - name: titolo
+            label: "Titolo"
+            type: string
+          - name: introduzione
+            label: "Introduzione"
+            type: text
+          - name: elenco_etichetta
+            label: "Elenco etichetta"
+            type: string
+          - name: scarica
+            label: "Scarica"
+            type: string
+          - name: unita_peso
+            label: "Unità di misura (KB)"
+            type: string
+          - name: unita_peso_mb
+            label: "Unità di misura (MB)"
+            type: string
+          - name: vuoto
+            label: "Vuoto"
             type: string
       - name: condizioni
         label: "Condizioni di vendita"
@@ -443,6 +488,43 @@ content:
             type: text
           - name: pulsante
             label: "Pulsante"
+            type: string
+      - name: stampa
+        label: "Catalogo PDF"
+        type: object
+        fields:
+          - name: titolo
+            label: "Titolo"
+            type: string
+          - name: titolo_annuale
+            label: "Titolo annuale"
+            type: string
+          - name: aggiornato_al
+            label: "Aggiornato al"
+            type: string
+          - name: sezione_in_vendita
+            label: "Sezione in vendita"
+            type: string
+          - name: sezione_venduti
+            label: "Sezione venduti"
+            type: string
+          - name: venduto
+            label: "Venduto"
+            type: string
+          - name: nessun_libro
+            label: "Nessun libro"
+            type: string
+          - name: nessun_venduto
+            label: "Nessun venduto"
+            type: string
+          - name: condizioni_titolo
+            label: "Condizioni titolo"
+            type: string
+          - name: condizioni_rimando
+            label: "Condizioni rimando"
+            type: string
+          - name: qr_alt
+            label: "Testo alternativo del QR code"
             type: string
 
   - name: foto_sito

@@ -1,0 +1,316 @@
+/* Printable PDF catalogue (A4). Used only by layouts/stampa.njk; headless Chrome prints it with preferCSSPageSize.
+   Palette and fonts are the site's: paper, ink, rubric red, Instrument Serif / Sans. The page stays white (it is printed);
+   the cream and the rubric red appear as accents. Nothing moves and nothing depends on the screen. */
+
+/* Page numbers sit on the scheda pages only. The cover and the closing page are named pages with an empty margin box;
+   the blank pages are inserted after rendering (scripts/catalogo/bianche.mjs), so they never get a number. The number
+   is the position in the PDF (the cover is 1). */
+@page {
+  size: A4;
+  margin: 18mm 16mm 20mm;
+  @bottom-center {
+    content: counter(page);
+    font-family: "Instrument Sans", system-ui, sans-serif;
+    font-size: 8pt;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: #1c1814;
+    vertical-align: top;
+    padding-top: 6mm;
+  }
+}
+@page :first { margin: 0; @bottom-center { content: none; } }
+@page copertina { margin: 0; @bottom-center { content: none; } }
+@page chiusura { margin: 18mm 16mm 20mm; @bottom-center { content: none; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+body.stampa {
+  margin: 0;
+  background: #fff;
+  color: var(--p-ink);
+  font-family: var(--font-text);
+  font-size: 9.5pt;
+  line-height: 1.45;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, p, ul, figure { margin: 0; padding: 0; }
+ul { list-style: none; }
+picture { display: block; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+
+/* ---------- Cover: one full-bleed page (the first page has no margin) ---------- */
+
+.copertina {
+  width: 210mm;
+  height: 296mm; /* a hair under 297mm so the cover never spills onto a second page */
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  page: copertina;
+  break-after: page;
+}
+
+.copertina__testa {
+  padding: 24mm 20mm 0;
+  text-align: center;
+}
+
+.copertina__logo { width: 50mm; margin: 0 auto 14mm; }
+.copertina__logo img { width: 100%; height: auto; }
+
+.copertina__titolo {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 66pt;
+  line-height: 1;
+  letter-spacing: -0.016em;
+}
+
+.copertina__titolo::after {
+  content: "";
+  display: block;
+  width: 16mm;
+  height: 0.9mm;
+  margin: 9mm auto 7mm;
+  background: var(--p-accent);
+}
+
+.copertina__data {
+  font-size: 8.5pt;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--p-muted);
+}
+
+.copertina__foto {
+  min-height: 0;
+  margin-top: 16mm;
+  position: relative;
+}
+
+.copertina__foto picture,
+.copertina__foto img { width: 100%; height: 100%; }
+.copertina__foto img { object-fit: cover; }
+
+/* ---------- Sections and book cards ---------- */
+
+.sezione { break-before: page; }
+
+.sezione__titolo {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 34pt;
+  line-height: 1.05;
+  letter-spacing: -0.012em;
+  padding-bottom: 5mm;
+  margin-bottom: 4mm;
+  border-bottom: 0.9mm solid var(--p-accent);
+  break-after: avoid;
+}
+
+.sezione__vuoto {
+  margin-top: 40mm;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 22pt;
+  line-height: 1.25;
+  color: var(--p-muted);
+}
+
+.scheda {
+  display: grid;
+  grid-template-columns: 38mm minmax(0, 1fr);
+  grid-template-areas: "foto testa" "descrizione descrizione" "piede piede";
+  column-gap: 8mm;
+  row-gap: 4mm;
+  align-items: start;
+  padding: 7mm 0;
+  border-bottom: 0.2mm solid rgba(28, 24, 20, 0.22);
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.sezione > .scheda:last-child { border-bottom: 0; }
+.sezione__titolo + .scheda { padding-top: 6mm; }
+
+.scheda__foto {
+  grid-area: foto;
+  background: var(--p-bg);
+  outline: 0.2mm solid rgba(28, 24, 20, 0.16);
+  outline-offset: -0.2mm;
+}
+.scheda__foto img { width: 100%; height: auto; max-height: 56mm; object-fit: contain; object-position: top center; }
+
+.scheda__testa { grid-area: testa; }
+.scheda__piede { grid-area: piede; }
+
+.scheda__riga {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 2.2mm;
+}
+
+.scheda__n {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 19pt;
+  line-height: 1;
+  color: var(--p-accent);
+}
+
+.scheda__anno {
+  font-size: 8pt;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--p-muted);
+}
+
+.scheda__autore {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 17pt;
+  line-height: 1.12;
+  letter-spacing: -0.008em;
+  break-after: avoid;
+}
+
+.scheda__titolo {
+  margin-top: 1.6mm;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 10.5pt;
+  line-height: 1.28;
+}
+
+.scheda__tipografia {
+  margin-top: 1.8mm;
+  font-size: 8.3pt;
+  line-height: 1.4;
+  color: var(--p-muted);
+}
+
+.scheda__descrizione {
+  grid-area: descrizione;
+  column-count: 2;
+  column-gap: 8mm;
+  text-align: left;
+  font-size: 8.8pt;
+  line-height: 1.5;
+  orphans: 3;
+  widows: 3;
+}
+.scheda__descrizione p + p { margin-top: 1.8mm; }
+
+.scheda__prezzo {
+  font-size: 10pt;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.scheda__prezzo--venduto {
+  font-size: 8.3pt;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--p-accent);
+}
+
+/* ---------- Closing page ---------- */
+
+.chiusura {
+  page: chiusura;
+  break-before: page;
+  break-inside: avoid;
+}
+
+.chiusura__titolo {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 34pt;
+  line-height: 1.05;
+  letter-spacing: -0.012em;
+  padding-bottom: 5mm;
+  margin-bottom: 8mm;
+  border-bottom: 0.9mm solid var(--p-accent);
+}
+
+.chiusura__colonne {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12mm;
+}
+
+.chiusura h3 {
+  margin-bottom: 2.6mm;
+  font-size: 8pt;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--p-accent);
+}
+
+.chiusura__colonne p {
+  font-size: 9pt;
+  line-height: 1.55;
+}
+.chiusura__colonne p + p { margin-top: 2.6mm; }
+
+.chiusura__rimando { color: var(--p-muted); }
+
+.chiusura__contatti {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12mm;
+  align-items: end;
+  margin-top: 18mm;
+  padding: 9mm 10mm;
+  background: var(--p-bg);
+  break-inside: avoid;
+}
+
+.chiusura__indirizzi h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 19pt;
+  line-height: 1.1;
+  letter-spacing: -0.008em;
+  text-transform: none;
+  color: var(--p-ink);
+  margin-bottom: 4mm;
+}
+
+.chiusura__indirizzi li {
+  font-size: 10pt;
+  line-height: 1.7;
+}
+
+.chiusura__indirizzi li span {
+  display: inline-block;
+  min-width: 17mm;
+  font-size: 7.5pt;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--p-muted);
+}
+
+.chiusura__qr { width: 34mm; text-align: center; }
+.chiusura__qr .qr { display: block; width: 34mm; height: 34mm; }
+.chiusura__qr p {
+  margin-top: 2.4mm;
+  font-size: 8pt;
+  letter-spacing: 0.04em;
+  color: var(--p-ink);
+}

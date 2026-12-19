@@ -7,7 +7,11 @@ const testi = JSON.parse(fs.readFileSync('src/_data/testi.json', 'utf8'));
 const etichette = {
   ui: 'Interfaccia (voci fisse)', nav: 'Menu', footer: 'Piè di pagina', meta: 'Titoli e descrizioni per i motori di ricerca',
   home: 'Home', catalogo: 'Catalogo', condizioni: 'Condizioni di vendita', valutazioni: 'Valutazioni e acquisto', contatti: 'Contatti',
-  libro: 'Scheda libro', alt: 'Testi alternativi delle immagini',
+  libro: 'Scheda libro', stampa: 'Catalogo PDF', cataloghi: 'Cataloghi annuali', alt: 'Testi alternativi delle immagini',
+};
+// Labels for nested keys whose prettified name is not clear enough (by key name).
+const etichetteChiavi = {
+  qr_alt: 'Testo alternativo del QR code', unita_peso: 'Unità di misura (KB)', unita_peso_mb: 'Unità di misura (MB)',
 };
 const q = (s) => JSON.stringify(s);
 const pretty = (k) => k.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase());
@@ -16,7 +20,7 @@ function campi(obj, ind, top) {
   let y = '';
   for (const [k, v] of Object.entries(obj)) {
     const pad = ' '.repeat(ind);
-    const label = top && etichette[k] ? etichette[k] : pretty(k);
+    const label = top && etichette[k] ? etichette[k] : etichetteChiavi[k] || pretty(k);
     if (Array.isArray(v)) {
       y += `${pad}- name: ${k}\n${pad}  label: ${q(label)}\n${pad}  description: "Elenco di paragrafi: uno per voce."\n${pad}  type: text\n${pad}  list: true\n`;
     } else if (v && typeof v === 'object') {
@@ -58,7 +62,7 @@ content:
     format: yaml-frontmatter
     filename: "{primary}.md"
     view:
-      fields: [autore, titolo_breve, anno, stato, pubblicato]
+      fields: [autore, titolo_breve, anno, stato, data_vendita, pubblicato]
       primary: autore
       sort: [ordine]
       default:
@@ -115,9 +119,13 @@ content:
           values:
             - { value: disponibile, label: Disponibile }
             - { value: venduto, label: Venduto }
+      - name: data_vendita
+        label: Data di vendita
+        description: "Da compilare quando segni il libro come venduto: decide in quale catalogo annuale compare."
+        type: date
       - name: pubblicato
-        label: Pubblicato
-        description: Disattivalo per nascondere il libro dal sito senza cancellarlo.
+        label: Visibile sul sito
+        description: "Spegnilo per nascondere il libro dal sito. Non cancellare mai un libro: nascosto resta nei cataloghi annuali."
         type: boolean
         default: true
       - name: ordine

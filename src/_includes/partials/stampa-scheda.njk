@@ -1,0 +1,19 @@
+{#- One book of the printable catalogue. Needs: libro (the collection item) and n (its running number). -#}
+{%- set d = libro.data %}
+<article class="scheda">
+  <div class="scheda__foto">{% img d.copertina, d.autore + ', ' + d.anno, '960px', 'eager' %}</div>
+  <div class="scheda__testa">
+    <p class="scheda__riga"><span class="scheda__n">{{ n }}</span><span class="scheda__anno">{{ d.anno }}</span></p>
+    <h3 class="scheda__autore">{{ d.autore }}</h3>
+    <p class="scheda__titolo">{{ d.titolo }}</p>
+    <p class="scheda__tipografia">{{ d.note_tipografiche }}</p>
+  </div>
+  <div class="scheda__descrizione">{{ d.descrizione | trim | md | safe }}</div>
+  <div class="scheda__piede">
+    {%- if d.stato == 'venduto' %}
+    <p class="scheda__prezzo scheda__prezzo--venduto">{{ testi.stampa.venduto }}</p>
+    {%- elif d.prezzo %}
+    <p class="scheda__prezzo">{{ testi.libro.prezzo | replace('{prezzo}', d.prezzo | euro) }}</p>
+    {%- endif %}
+  </div>
+</article>

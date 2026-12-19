@@ -1,0 +1,9 @@
+{#- Cover page of the printable catalogue: logo, title, update date and the home photograph, full bleed. -#}
+<header class="copertina">
+  <div class="copertina__testa">
+    <div class="copertina__logo"><img src="/img/logo-completo.png" width="800" height="800" alt="{{ sito.nome }}"></div>
+    <h1 class="copertina__titolo">{{ titolo_catalogo }}</h1>
+    <p class="copertina__data">{{ testi.stampa.aggiornato_al | replace('{data}', stampa.oggi) }}</p>
+  </div>
+  <div class="copertina__foto">{% img foto.home_hero, testi.alt.home_hero, '1600px', 'eager' %}</div>
+</header>
