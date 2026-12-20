@@ -11,9 +11,15 @@ titolo: >-
 note_tipografiche: "Venezia : apud Aldum (1589)"
 anno: 1589
 prezzo: 2500
-copertina: /img/libri/bea529df-1b36-4155-94a1-1083bc2bb4a3-1.jpg
+copertina: /img/libri/1797784632084.jpg
+immagini:
+  - /img/libri/1797784632048.jpg
+  - /img/libri/1797784631967.jpg
+  - /img/libri/1797784631865.jpg
+  - /img/libri/1797784631742.jpg
+  - /img/libri/1797784632131.jpg
 stato: disponibile
-pubblicato: false
+pubblicato: true
 ordine: 100
 descrizione: >-
   Prima edizione aldina, seconda edizione latina di uno dei più interessanti
