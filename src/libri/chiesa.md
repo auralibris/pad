@@ -4,7 +4,7 @@ titolo_breve: Biblia sacra
 titolo: Biblia sacra Veteris et Novi Testamenti secundum editionem Vulgatam.
 note_tipografiche: Basileae, apud Thomam Guarinum, 1578.
 anno: 1578
-prezzo: 1500
+prezzo: 1900
 copertina: /img/libri/1797784634150.jpg
 immagini:
   - /img/libri/1797784634088.jpg
@@ -57,14 +57,11 @@ descrizione: >-
   l'importanza di Stimmer nello sviluppo dell'iconografia biblica europea.
 
 
-  In 8° (mm 210 × 150). Pagine [28], 612; 251; [6], 224, [74]. Tre parti in un
-  volume. 
-
-  La descrizione bibliografica dell'edizione registra generalmente: [32], 612;
-  251, [1]; [6], 224, [74] pp.
+  In 8° (cm 21 × 15). Pagine [32], 612; 251; [6], 224, [74]. Tre parti 
 
 
-  Segn.:
+  Segn.: a–b⁸, a–i⁸, k–u⁸, x–z⁸, A–I⁸, K–P⁸, Q²; Aa–Ii⁸, Kk–Qq⁸, AA–II⁸,
+  KK–TT⁸. 
 
 
   Legatura coeva in piena pelle, dorso a nervi con tassello recante il titolo
