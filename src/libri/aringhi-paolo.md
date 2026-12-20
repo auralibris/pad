@@ -75,6 +75,11 @@ descrizione: >-
   Segn.: *⁴, A–Z⁴, Aa–Zz⁴, Aaa⁴; *⁴, A–Z⁴, Aa–Zz⁴, Aaa–Ddd⁴, Eee⁶.
 
 
+  Legatura coeva in piena pergamena, titolo sbiadito al dorso. Il dorso si
+  presenta con zone annerite che non ledono la struttura e la compattezza della
+  legatura. 
+
+
   Bibliografia: Cicognara 3585 bis: Leopoldo Cicognara, Catalogo ragionato dei
   libri d'arte e d'antichità, Pisa, Capurro, 1821, vol. II, p. 166, n. 3585 bis
   - Schudt 1102: Ludwig Schudt, Le Guide di Roma. Materialien zu einer
