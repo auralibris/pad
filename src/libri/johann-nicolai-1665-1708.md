@@ -12,20 +12,20 @@ note_tipografiche: >-
   angulo plateæ dictæ de Klok-steeg, 1706.
 anno: 1706
 prezzo: 1000
-copertina: /img/libri/bea529df-1b36-4155-94a1-1083bc2bb4a3.jpg
+copertina: /img/libri/1797784634603.jpg
+immagini:
+  - /img/libri/1797784635141.jpg
+  - /img/libri/1797784635088.jpg
+  - /img/libri/1797784635009.jpg
+  - /img/libri/1797784634822.jpg
+  - /img/libri/1797784634603-1.jpg
+  - /img/libri/1797784634474.jpg
+  - /img/libri/1797784634370.jpeg
+  - /img/libri/1797784635256.jpg
 stato: disponibile
-pubblicato: false
+pubblicato: true
 ordine: 100
 descrizione: >-
-  Libri IV. De Sepulchris Hebræorum: in quibus variorum populorum mores
-  proponuntur, multa obscura loca enucleantur, usus approbantur & abusus
-  rejiciuntur, genuina Hebræorum sepulcrorum forma ostenditur, illorumque ritus
-  in illis exhibentur et figuris æneis illustrantur.
-
-
-  Lugduni Batavorum, apud Henricum Teering, 1706.
-
-
   Prima edizione di questo importante trattato antiquario dedicato ai sepolcri e
   ai riti funerari degli antichi Ebrei, opera di Johann Nicolai (1665-1708),
   erudito, filologo e teologo tedesco, dal 1702 professore straordinario di
@@ -70,13 +70,14 @@ descrizione: >-
   dunque all'esemplare una provenienza collezionistica documentabile,
   collegandolo a una figura importante della cultura storico-bibliografica
   tedesca. Diversi appunti e note manoscritte tra le pagine che non ledono il
-  fascino dell'esemplare.
+  fascino dell'esemplare. Pagine con brunitura omogenea, diverse note
+  manoscritte di chiara grafia. Car. corsivo, e romano.
 
 
   Segn.: *⁴, **⁴, A–V⁴, 2A–2Q⁴.
 
 
-  Legatura coeva in cartonato rigido rivestito di carta marmorizzata, con
+  Legatura coeva in cartonato rigido rivestito di carta marmorizzata con
   tassello cartaceo recante il titolo al dorso. Tagli colorati in rosso.
 
 
