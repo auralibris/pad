@@ -4,7 +4,18 @@ titolo_breve: Biblia sacra
 titolo: Biblia sacra Veteris et Novi Testamenti secundum editionem Vulgatam.
 note_tipografiche: Basileae, apud Thomam Guarinum, 1578.
 anno: 1578
-copertina: /img/libri/bea529df-1b36-4155-94a1-1083bc2bb4a3.jpg
+prezzo: 1500
+copertina: /img/libri/1797784634150.jpg
+immagini:
+  - /img/libri/1797784634088.jpg
+  - /img/libri/1797784634001.jpg
+  - /img/libri/1797784633796.jpg
+  - /img/libri/1797784633660.jpeg
+  - /img/libri/1797784633466.jpg
+  - /img/libri/1797784633253.jpg
+  - /img/libri/1797784633056.jpeg
+  - /img/libri/1797784632854.jpg
+  - /img/libri/1797784634227.jpg
 stato: disponibile
 pubblicato: false
 ordine: 100
