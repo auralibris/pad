@@ -14,9 +14,20 @@ note_tipografiche: >-
   1659.
 anno: 1659
 prezzo: 3500
-copertina: /img/libri/bea529df-1b36-4155-94a1-1083bc2bb4a3-2.jpg
+copertina: /img/libri/1797867469197.jpg
+immagini:
+  - /img/libri/1797867469132.jpg
+  - /img/libri/1797867468880.jpeg
+  - /img/libri/1797867468766.jpeg
+  - /img/libri/1797867468649.jpeg
+  - /img/libri/1797867468393.jpeg
+  - /img/libri/1797867468323.jpeg
+  - /img/libri/1797867468030.jpeg
+  - /img/libri/1797867467928.jpeg
+  - /img/libri/1797867467455.jpeg
+  - /img/libri/1797867469304.jpg
 stato: disponibile
-pubblicato: false
+pubblicato: true
 ordine: 100
 descrizione: >-
   La "Roma subterranea novissima" rappresenta il punto d'arrivo di un progetto
