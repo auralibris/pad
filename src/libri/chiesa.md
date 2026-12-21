@@ -17,7 +17,7 @@ immagini:
   - /img/libri/1797784632854.jpg
   - /img/libri/1797784634227.jpg
 stato: disponibile
-pubblicato: false
+pubblicato: true
 ordine: 100
 descrizione: >-
   Prima edizione della Bibbia Vulgata illustrata con le celebri xilografie di
@@ -51,13 +51,22 @@ descrizione: >-
 
   L'edizione comprende circa 190 illustrazioni xilografiche nel testo, comprese
   le ripetizioni, dedicate agli episodi principali dell'Antico e del Nuovo
-  Testamento. Le incisioni derivano in parte dalla serie Neue Künstliche Figuren
-  Biblischer Historien, pubblicata dallo stesso Guarin nel 1576, con versi di
-  Johann Fischart (1546-1591). La fortuna di queste composizioni testimonia
-  l'importanza di Stimmer nello sviluppo dell'iconografia biblica europea.
+  Testamento. Le incisioni derivano in parte dalla serie "Neue Künstliche
+  Figuren Biblischer Historien," pubblicata dallo stesso Guarin nel 1576, con
+  versi di Johann Fischart (1546-1591). La fortuna di queste composizioni
+  testimonia l'importanza di Stimmer nello sviluppo dell'iconografia biblica
+  europea.
 
 
-  In 8° (cm 21 × 15). Pagine [32], 612; 251; [6], 224, [74]. Tre parti 
+  In 8° (cm 21 × 15). Pagine [32], 612; 251; [6], 224, [74]. Opera completa in
+  tre tomi. Primo frontespizio xilografato dentro ricca cornice architettonica e
+  figurata. Titolo inserito in cartiglio centrale, presente marca tipografica
+  dentro medaglione raffigurante la palma con il motto "Palma Guar(ini)". Testo
+  su due colonne e moltissime xilografie nel testo. Presenti 3 carte più volte
+  ripiegate, la prima, rappresenta ORTI EDEN SITUM, la seconda, CHOROGRAPHIA
+  PRAEPONENDA EST CAP.33 NUMERORUM", la terza, infine rappresenta TERRA SANCTA
+  DESCRIPTIO. Esemplare con diverse sottolineature nel testo che non ledono la
+  leggibilità e la fruibilità dell'opera. Car. corsivo, e romano.
 
 
   Segn.: a–b⁸, a–i⁸, k–u⁸, x–z⁸, A–I⁸, K–P⁸, Q²; Aa–Ii⁸, Kk–Qq⁸, AA–II⁸,
@@ -68,9 +77,15 @@ descrizione: >-
   impresso a secco. Tagli colorati.
 
 
-  Il testo presenta diverse sottolineature di antica mano, che non compromettono
-  la leggibilità né l'integrità dell'esemplare.
-
-
-  Bibliografia:
+  Bibliografia: VD16, Verzeichnis der im deutschen Sprachbereich erschienenen
+  Drucke des 16. Jahrhunderts, B 2644 - Adams, H. M., Catalogue of Books Printed
+  on the Continent of Europe, 1501–1600, in Cambridge Libraries, Cambridge,
+  1967, B 1086 - British Museum, Short-Title Catalogue of Books Printed in the
+  German-Speaking Countries and German Books Printed in Other Countries from
+  1455 to 1600, London, 1962, p. 87 - Andresen, A., Der deutsche Peintre-Graveur
+  oder die deutschen Maler als Kupferstecher nach ihrem Leben und ihren Werken,
+  Leipzig, 1872, vol. III, p. 131 - Le Long, J.; Masch, A. G., Bibliotheca
+  Sacra, Halle, 1783, parte II, vol. III, p. 319 - Davies, H. W., Catalogue of a
+  Collection of Early German Books in the Library of C. Fairfax Murray, London,
+  1913, 2 voll., cfr. n. 66.
 ---
