@@ -1,5 +1,5 @@
 ---
-autore: Aringhi Paolo.
+autore: Aringhi Paolo
 titolo_breve: Roma subterranea
 titolo: >-
   Roma subterranea nouissima in qua post Antonium Bosium antesignarum, Jo.
